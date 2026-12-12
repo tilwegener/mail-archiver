@@ -25,35 +25,6 @@ body {
   color: #333;
 }
 
-/* Verbesserte Navbar */
-.navbar {
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  padding: 0.7rem 1rem;
-}
-
-.navbar-brand {
-  font-weight: 600;
-  font-size: 1.4rem;
-}
-
-.navbar-dark .navbar-nav .nav-link {
-  color: rgba(255, 255, 255, 0.85);
-  padding: 0.5rem 1rem;
-  margin: 0 0.2rem;
-  border-radius: 4px;
-  transition: all var(--transition-speed);
-}
-
-.navbar-dark .navbar-nav .nav-link:hover {
-  color: white;
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-.navbar-dark .navbar-nav .nav-link.active {
-  color: white;
-  background-color: rgba(255, 255, 255, 0.15);
-}
-
 /* Theme Toggle Button */
 #theme-toggle {
   height: 38px; /* Match height with user profile button */
@@ -89,32 +60,6 @@ body {
   }
 }
 
-/* Karten & Container */
-.container-fluid {
-  padding: 0 1.5rem;
-}
-
-.body-content {
-  margin-top: 85px;
-  padding-bottom: 2rem;
-}
-
-.card {
-  box-shadow: var(--card-shadow);
-  border: none;
-  border-radius: 8px;
-  margin-bottom: 1.5rem;
-  overflow: hidden;
-  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
-}
-
-.card-header {
-  background-color: rgba(0, 0, 0, 0.03);
-  font-weight: 600;
-  padding: 1rem 1.25rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-}
-
 /* Fix card-header positioning in mobile to prevent white space */
 @media (max-width: 768px) {
   .card {
@@ -126,10 +71,6 @@ body {
     border-top-left-radius: inherit;
     border-top-right-radius: inherit;
   }
-}
-
-.card-body {
-  padding: 1.5rem;
 }
 
 /* Tabellen */
@@ -199,62 +140,6 @@ body {
 
 .table td {
   vertical-align: middle;
-}
-
-/* Formulare */
-.form-control, .form-select {
-  border-radius: 6px;
-  padding: 0.6rem 0.75rem;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
-}
-
-.form-control:focus, .form-select:focus {
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
-}
-
-.form-label {
-  font-weight: 500;
-  margin-bottom: 0.5rem;
-  color: #555;
-}
-
-.btn {
-  border-radius: 6px;
-  padding: 0.5rem 1rem;
-  font-weight: 500;
-  transition: all var(--transition-speed);
-}
-
-.btn-primary {
-  background-color: var(--primary-color);
-  border-color: var(--primary-color);
-}
-
-.btn-primary:hover {
-  background-color: #2980b9;
-  border-color: #2980b9;
-}
-
-.btn-success {
-  background-color: var(--success-color);
-  border-color: var(--success-color);
-}
-
-.btn-success:hover {
-  background-color: #27ae60;
-  border-color: #27ae60;
-}
-
-.btn-danger {
-  background-color: var(--danger-color);
-  border-color: var(--danger-color);
-}
-
-.btn-danger:hover {
-  background-color: #c0392b;
-  border-color: #c0392b;
 }
 
 .btn-action {
@@ -349,7 +234,7 @@ body {
 .table-responsive-dropdown table tbody td:last-child {
   position: sticky;
   right: 0;
-  border-left: 1px solid var(--bs-table-border-color, #dee2e6);
+  border-left: 1px solid var(--border-color, #dee2e6);
 }
 
 .table-responsive-dropdown table thead th:last-child {
@@ -369,7 +254,7 @@ body {
    sticky-Zellen der Zeilen darunter gezeichnet werden. Das fixed
    positionierte Menü steckt im Stapelkontext der Zelle (z-index: 1) und würde
    sonst von den später im DOM gezeichneten sticky-Zellen der Folgezeilen
-   verdeckt. Die Klasse setzt site.js per show.bs.dropdown. */
+   verdeckt. Die Klasse setzt ui.js beim Öffnen des nativen Popovers. */
 .table-responsive-dropdown table tbody tr td.dropdown-cell-open {
   z-index: 3;
 }
@@ -422,7 +307,7 @@ table.column-resize-enabled tbody td {
 .col-resize-handle:hover::after,
 .col-resize-handle.is-active::after {
   width: 2px;
-  background-color: var(--bs-primary, #0d6efd);
+  background-color: var(--primary-color, #0d6efd);
 }
 
 body.col-resizing {
@@ -617,10 +502,6 @@ body.col-resizing {
 
 /* Anpassung für mobile Geräte */
 @media (max-width: 768px) {
-  .body-content {
-    margin-top: 70px;
-  }
-  
   .container-fluid {
     padding: 0 1rem;
   }
@@ -813,8 +694,9 @@ body {
 .update-toast {
   width: 22rem;
   max-width: calc(100vw - 2rem);
-  background-color: #fff;
-  border: 1px solid #dee2e6;
+  background-color: var(--card-bg, #fff);
+  color: var(--text-color, #1e293b);
+  border: 1px solid var(--border-color, #dee2e6);
   box-shadow: var(--card-shadow);
 }
 
@@ -864,7 +746,7 @@ body {
 }
 
 .twofa-qr-code {
-  max-width: 200px;
+  max-width: min(200px, 100%);
   height: auto;
   border: 1px solid #dee2e6;
   border-radius: 8px;
@@ -954,7 +836,7 @@ body {
 
 @media (max-width: 768px) {
   .twofa-setup-container {
-      margin: 1rem;
+      margin: 1rem auto;
   }
   
   .twofa-backup-codes {
@@ -1580,7 +1462,7 @@ body.resizing-folder-tree {
   margin-bottom: 1rem;
 }
 
-/* MSA Info Banner (Create page) — not a Bootstrap alert, so it won't auto-dismiss */
+/* MSA Info Banner (Create page) — stays visible until the user navigates away */
 .msa-info-banner {
   position: relative;
   padding: 0.75rem 1.25rem;
@@ -1598,63 +1480,6 @@ body.resizing-folder-tree {
 /* ======================================================= */
 /*    Dashboard Visual Polish                               */
 /* ======================================================= */
-
-/* Hero Header */
-.dashboard-hero {
-  padding-bottom: 1rem;
-  margin-bottom: 1.5rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-.dashboard-hero .hero-subtitle {
-  color: var(--text-muted, #6c757d);
-  font-size: 0.9rem;
-  margin-top: 0.25rem;
-}
-
-/* Modern Stat Cards */
-.stat-card-modern {
-  position: relative;
-  overflow: hidden;
-  border-radius: 10px;
-  border: none;
-  border-top: 3px solid rgba(255, 255, 255, 0.25);
-  transition: none;
-}
-
-.stat-card-modern .card-body {
-  position: relative;
-  z-index: 2;
-  padding: 1.25rem;
-}
-
-.stat-card-modern .stat-icon {
-  position: absolute;
-  bottom: -20px;
-  right: -10px;
-  font-size: 6rem;
-  opacity: 0.12;
-  z-index: 1;
-  transform: rotate(-12deg);
-  pointer-events: none;
-}
-
-.stat-card-modern .stat-label {
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 0.25rem;
-  opacity: 0.85;
-}
-
-.stat-card-modern .stat-value {
-  font-size: 1.75rem;
-  font-weight: 700;
-  margin-bottom: 0;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.2;
-}
 
 /* Period pickers in a chart card header. Deliberately not "d-flex align-items-center":
    that pair is given full width and space-between below 1024px further up this file.
@@ -1768,20 +1593,6 @@ body.resizing-folder-tree {
 
 .stat-card-modern .stat-split i {
   opacity: 0.85;
-}
-
-/* Gradient backgrounds per color */
-.stat-card-modern.bg-primary {
-  background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%) !important;
-}
-.stat-card-modern.bg-success {
-  background: linear-gradient(135deg, #198754 0%, #14744a 100%) !important;
-}
-.stat-card-modern.bg-info {
-  background: linear-gradient(135deg, #0dcaf0 0%, #0bb8d6 100%) !important;
-}
-.stat-card-modern.bg-warning {
-  background: linear-gradient(135deg, #ffc107 0%, #f0b400 100%) !important;
 }
 
 /* Chart body subtle tint */
@@ -1909,18 +1720,9 @@ body.resizing-folder-tree {
 }
 
 /* Animations */
-@keyframes countUp {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 @keyframes staggerFadeIn {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-.stat-card-modern .stat-value {
-  animation: countUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
 .action-card {
@@ -1934,10 +1736,8 @@ body.resizing-folder-tree {
 
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .stat-card-modern,
   .action-card,
-  .recent-email-item,
-  .stat-card-modern .stat-value {
+  .recent-email-item {
     animation: none !important;
     transition: none !important;
   }
@@ -1947,7 +1747,7 @@ body.resizing-folder-tree {
   }
 }
 
-/* Flexbox min-width utility (Bootstrap 5.1 doesn't include min-w-0) */
+/* Allow flex items to shrink below their intrinsic width. */
 .flex-min-0 {
   min-width: 0;
 }

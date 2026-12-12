@@ -27,7 +27,7 @@
 
                 <div class="form-section">
                     <div class="form-section-header">
-                        <i class="bi bi-card-heading me-1"></i> @Localizer["AccountName"]
+                        <i class="bi bi-card-heading tw-me-1"></i> @Localizer["AccountName"]
                     </div>
                     <div class="mb-3">
                         <label asp-for="Name" class="form-label">@Localizer["AccountName"]</label>
@@ -74,21 +74,21 @@
                     <div id="mailcowSettings" style="display: @mailcowSettingsDisplay;">
                         <div class="form-section">
                             <div class="form-section-header">
-                                <i class="bi bi-server me-1"></i> @Localizer["MailcowProviderLabel"]
+                                <i class="bi bi-server tw-me-1"></i> @Localizer["MailcowProviderLabel"]
                             </div>
                             @if (Model.IsMailcowManaged)
                             {
                                 <input type="hidden" name="MailcowInstanceId" value="@Model.MailcowInstanceId" />
                                 <div class="alert alert-info">
-                                    <i class="bi bi-info-circle me-1"></i>
+                                    <i class="bi bi-info-circle tw-me-1"></i>
                                     @Localizer["MailcowLinkedToInstance", Model.MailcowInstanceName ?? Model.MailcowInstanceId?.ToString() ?? ""]
                                 </div>
                                 <a asp-controller="Mailcow" asp-action="Mailboxes" asp-route-id="@Model.MailcowInstanceId" class="btn btn-outline-primary">
-                                    <i class="bi bi-envelope me-1"></i>@Localizer["MailcowManageMailboxes"]
+                                    <i class="bi bi-envelope tw-me-1"></i>@Localizer["MailcowManageMailboxes"]
                                 </a>
                                 @if (isAdmin)
                                 {
-                                    <p class="form-text mt-2">@Localizer["MailcowUnlinkHint"]</p>
+                                    <p class="form-text tw-mt-2">@Localizer["MailcowUnlinkHint"]</p>
                                 }
                             }
                             else
@@ -113,7 +113,7 @@
                                     </div>
                                 }
                                 <a asp-controller="Mailcow" asp-action="Index" class="btn btn-outline-secondary">
-                                    <i class="bi bi-gear me-1"></i>@Localizer["MailcowManageInstances"]
+                                    <i class="bi bi-gear tw-me-1"></i>@Localizer["MailcowManageInstances"]
                                 </a>
                             }
                         </div>
@@ -123,21 +123,21 @@
                 <div id="imapSettings" style="display: @imapSettingsDisplay;">
                     <div class="form-section">
                         <div class="form-section-header">
-                            <i class="bi bi-envelope me-1"></i> @Localizer["IMAPSettings"]
+                            <i class="bi bi-envelope tw-me-1"></i> @Localizer["IMAPSettings"]
                         </div>
                         <div class="row">
-                            <div class="col-md-8 mb-3">
+                            <div class="md:tw-w-2/3 mb-3">
                                 <label asp-for="ImapServer" class="form-label">@Localizer["IMAPServer"]</label>
                                 <input asp-for="ImapServer" class="form-control" />
                                 <span asp-validation-for="ImapServer" class="text-danger"></span>
                             </div>
-                            <div class="col-md-4 mb-3">
+                            <div class="md:tw-w-1/3 mb-3">
                                 <label asp-for="ImapPort" class="form-label">@Localizer["IMAPPort"]</label>
                                 <input asp-for="ImapPort" class="form-control" />
                                 <span asp-validation-for="ImapPort" class="text-danger"></span>
                             </div>
                         </div>
-                        <h4 class="mt-4">@Localizer["Authentication"]</h4>
+                        <h4 class="tw-mt-6">@Localizer["Authentication"]</h4>
                         <div class="mb-3">
                             <label asp-for="Username" class="form-label">@Localizer["Username"]</label>
                             <input asp-for="Username" class="form-control" />
@@ -164,19 +164,19 @@
                 <div id="msaSettings" style="display: @(visualProvider == "MSA" ? "block" : "none");">
                     <div class="form-section">
                         <div class="form-section-header">
-                            <i class="bi bi-microsoft me-1"></i> @Localizer["MsaSettingsHeading"]
+                            <i class="bi bi-microsoft tw-me-1"></i> @Localizer["MsaSettingsHeading"]
                         </div>
 
                         @if (Model.MsaIsAuthorized)
                         {
                             <div class="alert alert-success d-flex align-items-center justify-content-between">
                                 <span>
-                                    <i class="bi bi-check-circle-fill me-2"></i>
+                                    <i class="bi bi-check-circle-fill tw-me-2"></i>
                                     @Localizer["MsaAuthorized"]
                                 </span>
                                 @if (Model.Id != 0)
                                 {
-                                    <a asp-action="AuthorizeMsaDevice" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-success ms-2">
+                                    <a asp-action="AuthorizeMsaDevice" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-success tw-ms-2">
                                         <i class="bi bi-arrow-clockwise"></i> @Localizer["MsaReAuthorize"]
                                     </a>
                                 }
@@ -185,7 +185,7 @@
                         else
                         {
                             <div class="alert alert-warning">
-                                <i class="bi bi-exclamation-triangle me-2"></i>
+                                <i class="bi bi-exclamation-triangle tw-me-2"></i>
                                 <strong>@Localizer["MsaNotYetAuthorized"]</strong>
                                 @if (ViewBag.MsaHasDefaultClientId == true)
                                 {
@@ -204,21 +204,21 @@
                                 <summary style="cursor:pointer;" class="text-muted">
                                     <i class="bi bi-info-circle"></i> @Localizer["MsaAppRegistrationSetup"]
                                 </summary>
-                                <div class="mt-2 border rounded p-3 bg-light">
-                                    <ol class="mb-2 ps-3">
-                                        <li class="mb-2">
+                                <div class="tw-mt-2 border rounded p-3 bg-light">
+                                    <ol class="tw-mb-2 tw-ps-4">
+                                        <li class="tw-mb-2">
                                             <a href="https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/CreateApplicationBlade" target="_blank" class="btn btn-sm btn-primary">
                                                 <i class="bi bi-box-arrow-up-right"></i> @Localizer["MsaCreateAppRegistration"]
                                             </a>
-                                            &nbsp;<span class="text-muted small">@Localizer["MsaSignInWithMicrosoftAccount"]</span>
+                                            &nbsp;<span class="text-muted tw-text-sm">@Localizer["MsaSignInWithMicrosoftAccount"]</span>
                                         </li>
-                                        <li class="mb-2">@Localizer["MsaAppRegStepName"]</li>
-                                        <li class="mb-2">@Localizer["MsaAppRegStepAccountTypes"]</li>
-                                        <li class="mb-2">@Localizer["MsaAppRegStepRedirect"]</li>
-                                        <li class="mb-2">@Localizer["MsaAppRegStepClientId"]</li>
-                                        <li class="mb-2">@Localizer["MsaAppRegStepAuth"]</li>
+                                        <li class="tw-mb-2">@Localizer["MsaAppRegStepName"]</li>
+                                        <li class="tw-mb-2">@Localizer["MsaAppRegStepAccountTypes"]</li>
+                                        <li class="tw-mb-2">@Localizer["MsaAppRegStepRedirect"]</li>
+                                        <li class="tw-mb-2">@Localizer["MsaAppRegStepClientId"]</li>
+                                        <li class="tw-mb-2">@Localizer["MsaAppRegStepAuth"]</li>
                                     </ol>
-                                    <p class="small text-muted mb-0">@Localizer["MsaNoSecretNeededShort"]</p>
+                                    <p class="tw-text-sm text-muted tw-mb-0">@Localizer["MsaNoSecretNeededShort"]</p>
                                 </div>
                             </details>
 
@@ -229,7 +229,7 @@
                                 <span asp-validation-for="MsaClientId" class="text-danger"></span>
                             </div>
                             <div class="mb-3">
-                                <label asp-for="MsaClientSecret" class="form-label">@Localizer["ClientSecret"] <span class="text-muted fw-normal">@Localizer["MsaClientSecretOptional"]</span></label>
+                                <label asp-for="MsaClientSecret" class="form-label">@Localizer["ClientSecret"] <span class="text-muted tw-font-normal">@Localizer["MsaClientSecretOptional"]</span></label>
                                 <div class="input-group">
                                     <input asp-for="MsaClientSecret" class="form-control" type="password" id="MsaClientSecretInput" placeholder="@Localizer["MsaClientSecretPlaceholderEdit"]" />
                                     <button type="button" class="btn btn-outline-secondary password-toggle" data-target="MsaClientSecretInput" aria-label="@Localizer["ShowPassword"]">
@@ -255,15 +255,15 @@
                 <div id="microsoft365Settings" style="display: @microsoft365SettingsDisplay;">
                     <div class="form-section">
                         <div class="form-section-header">
-                            <i class="bi bi-cloud me-1"></i> @Localizer["Microsoft365Settings"]
+                            <i class="bi bi-cloud tw-me-1"></i> @Localizer["Microsoft365Settings"]
                         </div>
 
                         <div id="bulkUpdateSuggestion" class="m365-suggestion-box m365-warning" style="display: none;">
                             <h6 class="alert-heading"><i class="bi bi-exclamation-triangle"></i> @Localizer["CredentialChangeDetected"]</h6>
                             <p>@Localizer["ApplyToAllDomainAccountsPrompt"]</p>
-                            <div id="affectedAccountsList" class="mb-2">
+                            <div id="affectedAccountsList" class="tw-mb-2">
                                 <small>@Localizer["AffectedAccounts"]:</small>
-                                <ul id="affectedAccountsUl" class="mb-0"></ul>
+                                <ul id="affectedAccountsUl" class="tw-mb-0"></ul>
                             </div>
                             <div class="form-check">
                                 <input type="checkbox" class="form-check-input" id="applyToAllDomainAccounts" name="ApplyToAllDomainAccounts" value="true">
@@ -302,7 +302,7 @@
                 <div id="emailDeletionSettings" style="display: @emailDeletionSettingsDisplay;">
                     <div class="form-section">
                         <div class="form-section-header">
-                            <i class="bi bi-sliders me-1"></i> @Localizer["AccountEnabled"]
+                            <i class="bi bi-sliders tw-me-1"></i> @Localizer["AccountEnabled"]
                         </div>
                         <div class="mb-3 form-check">
                             <input asp-for="IsEnabled" class="form-check-input" />
@@ -310,7 +310,7 @@
                             <div class="form-text">@Localizer["DisabledAccountsNotSynced"]</div>
                         </div>
 
-                        <h4 class="mt-4">@Localizer["FolderExclusion"]</h4>
+                        <h4 class="tw-mt-6">@Localizer["FolderExclusion"]</h4>
                         <div class="mb-3">
                             <label asp-for="ExcludedFolders" class="form-label">@Localizer["ExcludedFolders"]</label>
                             <textarea asp-for="ExcludedFolders" class="form-control" rows="3" placeholder="@Localizer["EnterFolderNames"]" id="ExcludedFoldersInput"></textarea>
@@ -329,10 +329,10 @@
                         {
                             <div class="mb-3">
                                 <label class="form-label">@Localizer["GlobalExcludedFolders"]</label>
-                                <div class="d-flex flex-wrap gap-1 mb-1">
+                                <div class="d-flex flex-wrap gap-1 tw-mb-1">
                                     @foreach (var folder in globalExcluded)
                                     {
-                                        <span class="badge bg-secondary-subtle text-dark border"><i class="bi bi-folder-x me-1"></i>@folder</span>
+                                        <span class="badge bg-secondary-subtle text-dark border"><i class="bi bi-folder-x tw-me-1"></i>@folder</span>
                                     }
                                 </div>
                                 <div class="form-text">@Localizer["GlobalExcludedFoldersHint"]</div>
@@ -344,23 +344,23 @@
                             <button type="button" class="btn btn-sm btn-outline-primary" id="loadFoldersBtn">
                                 <i class="bi bi-folder"></i> @Localizer["LoadAvailableFolders"]
                             </button>
-                            <div id="foldersContainer" style="display: none;" class="mt-2">
+                            <div id="foldersContainer" style="display: none;" class="tw-mt-2">
                                 <div class="card">
                                     <div class="card-body">
-                                        <div class="form-text mb-2"><i class="bi bi-info-circle me-1"></i>@Localizer["CopyFolderToExcluded"]</div>
+                                        <div class="form-text tw-mb-2"><i class="bi bi-info-circle tw-me-1"></i>@Localizer["CopyFolderToExcluded"]</div>
                                         <div id="foldersContent" class="d-flex flex-wrap gap-2">
                                         </div>
                                     </div>
                                 </div>
                                 <div class="form-text">@Localizer["FoldersOnServer"]</div>
                             </div>
-                            <div id="foldersLoading" style="display: none;" class="mt-2">
+                            <div id="foldersLoading" style="display: none;" class="tw-mt-2">
                                 <div class="spinner-border spinner-border-sm" role="status">
-                                    <span class="visually-hidden">Loading...</span>
+                                    <span class="tw-sr-only">Loading...</span>
                                 </div>
                                 @Localizer["LoadingFolders"]
                             </div>
-                            <div id="foldersError" style="display: none;" class="mt-2 alert alert-warning">
+                            <div id="foldersError" style="display: none;" class="tw-mt-2 alert alert-warning">
                                 @Localizer["CouldNotLoadFolders"]
                             </div>
                         </div>
@@ -407,9 +407,9 @@
                             </div>
                         }
 
-                        <details class="form-advanced mt-3">
+                        <details class="form-advanced tw-mt-4">
                             <summary class="form-advanced-summary">
-                                <i class="bi bi-trash3 me-1"></i> @Localizer["EmailDeletion"]
+                                <i class="bi bi-trash3 tw-me-1"></i> @Localizer["EmailDeletion"]
                             </summary>
                             <div class="form-advanced-body">
                                 <div class="mb-3">
@@ -428,9 +428,9 @@
                         </details>
 
                         @* Sync Scheduling (collapsible) *@
-                        <details class="form-advanced mt-3">
+                        <details class="form-advanced tw-mt-4">
                             <summary class="form-advanced-summary">
-                                <i class="bi bi-clock-history me-1"></i> @Localizer["SyncScheduling"]
+                                <i class="bi bi-clock-history tw-me-1"></i> @Localizer["SyncScheduling"]
                             </summary>
                             <div class="form-advanced-body">
                                 <div class="mb-3">
@@ -450,7 +450,7 @@
                     </div>
                 </div>
 
-                <div class="mt-4 d-flex gap-2">
+                <div class="tw-mt-6 d-flex gap-2">
                     <button type="submit" class="btn btn-primary" id="saveBtn">
                         <i class="bi bi-check-circle"></i> @Localizer["Save"]
                     </button>
@@ -640,11 +640,11 @@
                 let alertDiv = editForm.querySelector('.submit-error-alert');
                 if (!alertDiv) {
                     alertDiv = document.createElement('div');
-                    alertDiv.className = 'alert alert-danger alert-dismissible fade show submit-error-alert';
-                    alertDiv.innerHTML = '<button type="button" class="btn-close" data-bs-dismiss="alert"></button>';
+                    alertDiv.className = 'alert alert-danger alert-dismissible submit-error-alert';
+                    alertDiv.innerHTML = '<button type="button" class="btn-close" data-ui-dismiss="alert"></button>';
                     editForm.insertBefore(alertDiv, editForm.firstChild);
                 }
-                alertDiv.innerHTML = '<button type="button" class="btn-close" data-bs-dismiss="alert"></button>' + message;
+                alertDiv.innerHTML = '<button type="button" class="btn-close" data-ui-dismiss="alert"></button>' + message;
             }
 
             // Dirty state tracking
@@ -833,7 +833,7 @@
                                     // decide here. Shown rather than hidden: the folder exists, and
                                     // leaving it out would look like the server does not have it.
                                     if (entry.globallyExcluded) {
-                                        badge.className = 'badge bg-secondary-subtle text-muted border text-decoration-line-through';
+                                        badge.className = 'badge bg-secondary-subtle text-muted border tw-line-through';
                                         badge.textContent = folder;
                                         // Which entry covers it, because with subfolder coverage the
                                         // responsible entry is often named nowhere near this folder.

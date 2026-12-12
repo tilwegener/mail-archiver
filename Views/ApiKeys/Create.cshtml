@@ -19,14 +19,14 @@
                 <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
                 <div class="row">
-                    <div class="col-md-6">
+                    <div class="md:tw-w-1/2">
                         <div class="mb-3">
                             <label asp-for="Name" class="form-label">@Localizer["ApiKeyName"]</label>
                             <input asp-for="Name" class="form-control" required />
                             <span asp-validation-for="Name" class="text-danger"></span>
                         </div>
                     </div>
-                    <div class="col-md-6">
+                    <div class="md:tw-w-1/2">
                         <div class="mb-3">
                             <label asp-for="ExpiresAt" class="form-label">@Localizer["ApiKeyExpiration"]</label>
                             <input asp-for="ExpiresAt" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" />

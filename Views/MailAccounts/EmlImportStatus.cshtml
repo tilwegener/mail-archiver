@@ -6,7 +6,7 @@
 
 <div class="container">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-0">@Localizer["EmlImportStatusTitle"]</h1>
+        <h1 class="h3 tw-mb-0">@Localizer["EmlImportStatusTitle"]</h1>
         <div class="d-flex gap-2">
             <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
                 <i class="bi bi-arrow-left"></i> @Localizer["BackToAccounts"]
@@ -19,21 +19,21 @@
 
     <div class="card">
         <div class="card-header bg-light">
-            <span class="h6 mb-0"><i class="bi bi-info-circle me-1"></i>@Localizer["ImportJobInformation"]</span>
+            <span class="h6 tw-mb-0"><i class="bi bi-info-circle tw-me-1"></i>@Localizer["ImportJobInformation"]</span>
         </div>
         <div class="card-body">
             <dl class="row">
-                <dt class="col-sm-3">@Localizer["JobIDLabel"]</dt>
-                <dd class="col-sm-9"><code>@Model.JobId</code></dd>
+                <dt class="sm:tw-w-1/4">@Localizer["JobIDLabel"]</dt>
+                <dd class="sm:tw-w-3/4"><code>@Model.JobId</code></dd>
 
-                <dt class="col-sm-3">@Localizer["FileNameLabel"]</dt>
-                <dd class="col-sm-9">@Model.FileName</dd>
+                <dt class="sm:tw-w-1/4">@Localizer["FileNameLabel"]</dt>
+                <dd class="sm:tw-w-3/4">@Model.FileName</dd>
 
-                <dt class="col-sm-3">@Localizer["FileSizeLabel"]</dt>
-                <dd class="col-sm-9">@FormatFileSize(Model.FileSize)</dd>
+                <dt class="sm:tw-w-1/4">@Localizer["FileSizeLabel"]</dt>
+                <dd class="sm:tw-w-3/4">@FormatFileSize(Model.FileSize)</dd>
 
-                <dt class="col-sm-3">@Localizer["StatusLabel"]</dt>
-                <dd class="col-sm-9">
+                <dt class="sm:tw-w-1/4">@Localizer["StatusLabel"]</dt>
+                <dd class="sm:tw-w-3/4">
                     <span class="badge bg-@(Model.Status == MailArchiver.Models.EmlImportJobStatus.Running ? "primary" :
                                            Model.Status == MailArchiver.Models.EmlImportJobStatus.Completed ? "success" :
                                            Model.Status == MailArchiver.Models.EmlImportJobStatus.Failed ? "danger" :
@@ -42,8 +42,8 @@
                     </span>
                 </dd>
 
-                <dt class="col-sm-3">@Localizer["EmailsLabelStatus"]</dt>
-                <dd class="col-sm-9">
+                <dt class="sm:tw-w-1/4">@Localizer["EmailsLabelStatus"]</dt>
+                <dd class="sm:tw-w-3/4">
                     @if (Model.Status == MailArchiver.Models.EmlImportJobStatus.Running)
                     {
                         <span>@Model.ProcessedEmails.ToString("N0") @Localizer["ProcessedSuffix"]</span>
@@ -70,8 +70,8 @@
                     }
                 </dd>
 
-                <dt class="col-sm-3">@Localizer["ProgressLabel"]</dt>
-                <dd class="col-sm-9">
+                <dt class="sm:tw-w-1/4">@Localizer["ProgressLabel"]</dt>
+                <dd class="sm:tw-w-3/4">
                     @{
                         // Verwende File-Progress als primären Indikator, da E-Mail-Schätzung ungenau sein kann
                         var fileProgressPercent = Model.FileSize > 0 ? Math.Round((double)Model.ProcessedBytes * 100.0 / Model.FileSize, 1) : 0;
@@ -95,8 +95,8 @@
                         var progressWidth = Math.Min(100, Math.Max(0, displayPercent));
                     }
                     <div class="mb-3">
-                        <div class="d-flex justify-content-between align-items-center mb-1">
-                            <span class="small text-muted">
+                        <div class="d-flex justify-content-between align-items-center tw-mb-1">
+                            <span class="tw-text-sm text-muted">
                                 @if (Model.Status == MailArchiver.Models.EmlImportJobStatus.Completed)
                                 {
                                     <span>@Localizer["ImportComplete"]</span>
@@ -106,7 +106,7 @@
                                     <span>@Localizer["FileProcessingProgress"]</span>
                                 }
                             </span>
-                            <span class="small fw-bold">@displayPercent.ToString("F1")%</span>
+                            <span class="tw-text-sm tw-font-bold">@displayPercent.ToString("F1")%</span>
                         </div>
                         <div class="progress" style="height: 25px;">
                             <div class="progress-bar progress-bar-striped @(Model.Status == MailArchiver.Models.EmlImportJobStatus.Running ? "progress-bar-animated" : "")"
@@ -117,11 +117,11 @@
                                  aria-valuemax="100">
                                 @if (displayPercent > 10)
                                 {
-                                    <span class="fw-bold">@displayPercent.ToString("F1")%</span>
+                                    <span class="tw-font-bold">@displayPercent.ToString("F1")%</span>
                                 }
                             </div>
                         </div>
-                        <div class="d-flex justify-content-between mt-1">
+                        <div class="d-flex justify-content-between tw-mt-1">
                             <small class="text-muted">
                                 File: @FormatFileSize(Model.ProcessedBytes) of @FormatFileSize(Model.FileSize)
                             </small>
@@ -134,9 +134,9 @@
                         </div>
                         @if (Model.TotalEmails > 0 && Model.ProcessedEmails > Model.TotalEmails * 1.1)
                         {
-                            <div class="mt-2">
+                            <div class="tw-mt-2">
                                 <small class="text-warning">
-                                    <i class="bi bi-exclamation-triangle me-1"></i>
+                                    <i class="bi bi-exclamation-triangle tw-me-1"></i>
                                     @Localizer["MoreEmailsThanEstimated"]
                                 </small>
                             </div>
@@ -146,26 +146,26 @@
 
                 @if (Model.Status == MailArchiver.Models.EmlImportJobStatus.Running || Model.Status == MailArchiver.Models.EmlImportJobStatus.Completed)
                 {
-                    <dt class="col-sm-3">@Localizer["ResultsLabel"]</dt>
-                    <dd class="col-sm-9">
+                    <dt class="sm:tw-w-1/4">@Localizer["ResultsLabel"]</dt>
+                    <dd class="sm:tw-w-3/4">
                         <div class="row">
-                            <div class="col-4">
+                            <div class="tw-w-1/3">
                                 <span class="badge bg-success">
-                                    <i class="bi bi-check-circle me-1"></i>
+                                    <i class="bi bi-check-circle tw-me-1"></i>
                                     @Localizer["SuccessLabel"] @Model.SuccessCount.ToString("N0")
                                 </span>
                             </div>
-                            <div class="col-4">
+                            <div class="tw-w-1/3">
                                 <span class="badge bg-danger">
-                                    <i class="bi bi-x-circle me-1"></i>
+                                    <i class="bi bi-x-circle tw-me-1"></i>
                                     @Localizer["FailedLabel"] @Model.FailedCount.ToString("N0")
                                 </span>
                             </div>
                             @if (Model.SkippedAlreadyExistsCount > 0)
                             {
-                                <div class="col-4">
+                                <div class="tw-w-1/3">
                                     <span class="badge bg-warning text-dark">
-                                        <i class="bi bi-exclamation-triangle me-1"></i>
+                                        <i class="bi bi-exclamation-triangle tw-me-1"></i>
                                         @Localizer["SkippedLabel"] @Model.SkippedAlreadyExistsCount.ToString("N0")
                                     </span>
                                 </div>
@@ -173,9 +173,9 @@
                         </div>
                         @if (Model.RecoveredCount > 0)
                         {
-                            <div class="mt-2">
+                            <div class="tw-mt-2">
                                 <span class="badge bg-info text-dark">
-                                    <i class="bi bi-wrench me-1"></i>
+                                    <i class="bi bi-wrench tw-me-1"></i>
                                     @Localizer["RecoveredLabel"] @Model.RecoveredCount.ToString("N0")
                                 </span>
                             </div>
@@ -185,16 +185,16 @@
 
                 @if (Model.Status == MailArchiver.Models.EmlImportJobStatus.Running && !string.IsNullOrEmpty(Model.CurrentEmailSubject))
                 {
-                    <dt class="col-sm-3">@Localizer["CurrentEmailLabel"]</dt>
-                    <dd class="col-sm-9">
+                    <dt class="sm:tw-w-1/4">@Localizer["CurrentEmailLabel"]</dt>
+                    <dd class="sm:tw-w-3/4">
                         <small class="text-muted">
                             @(Model.CurrentEmailSubject.Length > 80 ? Model.CurrentEmailSubject.Substring(0, 80) + "..." : Model.CurrentEmailSubject)
                         </small>
                     </dd>
                 }
 
-                <dt class="col-sm-3">@Localizer["CreatedLabel"]</dt>
-                <dd class="col-sm-9">
+                <dt class="sm:tw-w-1/4">@Localizer["CreatedLabel"]</dt>
+                <dd class="sm:tw-w-3/4">
                     <span class="utc-timestamp" data-utc-time="@Model.Created.ToString("yyyy-MM-ddTHH:mm:ss")">
                         @Model.Created.ToString("g")
                     </span>
@@ -202,8 +202,8 @@
 
                 @if (Model.Started.HasValue)
                 {
-                    <dt class="col-sm-3">@Localizer["StartedLabel"]</dt>
-                    <dd class="col-sm-9">
+                    <dt class="sm:tw-w-1/4">@Localizer["StartedLabel"]</dt>
+                    <dd class="sm:tw-w-3/4">
                         <span class="utc-timestamp" data-utc-time="@Model.Started.Value.ToString("yyyy-MM-ddTHH:mm:ss")">
                             @Model.Started.Value.ToString("g")
                         </span>
@@ -212,8 +212,8 @@
 
                 @if (Model.Completed.HasValue)
                 {
-                    <dt class="col-sm-3">@Localizer["CompletedLabel"]</dt>
-                    <dd class="col-sm-9">
+                    <dt class="sm:tw-w-1/4">@Localizer["CompletedLabel"]</dt>
+                    <dd class="sm:tw-w-3/4">
                         <span class="utc-timestamp" data-utc-time="@Model.Completed.Value.ToString("yyyy-MM-ddTHH:mm:ss")">
                             @Model.Completed.Value.ToString("g")
                         </span>
@@ -221,8 +221,8 @@
                     @if (Model.Started.HasValue)
                     {
                         var duration = Model.Completed.Value - Model.Started.Value;
-                        <dt class="col-sm-3">@Localizer["DurationLabel"]</dt>
-                        <dd class="col-sm-9">
+                        <dt class="sm:tw-w-1/4">@Localizer["DurationLabel"]</dt>
+                        <dd class="sm:tw-w-3/4">
                             <span class="badge bg-info">
                                 @duration.ToString(@"hh\:mm\:ss")
                             </span>
@@ -232,10 +232,10 @@
 
                 @if (!string.IsNullOrEmpty(Model.ErrorMessage))
                 {
-                    <dt class="col-sm-3">@Localizer["ErrorLabel"]</dt>
-                    <dd class="col-sm-9">
+                    <dt class="sm:tw-w-1/4">@Localizer["ErrorLabel"]</dt>
+                    <dd class="sm:tw-w-3/4">
                         <div class="alert alert-danger">
-                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                            <i class="bi bi-exclamation-triangle-fill tw-me-2"></i>
                             @Model.ErrorMessage
                         </div>
                     </dd>
@@ -244,9 +244,9 @@
 
             @if (Model.Status == MailArchiver.Models.EmlImportJobStatus.Running || Model.Status == MailArchiver.Models.EmlImportJobStatus.Queued)
             {
-                <div class="mt-4 pt-3 border-top">
+                <div class="tw-mt-6 tw-pt-4 border-top">
                     <!-- Button to trigger the modal -->
-                    <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#cancelImportModal">
+                    <button type="button" class="btn btn-warning" data-ui-toggle="dialog" data-ui-target="#cancelImportModal">
                         <i class="bi bi-stop-circle"></i> @Localizer["CancelImport"]
                     </button>
                 </div>
@@ -254,26 +254,26 @@
 
             @if (Model.Status == MailArchiver.Models.EmlImportJobStatus.Completed)
             {
-                <div class="mt-4 pt-3 border-top">
+                <div class="tw-mt-6 tw-pt-4 border-top">
                     @if (Model.FailedEntries.Any())
                     {
                         <div class="alert alert-warning">
-                            <div class="d-flex justify-content-between align-items-center" role="button"
-                                 data-bs-toggle="collapse" data-bs-target="#failedEntriesCollapse"
+                            <button type="button" class="d-flex justify-content-between align-items-center tw-w-full tw-gap-2 tw-border-0 tw-bg-transparent tw-p-0 tw-text-start tw-text-current"
+                                 data-ui-toggle="collapse" data-ui-target="#failedEntriesCollapse"
                                  aria-expanded="false" aria-controls="failedEntriesCollapse">
                                 <span>
-                                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                    <i class="bi bi-exclamation-triangle-fill tw-me-2"></i>
                                     <strong>@string.Format(Localizer["FailedFilesTitle"], Model.FailedEntries.Count.ToString("N0"))</strong>
                                 </span>
                                 <i class="bi bi-chevron-down"></i>
-                            </div>
+                            </button>
                             <div class="collapse" id="failedEntriesCollapse">
-                                <div class="mt-2">
+                                <div class="tw-mt-2">
                                     @if (Model.FailedEntries.Count >= MailArchiver.Models.EmlImportJob.MaxFailedEntries)
                                     {
-                                        <small class="text-muted d-block mb-1">@Localizer["FailedFilesTruncated"]</small>
+                                        <small class="text-muted !tw-block tw-mb-1">@Localizer["FailedFilesTruncated"]</small>
                                     }
-                                    <ul class="mb-0 small">
+                                    <ul class="tw-mb-0 tw-text-sm">
                                         @foreach (var failed in Model.FailedEntries)
                                         {
                                             <li>
@@ -289,7 +289,7 @@
                     @if (Model.RecoveredCount > 0)
                     {
                         <div class="alert alert-info">
-                            <i class="bi bi-wrench me-2"></i>
+                            <i class="bi bi-wrench tw-me-2"></i>
                             <strong>@Localizer["RecoveredTitle"]</strong>
                             @string.Format(Localizer["RecoveredSummary"], Model.RecoveredCount.ToString("N0"))
                         </div>
@@ -297,22 +297,22 @@
                     @if (Model.SkippedAlreadyExistsCount > 0)
                     {
                         <div class="alert alert-warning">
-                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                            <i class="bi bi-exclamation-triangle-fill tw-me-2"></i>
                             <strong>@Localizer["DuplicatesSkippedTitle"]</strong>
                             @string.Format(Localizer["DuplicatesSkippedSummary"], Model.SkippedAlreadyExistsCount.ToString("N0"))
                         </div>
                     }
                     <div class="alert alert-success">
-                        <i class="bi bi-check-circle-fill me-2"></i>
+                        <i class="bi bi-check-circle-fill tw-me-2"></i>
                         <strong>@Localizer["ImportCompletedTitle"]</strong>
                         @string.Format(Localizer["ImportCompletedSummary"], Model.SuccessCount.ToString("N0"), Model.FailedCount.ToString("N0"))
                     </div>
                     <div class="d-flex gap-2">
                         <a asp-controller="Emails" asp-action="Index" class="btn btn-primary">
-                            <i class="bi bi-search me-1"></i>@Localizer["SearchImportedEmails"]
+                            <i class="bi bi-search tw-me-1"></i>@Localizer["SearchImportedEmails"]
                         </a>
                         <a asp-action="ImportEml" class="btn btn-outline-success">
-                            <i class="bi bi-upload me-1"></i>@Localizer["ImportAnotherFile"]
+                            <i class="bi bi-upload tw-me-1"></i>@Localizer["ImportAnotherFile"]
                         </a>
                     </div>
                 </div>
@@ -360,19 +360,19 @@
     }
 }
 
-<!-- Bootstrap Modal for Cancel Confirmation -->
-<div class="modal fade" id="cancelImportModal" tabindex="-1" aria-labelledby="cancelImportModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+<!-- Dialog for Cancel Confirmation -->
+<dialog class="modal" id="cancelImportModal" aria-labelledby="cancelImportModalLabel">
+    <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="cancelImportModalLabel">@Localizer["CancelImport"]</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-ui-dismiss="dialog" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 @Localizer["CancelImportConfirm"]
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+                <button type="button" class="btn btn-secondary" data-ui-dismiss="dialog">@Localizer["Close"]</button>
                 <form asp-action="CancelEmlImport" method="post" style="display: inline;">
                     <input type="hidden" name="jobId" value="@Model.JobId" />
                     <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
@@ -383,4 +383,4 @@
             </div>
         </div>
     </div>
-</div>
+</dialog>

@@ -66,32 +66,32 @@
     }
 }
 
-<div class="container-fluid">
-    <div class="dashboard-hero d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-2">
+<div>
+    <div class="app-page-header">
         <div>
-            <h1 class="h3 mb-0">@Localizer["Dashboard"]</h1>
+            <h1>@Localizer["Dashboard"]</h1>
             @if (!string.IsNullOrEmpty(currentUsername))
             {
-                <div class="hero-subtitle">@string.Format(Localizer["WelcomeBack"].Value, currentUsername)</div>
+                <div class="tw-mt-1 tw-text-sm tw-text-slate-600 dark:tw-text-slate-300">@string.Format(Localizer["WelcomeBack"].Value, currentUsername)</div>
             }
         </div>
     </div>
 
     @if (AuthService.IsCurrentUserAdmin(Context) && ViewBag.ActiveJobsCount != null && ViewBag.ActiveJobsCount > 0)
     {
-        <div class="row mb-4">
+        <div class="row tw-mb-6">
             <div class="col-12">
-                <div class="alert alert-info alert-dismissible fade show alert-persistent">
-                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
+                <div class="alert alert-info alert-dismissible alert-persistent">
+                    <div class="d-flex flex-column md:tw-flex-row justify-content-between tw-items-start md:tw-items-center gap-2">
                         <div>
-                            <i class="bi bi-clock-history me-2"></i>
+                            <i class="bi bi-clock-history tw-me-2"></i>
                             <strong>@Localizer["BackgroundJobsActive"]</strong> @string.Format(Localizer["BackgroundJobsActiveCount"].Value, ViewBag.ActiveJobsCount)
                         </div>
                         <div class="d-flex align-items-center gap-2">
                             <a asp-controller="Emails" asp-action="Jobs" class="btn btn-outline-primary btn-sm">
-                                <i class="bi bi-eye me-1"></i> @Localizer["ViewJobs"]
+                                <i class="bi bi-eye tw-me-1"></i> @Localizer["ViewJobs"]
                             </a>
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            <button type="button" class="btn-close" data-ui-dismiss="alert" aria-label="Close"></button>
                         </div>
                     </div>
                 </div>
@@ -99,70 +99,54 @@
         </div>
     }
 
-    <div class="row mb-4">
-        <div class="col-6 col-md-3 mb-3">
-            <div class="card stat-card-modern bg-primary text-white h-100">
-                <div class="card-body">
-                    <i class="bi bi-envelope stat-icon"></i>
-                    <div class="stat-label">@Localizer["Emails"]</div>
-                    <div class="stat-value" data-count-target="@Model.TotalEmails">@Model.TotalEmails.ToString("N0")</div>
-                    @if (Model.ShowDirectionSplits)
-                    {
-                        <div class="stat-split">
-                            <span title="@Localizer["Incoming"]"><i class="bi bi-arrow-down-left"></i> @Model.IncomingEmails.ToString("N0")</span>
-                            <span title="@Localizer["Outgoing"]"><i class="bi bi-arrow-up-right"></i> @Model.OutgoingEmails.ToString("N0")</span>
-                        </div>
-                    }
+    <div class="tw-mb-6 tw-grid tw-grid-cols-2 tw-gap-3 md:tw-grid-cols-4 lg:tw-gap-4">
+        <div class="dashboard-metric">
+            <i class="bi bi-envelope stat-icon tw-bg-sky-100 tw-text-sky-800 dark:tw-bg-sky-950 dark:tw-text-sky-300" aria-hidden="true"></i>
+            <div class="stat-label">@Localizer["Emails"]</div>
+            <div class="stat-value" data-count-target="@Model.TotalEmails">@Model.TotalEmails.ToString("N0")</div>
+            @if (Model.ShowDirectionSplits)
+            {
+                <div class="stat-split">
+                    <span title="@Localizer["Incoming"]"><i class="bi bi-arrow-down-left"></i> @Model.IncomingEmails.ToString("N0")</span>
+                    <span title="@Localizer["Outgoing"]"><i class="bi bi-arrow-up-right"></i> @Model.OutgoingEmails.ToString("N0")</span>
                 </div>
-            </div>
+            }
         </div>
-        <div class="col-6 col-md-3 mb-3">
-            <div class="card stat-card-modern bg-success text-white h-100">
-                <div class="card-body">
-                    <i class="bi bi-person-lines-fill stat-icon"></i>
-                    <div class="stat-label">@Localizer["Accounts"]</div>
-                    <div class="stat-value" data-count-target="@Model.TotalAccounts">@Model.TotalAccounts.ToString("N0")</div>
-                    @if (Model.ShowDirectionSplits)
-                    {
-                        <div class="stat-split">
-                            <span title="@Localizer["Domains"]"><i class="bi bi-globe2"></i> @Model.AccountDomains.ToString("N0") @Localizer["Domains"]</span>
-                        </div>
-                    }
+        <div class="dashboard-metric">
+            <i class="bi bi-person-lines-fill stat-icon tw-bg-emerald-100 tw-text-emerald-800 dark:tw-bg-emerald-950 dark:tw-text-emerald-300" aria-hidden="true"></i>
+            <div class="stat-label">@Localizer["Accounts"]</div>
+            <div class="stat-value" data-count-target="@Model.TotalAccounts">@Model.TotalAccounts.ToString("N0")</div>
+            @if (Model.ShowDirectionSplits)
+            {
+                <div class="stat-split">
+                    <span title="@Localizer["Domains"]"><i class="bi bi-globe2"></i> @Model.AccountDomains.ToString("N0") @Localizer["Domains"]</span>
                 </div>
-            </div>
+            }
         </div>
-        <div class="col-6 col-md-3 mb-3">
-            <div class="card stat-card-modern bg-info text-white h-100">
-                <div class="card-body">
-                    <i class="bi bi-paperclip stat-icon"></i>
-                    <div class="stat-label">@Localizer["AttachmentsCount"]</div>
-                    <div class="stat-value" data-count-target="@Model.TotalAttachments">@Model.TotalAttachments.ToString("N0")</div>
-                    @if (Model.ShowDirectionSplits)
-                    {
-                        <div class="stat-split">
-                            <span title="@Localizer["Incoming"]"><i class="bi bi-arrow-down-left"></i> @Model.IncomingAttachments.ToString("N0")</span>
-                            <span title="@Localizer["Outgoing"]"><i class="bi bi-arrow-up-right"></i> @Model.OutgoingAttachments.ToString("N0")</span>
-                        </div>
-                    }
+        <div class="dashboard-metric">
+            <i class="bi bi-paperclip stat-icon tw-bg-violet-100 tw-text-violet-800 dark:tw-bg-violet-950 dark:tw-text-violet-300" aria-hidden="true"></i>
+            <div class="stat-label">@Localizer["AttachmentsCount"]</div>
+            <div class="stat-value" data-count-target="@Model.TotalAttachments">@Model.TotalAttachments.ToString("N0")</div>
+            @if (Model.ShowDirectionSplits)
+            {
+                <div class="stat-split">
+                    <span title="@Localizer["Incoming"]"><i class="bi bi-arrow-down-left"></i> @Model.IncomingAttachments.ToString("N0")</span>
+                    <span title="@Localizer["Outgoing"]"><i class="bi bi-arrow-up-right"></i> @Model.OutgoingAttachments.ToString("N0")</span>
                 </div>
-            </div>
+            }
         </div>
-        <div class="col-6 col-md-3 mb-3">
-            <div class="card stat-card-modern bg-warning text-dark h-100">
-                <div class="card-body">
-                    <i class="bi bi-hdd stat-icon"></i>
-                    <div class="stat-label">@Localizer["DatabaseStorage"]</div>
-                    <div class="stat-value">@Model.TotalStorageUsed</div>
-                </div>
-            </div>
+        <div class="dashboard-metric">
+            <i class="bi bi-hdd stat-icon tw-bg-amber-100 tw-text-amber-800 dark:tw-bg-amber-950 dark:tw-text-amber-300" aria-hidden="true"></i>
+            <div class="stat-label">@Localizer["DatabaseStorage"]</div>
+            <div class="stat-value">@Model.TotalStorageUsed</div>
         </div>
     </div>
 
-    <div class="row mb-4">
-        <div class="col-12 col-lg-8 mb-4">
-            <div class="card h-100">
+    <div class="row tw-mb-6">
+        <div class="col-12 col-lg-8 tw-mb-6">
+            <div class="card app-panel !tw-h-full">
                 <div class="card-header d-flex justify-content-between align-items-center@(Model.SelectablePeriods ? " flex-wrap gap-2" : "")">
-                    <span class="h6 mb-0"><i class="bi bi-bar-chart me-1"></i>@(Model.SelectablePeriods ? Localizer["EmailsPerPeriod"] : Localizer["EmailsPerMonth"])</span>
+                    <span class="h6 tw-mb-0"><i class="bi bi-bar-chart tw-me-1"></i>@(Model.SelectablePeriods ? Localizer["EmailsPerPeriod"] : Localizer["EmailsPerMonth"])</span>
                     @if (!Model.SelectablePeriods)
                     {
                         <span class="badge bg-primary">@Localizer["Last12Months"]</span>
@@ -219,10 +203,10 @@
                 </div>
             </div>
         </div>
-        <div class="col-12 col-lg-4 mb-4">
-            <div class="card h-100">
+        <div class="col-12 col-lg-4 tw-mb-6">
+            <div class="card app-panel !tw-h-full">
                 <div class="card-header d-flex justify-content-between align-items-center@(Model.SelectablePeriods ? " flex-wrap gap-2" : "")">
-                    <span class="h6 mb-0"><i class="bi bi-pie-chart me-1"></i>@Localizer["TopSenders"]</span>
+                    <span class="h6 tw-mb-0"><i class="bi bi-pie-chart tw-me-1"></i>@Localizer["TopSenders"]</span>
                     @if (!Model.SelectablePeriods)
                     {
                         <span class="badge bg-primary">@Localizer["Incoming"]</span>
@@ -248,25 +232,25 @@
         @if (Model.SelectablePeriods)
         {
             <div class="col-12">
-                <div id="chartLoadError" class="alert alert-warning py-2 mb-4 small" role="status" hidden></div>
+                <div id="chartLoadError" class="alert alert-warning py-2 tw-mb-6 tw-text-sm" role="status" hidden></div>
             </div>
         }
     </div>
 
     <div class="row">
-        <div class="col-12 col-lg-6 mb-4">
-            <div class="card h-100">
+        <div class="col-12 col-lg-6 tw-mb-6">
+            <div class="card app-panel !tw-h-full">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                    <span class="h6 mb-0"><i class="bi bi-list-ul me-1"></i>@Localizer["AccountOverview"]</span>
+                    <span class="h6 tw-mb-0"><i class="bi bi-list-ul tw-me-1"></i>@Localizer["AccountOverview"]</span>
                     <a asp-controller="MailAccounts" asp-action="Index" class="btn btn-sm btn-outline-primary">@Localizer["ShowAll"]</a>
                 </div>
-                <div class="card-body p-0">
-                    <div class="table-responsive d-none d-md-block">
-                        <table class="table table-sm table-striped table-hover mb-0">
+                <div class="card-body tw-p-0">
+                    <div class="table-responsive d-none md:!tw-block">
+                        <table class="table table-sm table-striped table-hover tw-mb-0">
                             <thead>
                                 <tr>
                                     <th>@Localizer["Name"]</th>
-                                    <th class="d-none d-lg-table-cell">@Localizer["EmailAddress"]</th>
+                                    <th class="d-none lg:!tw-table-cell">@Localizer["EmailAddress"]</th>
                                     <th>@Localizer["Count"]</th>
                                     <th>@Localizer["Storage"]</th>
                                     <th>@Localizer["LastSync"]</th>
@@ -279,35 +263,35 @@
                                         <td>
                                             @if (canManageAccounts)
                                             {
-                                                <a asp-controller="MailAccounts" asp-action="Details" asp-route-id="@account.AccountId" class="text-decoration-none">@account.AccountName</a>
+                                                <a asp-controller="MailAccounts" asp-action="Details" asp-route-id="@account.AccountId" class="tw-no-underline">@account.AccountName</a>
                                             }
                                             else
                                             {
                                                 @account.AccountName
                                             }
                                         </td>
-                                        <td class="d-none d-lg-table-cell small text-truncate" style="max-width: 200px;">@account.EmailAddress</td>
+                                        <td class="d-none lg:!tw-table-cell tw-text-sm tw-truncate" style="max-width: 200px;">@account.EmailAddress</td>
                                         <td>@account.EmailCount.ToString("N0")</td>
-                                        <td class="small text-nowrap">@account.StorageUsed</td>
+                                        <td class="tw-text-sm tw-whitespace-nowrap">@account.StorageUsed</td>
                                         <td>
                                             @if (account.IsSyncing)
                                             {
-                                                <span class="badge bg-primary small">
+                                                <span class="badge bg-primary tw-text-sm">
                                                     <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true" style="width:0.7em;height:0.7em;"></span>
                                                     @Localizer["SyncRunning"]
                                                 </span>
                                             }
                                             else if (account.IsSyncPending)
                                             {
-                                                <span class="badge bg-secondary small">@Localizer["SyncPending"]</span>
+                                                <span class="badge bg-secondary tw-text-sm">@Localizer["SyncPending"]</span>
                                             }
                                             else if (account.Provider == ProviderType.IMPORT)
                                             {
-                                                <span class="badge bg-light text-dark small">@Localizer["Never"]</span>
+                                                <span class="badge bg-light text-dark tw-text-sm">@Localizer["Never"]</span>
                                             }
                                             else if (DateTime.Now.Subtract(account.LastSyncTime).TotalHours < 24)
                                             {
-                                                <span class="badge bg-success small">
+                                                <span class="badge bg-success tw-text-sm">
                                                     <span class="utc-timestamp" data-utc-time="@account.LastSyncTime.ToString("yyyy-MM-ddTHH:mm:ss")">
                                                         @account.LastSyncTime.ToString("g")
                                                     </span>
@@ -315,7 +299,7 @@
                                             }
                                             else
                                             {
-                                                <span class="badge bg-warning small">
+                                                <span class="badge bg-warning tw-text-sm">
                                                     <span class="utc-timestamp" data-utc-time="@account.LastSyncTime.ToString("yyyy-MM-ddTHH:mm:ss")">
                                                         @account.LastSyncTime.ToString("g")
                                                     </span>
@@ -326,7 +310,7 @@
                                                 if (canManageAccounts)
                                                 {
                                                     <a asp-controller="MailAccounts" asp-action="Details" asp-route-id="@account.AccountId"
-                                                       class="ms-1 text-warning text-decoration-none"
+                                                       class="ms-1 text-warning tw-no-underline"
                                                        title="@Localizer["LastRunHadIssuesHint"]">
                                                         <i class="bi bi-exclamation-triangle-fill"></i>
                                                     </a>
@@ -343,12 +327,12 @@
                                 @if (!Model.EmailsPerAccount.Any())
                                 {
                                     <tr>
-                                        <td colspan="5" class="text-center dashboard-empty-state text-muted">
+                                        <td colspan="5" class="tw-text-center dashboard-empty-state text-muted">
                                             <i class="bi bi-inbox empty-icon"></i>
                                             <div class="empty-text">@Localizer["NoEmailAccountsFound"]</div>
                                             @if (canManageAccounts)
                                             {
-                                                <div class="mt-3">
+                                                <div class="tw-mt-4">
                                                     <a asp-controller="MailAccounts" asp-action="Create" class="btn btn-sm btn-outline-primary">
                                                         <i class="bi bi-plus-circle"></i> @Localizer["AddAccount"]
                                                     </a>
@@ -363,26 +347,26 @@
                     <div class="d-md-none">
                         @foreach (var account in Model.EmailsPerAccount)
                         {
-                            <div class="border-bottom px-3 py-2">
-                                <div class="d-flex justify-content-between align-items-start">
-                                    <div class="flex-grow-1">
-                                        <h6 class="mb-1">
+                            <div class="border-bottom tw-px-4 py-2">
+                                <div class="d-flex justify-content-between tw-items-start">
+                                    <div class="tw-grow">
+                                        <h6 class="tw-mb-1">
                                             @if (canManageAccounts)
                                             {
-                                                <a asp-controller="MailAccounts" asp-action="Details" asp-route-id="@account.AccountId" class="text-decoration-none">@account.AccountName</a>
+                                                <a asp-controller="MailAccounts" asp-action="Details" asp-route-id="@account.AccountId" class="tw-no-underline">@account.AccountName</a>
                                             }
                                             else
                                             {
                                                 @account.AccountName
                                             }
                                         </h6>
-                                        <p class="mb-1 small text-muted text-truncate">@account.EmailAddress</p>
-                                        <p class="mb-0 small">
+                                        <p class="tw-mb-1 tw-text-sm text-muted tw-truncate">@account.EmailAddress</p>
+                                        <p class="tw-mb-0 tw-text-sm">
                                             <strong>@account.EmailCount.ToString("N0")</strong> @Localizer["Emails"]
-                                            <span class="text-muted">·</span> <span class="text-nowrap">@account.StorageUsed</span>
+                                            <span class="text-muted">·</span> <span class="tw-whitespace-nowrap">@account.StorageUsed</span>
                                         </p>
                                     </div>
-                                    <div class="text-end">
+                                    <div class="tw-text-end">
                                         @if (account.IsSyncing)
                                         {
                                             <span class="badge bg-primary">
@@ -419,7 +403,7 @@
                                             if (canManageAccounts)
                                             {
                                                 <a asp-controller="MailAccounts" asp-action="Details" asp-route-id="@account.AccountId"
-                                                   class="ms-1 text-warning text-decoration-none"
+                                                   class="ms-1 text-warning tw-no-underline"
                                                    title="@Localizer["LastRunHadIssuesHint"]">
                                                     <i class="bi bi-exclamation-triangle-fill"></i>
                                                 </a>
@@ -436,12 +420,12 @@
                         }
                         @if (!Model.EmailsPerAccount.Any())
                         {
-                            <div class="text-center dashboard-empty-state text-muted">
+                            <div class="tw-text-center dashboard-empty-state text-muted">
                                 <i class="bi bi-inbox empty-icon"></i>
                                 <div class="empty-text">@Localizer["NoEmailAccountsFound"]</div>
                                 @if (canManageAccounts)
                                 {
-                                    <a asp-controller="MailAccounts" asp-action="Create" class="btn btn-sm btn-outline-primary mt-3">
+                                    <a asp-controller="MailAccounts" asp-action="Create" class="btn btn-sm btn-outline-primary tw-mt-4">
                                         <i class="bi bi-plus-circle"></i> @Localizer["AddAccount"]
                                     </a>
                                 }
@@ -451,32 +435,32 @@
                 </div>
             </div>
         </div>
-        <div class="col-12 col-lg-6 mb-4">
-            <div class="card h-100">
+        <div class="col-12 col-lg-6 tw-mb-6">
+            <div class="card app-panel !tw-h-full">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                    <span class="h6 mb-0"><i class="bi bi-clock-history me-1"></i>@Localizer["RecentEmails"]</span>
+                    <span class="h6 tw-mb-0"><i class="bi bi-clock-history tw-me-1"></i>@Localizer["RecentEmails"]</span>
                     <a asp-controller="Emails" asp-action="Index" class="btn btn-sm btn-outline-primary">@Localizer["ShowAll"]</a>
                 </div>
-                <div class="card-body p-0">
-                    <div class="list-group list-group-flush">
+                <div class="card-body tw-p-0">
+                    <div class="list-group">
                         @foreach (var email in Model.RecentEmails)
                         {
                             <a href="@Url.Action("Details", "Emails", new { id = email.Id })" class="list-group-item list-group-item-action recent-email-item">
-                                <div class="d-flex w-100 justify-content-between align-items-start">
-                                    <div class="d-flex align-items-start flex-grow-1 flex-min-0 me-2">
-                                        <div class="avatar-initial me-2" data-sender="@email.From"></div>
-                                        <div class="flex-grow-1 flex-min-0">
-                                            <h6 class="mb-1 text-truncate">
+                                <div class="d-flex tw-w-full justify-content-between tw-items-start">
+                                    <div class="d-flex tw-items-start tw-grow flex-min-0 tw-me-2">
+                                        <div class="avatar-initial tw-me-2" data-sender="@email.From"></div>
+                                        <div class="tw-grow flex-min-0">
+                                            <h6 class="tw-mb-1 tw-truncate">
                                                 <span class="direction-dot @(email.IsOutgoing ? "outgoing" : "incoming")"></span>
                                                 @email.Subject
                                             </h6>
-                                            <p class="mb-1 small text-truncate text-muted">@email.From</p>
+                                            <p class="tw-mb-1 tw-text-sm tw-truncate text-muted">@email.From</p>
                                             <small class="text-muted">
-                                                <i class="bi bi-person me-1"></i>@email.MailAccountName
+                                                <i class="bi bi-person tw-me-1"></i>@email.MailAccountName
                                             </small>
                                         </div>
                                     </div>
-                                    <div class="text-end text-nowrap">
+                                    <div class="tw-text-end tw-whitespace-nowrap">
                                         <small class="text-muted">
                                             @email.SentDate.ToString("g")
                                         </small>
@@ -486,7 +470,7 @@
                         }
                         @if (!Model.RecentEmails.Any())
                         {
-                            <div class="list-group-item text-center dashboard-empty-state text-muted">
+                            <div class="list-group-item tw-text-center dashboard-empty-state text-muted">
                                 <i class="bi bi-inbox empty-icon"></i>
                                 <div class="empty-text">@Localizer["NoEmailsArchivedYet"]</div>
                             </div>
@@ -501,11 +485,11 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header">
-                    <h6 class="mb-0"><i class="bi bi-lightning me-1"></i>@Localizer["QuickActions"]</h6>
+                    <h6 class="tw-mb-0"><i class="bi bi-lightning tw-me-1"></i>@Localizer["QuickActions"]</h6>
                 </div>
                 <div class="card-body">
                     <div class="row g-3">
-                        <div class="col-6 col-md-3">
+                        <div class="tw-w-1/2 md:tw-w-1/4">
                             <a asp-controller="Emails" asp-action="Index" class="action-card action-primary">
                                 <div class="action-icon-circle">
                                     <i class="bi bi-search"></i>
@@ -515,7 +499,7 @@
                         </div>
                         @if (canManageAccounts)
                         {
-                            <div class="col-6 col-md-3">
+                            <div class="tw-w-1/2 md:tw-w-1/4">
                                 <a asp-controller="MailAccounts" asp-action="Create" class="action-card action-success">
                                     <div class="action-icon-circle">
                                         <i class="bi bi-plus-circle"></i>
@@ -523,7 +507,7 @@
                                     <div class="action-label">@Localizer["AddAccount"]</div>
                                 </a>
                             </div>
-                            <div class="col-6 col-md-3">
+                            <div class="tw-w-1/2 md:tw-w-1/4">
                                 <a asp-controller="MailAccounts" asp-action="Index" class="action-card action-info">
                                     <div class="action-icon-circle">
                                         <i class="bi bi-person-gear"></i>
@@ -534,17 +518,17 @@
                         }
                         @if (AuthService.IsCurrentUserAdmin(Context))
                         {
-                            <div class="col-6 col-md-3">
-                                <a asp-controller="Emails" asp-action="Jobs" class="action-card action-warning position-relative">
+                            <div class="tw-w-1/2 md:tw-w-1/4">
+                                <a asp-controller="Emails" asp-action="Jobs" class="action-card action-warning tw-relative">
                                     <div class="action-icon-circle">
                                         <i class="bi bi-clock-history"></i>
                                     </div>
                                     <div class="action-label">@Localizer["BackgroundJobs"]</div>
                                     @if (ViewBag.ActiveJobsCount != null && ViewBag.ActiveJobsCount > 0)
                                     {
-                                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                        <span class="tw-absolute tw-top-0 tw-start-full translate-middle badge tw-rounded-full bg-danger">
                                             @ViewBag.ActiveJobsCount
-                                            <span class="visually-hidden">@Localizer["ActiveJobs"]</span>
+                                            <span class="tw-sr-only">@Localizer["ActiveJobs"]</span>
                                         </span>
                                     }
                                 </a>

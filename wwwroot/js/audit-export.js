@@ -34,7 +34,7 @@
         }
         if (job.status === 'Queued' || job.status === 'Running') {
             var token = document.querySelector('#auditExportJobs input[name="__RequestVerificationToken"]');
-            actions += '<form method="post" action="/Logs/CancelAuditExport" class="d-inline">' +
+            actions += '<form method="post" action="/Logs/CancelAuditExport" class="!tw-inline">' +
                 '<input type="hidden" name="__RequestVerificationToken" value="' + (token ? token.value : '') + '" />' +
                 '<input type="hidden" name="jobId" value="' + escapeHtml(job.jobId) + '" />' +
                 '<button type="submit" class="btn btn-outline-danger btn-sm" title="Abbrechen" ' +
@@ -76,7 +76,7 @@
             var percent = job.totalEmails > 0 ? Math.round(job.processedEmails * 100 / job.totalEmails) : 0;
             if (!progressBarContainer && badge) {
                 badge.insertAdjacentHTML('afterend',
-                    '<div class="progress mt-1" style="height: 5px;">' +
+                    '<div class="progress tw-mt-1" style="height: 5px;">' +
                     '<div class="progress-bar progress-bar-striped progress-bar-animated audit-progress-bar" role="progressbar" style="width: 0%"></div>' +
                     '</div>');
             }

@@ -20,7 +20,7 @@
                 @Html.ValidationMessage("password", new { @class = "text-danger" })
             </div>
             
-            <div class="d-flex justify-content-center gap-2">
+            <div class="d-flex tw-justify-center gap-2">
                 <button type="submit" class="btn btn-danger">@Localizer["DisableTwoFactor"]</button>
                 <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">@Localizer["Cancel"]</a>
             </div>

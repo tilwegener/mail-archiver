@@ -6,25 +6,25 @@
 
 <div class="container">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-0">@Localizer["CsvImportTitle"]</h1>
+        <h1 class="h3 tw-mb-0">@Localizer["CsvImportTitle"]</h1>
         <a asp-action="Index" class="btn btn-outline-secondary">
             <i class="bi bi-arrow-left"></i> @Localizer["BackToAccounts"]
         </a>
     </div>
 
     <div class="msa-info-banner mb-3">
-        <div class="d-flex align-items-start">
-            <i class="bi bi-info-circle-fill me-2 mt-1"></i>
+        <div class="d-flex tw-items-start">
+            <i class="bi bi-info-circle-fill tw-me-2 tw-mt-1"></i>
             <div>
                 <strong>@Localizer["CsvImportInformation"]</strong>
-                <ul class="mb-2 mt-1">
+                <ul class="tw-mb-2 tw-mt-1">
                     <li>@Localizer["CsvImportFormatHelp"]</li>
                     <li>@Localizer["CsvImportCommonServerHelp"]</li>
                     <li>@Localizer["CsvImportNoConnectionTest"]</li>
                     <li>@Localizer["CsvImportAdminOnlyNote"]</li>
                 </ul>
                 <a asp-action="DownloadExampleCsv" class="btn btn-sm btn-outline-info">
-                    <i class="bi bi-download me-1"></i> @Localizer["DownloadExampleCsv"]
+                    <i class="bi bi-download tw-me-1"></i> @Localizer["DownloadExampleCsv"]
                 </a>
             </div>
         </div>
@@ -32,7 +32,7 @@
 
     <div class="card">
         <div class="card-header bg-light">
-            <span class="h6 mb-0"><i class="bi bi-file-earmark-spreadsheet me-1"></i>@Localizer["CsvImportSettingsTitle"]</span>
+            <span class="h6 tw-mb-0"><i class="bi bi-file-earmark-spreadsheet tw-me-1"></i>@Localizer["CsvImportSettingsTitle"]</span>
         </div>
         <div class="card-body">
             <form asp-action="ImportCsv" method="post" enctype="multipart/form-data" id="csvImportForm">
@@ -41,7 +41,7 @@
 
                 <div class="form-section">
                     <div class="form-section-header">
-                        <i class="bi bi-file-earmark-arrow-up me-1"></i> @Localizer["CsvFile"]
+                        <i class="bi bi-file-earmark-arrow-up tw-me-1"></i> @Localizer["CsvFile"]
                     </div>
 
                     <div class="mb-3">
@@ -54,7 +54,7 @@
 
                 <div class="form-section">
                     <div class="form-section-header">
-                        <i class="bi bi-server me-1"></i> @Localizer["CommonServerSettings"]
+                        <i class="bi bi-server tw-me-1"></i> @Localizer["CommonServerSettings"]
                     </div>
 
                     <div class="alert alert-light border mb-3">
@@ -62,17 +62,17 @@
                     </div>
 
                     <div class="row">
-                        <div class="col-md-6 mb-3">
+                        <div class="md:tw-w-1/2 mb-3">
                             <label asp-for="ImapServer" class="form-label">@Localizer["ImapServerLabel"]</label>
                             <input asp-for="ImapServer" class="form-control" placeholder="mail.example.com" />
                             <span asp-validation-for="ImapServer" class="text-danger"></span>
                         </div>
-                        <div class="col-md-3 mb-3">
+                        <div class="md:tw-w-1/4 mb-3">
                             <label asp-for="ImapPort" class="form-label">@Localizer["ImapPortLabel"]</label>
                             <input asp-for="ImapPort" class="form-control" type="number" min="1" max="65535" />
                             <span asp-validation-for="ImapPort" class="text-danger"></span>
                         </div>
-                        <div class="col-md-3 mb-3 d-flex align-items-center">
+                        <div class="md:tw-w-1/4 mb-3 d-flex align-items-center">
                             <div class="form-check form-switch">
                                 <input asp-for="UseSSL" class="form-check-input" type="checkbox" role="switch">
                                 <label asp-for="UseSSL" class="form-check-label">@Localizer["UseSslLabel"]</label>
@@ -81,12 +81,12 @@
                     </div>
 
                     <div class="row">
-                        <div class="col-md-6 mb-3">
+                        <div class="md:tw-w-1/2 mb-3">
                             <label asp-for="NamePrefix" class="form-label">@Localizer["NamePrefix"]</label>
                             <input asp-for="NamePrefix" class="form-control" placeholder="IMAP" />
                             <div class="form-text">@Localizer["NamePrefixHelp"]</div>
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="md:tw-w-1/2 mb-3">
                             <div class="form-check form-switch">
                                 <input asp-for="SkipExisting" class="form-check-input" type="checkbox" role="switch">
                                 <label asp-for="SkipExisting" class="form-check-label">@Localizer["SkipExisting"]</label>
@@ -105,7 +105,7 @@
 
                 <details class="form-advanced mb-3">
                     <summary class="form-advanced-summary">
-                        <i class="bi bi-trash3 me-1"></i> @Localizer["EmailDeletion"]
+                        <i class="bi bi-trash3 tw-me-1"></i> @Localizer["EmailDeletion"]
                     </summary>
                     <div class="form-advanced-body">
                         <div class="mb-3">
@@ -123,7 +123,7 @@
                     </div>
                 </details>
 
-                <div class="mt-4 d-flex gap-2">
+                <div class="tw-mt-6 d-flex gap-2">
                     <button type="submit" class="btn btn-primary" id="saveBtn">
                         <i class="bi bi-upload"></i> @Localizer["CsvImportSubmit"]
                     </button>

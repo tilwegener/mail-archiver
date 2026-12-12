@@ -14,7 +14,7 @@
         <h1 class="h3">@Localizer["BackgroundJobsTitle"]</h1>
         <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
             <i class="bi bi-arrow-left"></i>
-            <span class="d-none d-sm-inline">@Localizer["BackToArchive"]</span>
+            <span class="d-none sm:!tw-inline">@Localizer["BackToArchive"]</span>
         </a>
     </div>
     @* Sync Jobs Section - Always at the top *@
@@ -23,16 +23,16 @@
         var syncJobs = ViewBag.SyncJobs as List<MailArchiver.Models.SyncJob>;
         if (syncJobs != null && syncJobs.Any())
         {
-            <div class="card mb-4">
-                <div class="card-header"><span class="h6 mb-0"><i class="bi bi-arrow-clockwise me-2"></i>@Localizer["SynchronizationJobs"] <span class="badge bg-secondary">@Localizer["Last20"]</span></span></div>
+            <div class="card tw-mb-6">
+                <div class="card-header"><span class="h6 tw-mb-0"><i class="bi bi-arrow-clockwise tw-me-2"></i>@Localizer["SynchronizationJobs"] <span class="badge bg-secondary">@Localizer["Last20"]</span></span></div>
                 <div class="card-body">
-                    <div class="table-responsive d-none d-lg-block">
-                        <table class="table table-striped table-hover table-sm mb-0">
+                    <div class="table-responsive d-none lg:!tw-block">
+                        <table class="table table-striped table-hover table-sm tw-mb-0">
                             <thead class="table-dark">
                                 <tr>
                                     <th>@Localizer["Account"]</th>
-                                    <th>@Localizer["Status"]<i class="bi bi-question-circle-fill text-muted ms-1 align-middle" style="cursor: help; font-size: 0.7rem;" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="@Localizer["SyncStatusTooltip"]" tabindex="0" role="button" aria-label="@Localizer["SyncStatusTooltip"]"></i></th>
-                                    <th>@Localizer["Progress"]<i class="bi bi-question-circle-fill text-muted ms-1 align-middle" style="cursor: help; font-size: 0.7rem;" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="@Localizer["SyncProgressTooltip"]" tabindex="0" role="button" aria-label="@Localizer["SyncProgressTooltip"]"></i></th>
+                                    <th>@Localizer["Status"]<i class="bi bi-question-circle-fill text-muted ms-1 tw-align-middle" style="cursor: help; font-size: 0.7rem;" data-tooltip="@Localizer["SyncStatusTooltip"]" tabindex="0" role="button" aria-label="@Localizer["SyncStatusTooltip"]"></i></th>
+                                    <th>@Localizer["Progress"]<i class="bi bi-question-circle-fill text-muted ms-1 tw-align-middle" style="cursor: help; font-size: 0.7rem;" data-tooltip="@Localizer["SyncProgressTooltip"]" tabindex="0" role="button" aria-label="@Localizer["SyncProgressTooltip"]"></i></th>
                                     <th>@Localizer["EmailsLabel"]</th>
                                     <th>@Localizer["Started"]</th>
                                     <th>@Localizer["Duration"]</th>
@@ -64,7 +64,7 @@
                                         <td>
                                             @if (job.ProcessedEmails > 0 || job.DeletedEmails > 0 || job.NewEmails > 0 || job.FailedEmails > 0)
                                             {
-                                                <div class="small">
+                                                <div class="tw-text-sm">
                                                     <div>@Localizer["ProcessedSuffix"]: <strong>@job.ProcessedEmails.ToString("N0")</strong></div>
                                                     <div class="text-success">@Localizer["New"]: @job.NewEmails.ToString("N0")</div>
                                                     @if (job.DeletedEmails > 0)
@@ -87,13 +87,13 @@
                                             @if (job.Status == MailArchiver.Models.SyncJobStatus.Running && MailArchiver.Services.JobOwnership.MayCancel(currentUser, currentIsAdmin, job.UserId))
                                             {
                                                 <!-- Button to trigger the modal -->
-                                                <button type="button" class="btn btn-outline-warning btn-sm" data-bs-toggle="modal" data-bs-target="#cancelSyncJobModal-@job.JobId">
+                                                <button type="button" class="btn btn-outline-warning btn-sm" data-ui-toggle="dialog" data-ui-target="#cancelSyncJobModal-@job.JobId">
                                                     @Localizer["CancelJob"]
                                                 </button>
                                             }
                                             else if (job.Status == MailArchiver.Models.SyncJobStatus.Completed && job.FailedEmails > 0 && !job.FailuresAcknowledged)
                                             {
-                                                <button type="button" class="btn btn-outline-success btn-sm" data-bs-toggle="modal" data-bs-target="#acknowledgeFailuresModal-@job.JobId">
+                                                <button type="button" class="btn btn-outline-success btn-sm" data-ui-toggle="dialog" data-ui-target="#acknowledgeFailuresModal-@job.JobId">
                                                     <i class="bi bi-check2-all"></i> @Localizer["AcknowledgeFailures"]
                                                 </button>
                                             }
@@ -112,13 +112,13 @@
                         {
                             <div class="card mb-3 border-primary">
                                 <div class="card-body">
-                                    <div class="d-flex justify-content-between align-items-start mb-2"><h6 class="card-title mb-0"><i class="bi bi-arrow-clockwise me-1"></i>@job.AccountName</h6>@{ var syncStatusClass = job.Status switch { MailArchiver.Models.SyncJobStatus.Running => "primary", MailArchiver.Models.SyncJobStatus.Completed => "success", MailArchiver.Models.SyncJobStatus.Failed => "danger", MailArchiver.Models.SyncJobStatus.Cancelled => "warning", _ => "secondary" }; }<span class="badge bg-@syncStatusClass">@Localizer[job.Status.ToString()]</span></div>
-                                    @if (job.Status == MailArchiver.Models.SyncJobStatus.Running){<div class="mb-2">@{ var progressPercent = job.TotalFolders > 0 ? (job.ProcessedFolders * 100.0 / job.TotalFolders) : 0; }<div class="progress" style="height: 20px;"><div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: @progressPercent.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)%">@progressPercent.ToString("F0")%</div></div><small class="text-muted">@Localizer["Folders"]: @job.ProcessedFolders/@job.TotalFolders</small></div>}
-                                    <div class="mb-2"><small><strong>@Localizer["Started"]:</strong> <span class="utc-timestamp" data-utc-time="@job.Started.ToString("yyyy-MM-ddTHH:mm:ss")">@job.Started.ToString("g")</span> | <strong>@Localizer["Duration"]:</strong> @if (job.Completed.HasValue){ var duration = job.Completed.Value - job.Started; @duration.ToString(@"hh\:mm\:ss")} else { var duration = DateTime.UtcNow - job.Started; @duration.ToString(@"hh\:mm\:ss")}</small></div>
-                                    @if (job.ProcessedEmails > 0 || job.DeletedEmails > 0 || job.NewEmails > 0 || job.FailedEmails > 0){<div class="mb-0"><small><span class="text-success">@Localizer["New"]: @job.NewEmails.ToString("N0")</span> | <span class="text-primary">@Localizer["ProcessedSuffix"]: @job.ProcessedEmails.ToString("N0")</span>@if (job.DeletedEmails > 0){<span> | <span class="text-warning">@Localizer["Deleted"]: @job.DeletedEmails.ToString("N0")</span></span> }@if (job.FailedEmails > 0){<span> | <span class="text-danger">@Localizer["Failed"]: @job.FailedEmails.ToString("N0")</span></span>}</small></div>}
-                                    @if (job.Status == MailArchiver.Models.SyncJobStatus.Running && MailArchiver.Services.JobOwnership.MayCancel(currentUser, currentIsAdmin, job.UserId)){<div class="mt-2"><form asp-action="CancelSyncJob" method="post" style="display: inline;" onsubmit="return confirm('@Localizer["CancelJobConfirm"]');"><input type="hidden" name="jobId" value="@job.JobId" /><button type="submit" class="btn btn-outline-warning btn-sm">@Localizer["CancelJob"]</button></form></div>}
-                                    else if (job.Status == MailArchiver.Models.SyncJobStatus.Completed && job.FailedEmails > 0 && !job.FailuresAcknowledged){<div class="mt-2"><button type="button" class="btn btn-outline-success btn-sm" data-bs-toggle="modal" data-bs-target="#acknowledgeFailuresModal-@job.JobId"><i class="bi bi-check2-all"></i> @Localizer["AcknowledgeFailures"]</button></div>}
-                                    else if (job.Status == MailArchiver.Models.SyncJobStatus.Completed && job.FailuresAcknowledged){<div class="mt-2"><span class="badge bg-success"><i class="bi bi-check2-all"></i> @Localizer["FailuresAcknowledged"]</span></div>}
+                                    <div class="d-flex justify-content-between tw-items-start tw-mb-2"><h6 class="card-title tw-mb-0"><i class="bi bi-arrow-clockwise tw-me-1"></i>@job.AccountName</h6>@{ var syncStatusClass = job.Status switch { MailArchiver.Models.SyncJobStatus.Running => "primary", MailArchiver.Models.SyncJobStatus.Completed => "success", MailArchiver.Models.SyncJobStatus.Failed => "danger", MailArchiver.Models.SyncJobStatus.Cancelled => "warning", _ => "secondary" }; }<span class="badge bg-@syncStatusClass">@Localizer[job.Status.ToString()]</span></div>
+                                    @if (job.Status == MailArchiver.Models.SyncJobStatus.Running){<div class="tw-mb-2">@{ var progressPercent = job.TotalFolders > 0 ? (job.ProcessedFolders * 100.0 / job.TotalFolders) : 0; }<div class="progress" style="height: 20px;"><div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: @progressPercent.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)%">@progressPercent.ToString("F0")%</div></div><small class="text-muted">@Localizer["Folders"]: @job.ProcessedFolders/@job.TotalFolders</small></div>}
+                                    <div class="tw-mb-2"><small><strong>@Localizer["Started"]:</strong> <span class="utc-timestamp" data-utc-time="@job.Started.ToString("yyyy-MM-ddTHH:mm:ss")">@job.Started.ToString("g")</span> | <strong>@Localizer["Duration"]:</strong> @if (job.Completed.HasValue){ var duration = job.Completed.Value - job.Started; @duration.ToString(@"hh\:mm\:ss")} else { var duration = DateTime.UtcNow - job.Started; @duration.ToString(@"hh\:mm\:ss")}</small></div>
+                                    @if (job.ProcessedEmails > 0 || job.DeletedEmails > 0 || job.NewEmails > 0 || job.FailedEmails > 0){<div class="tw-mb-0"><small><span class="text-success">@Localizer["New"]: @job.NewEmails.ToString("N0")</span> | <span class="text-primary">@Localizer["ProcessedSuffix"]: @job.ProcessedEmails.ToString("N0")</span>@if (job.DeletedEmails > 0){<span> | <span class="text-warning">@Localizer["Deleted"]: @job.DeletedEmails.ToString("N0")</span></span> }@if (job.FailedEmails > 0){<span> | <span class="text-danger">@Localizer["Failed"]: @job.FailedEmails.ToString("N0")</span></span>}</small></div>}
+                                    @if (job.Status == MailArchiver.Models.SyncJobStatus.Running && MailArchiver.Services.JobOwnership.MayCancel(currentUser, currentIsAdmin, job.UserId)){<div class="tw-mt-2"><form asp-action="CancelSyncJob" method="post" style="display: inline;" onsubmit="return confirm('@Localizer["CancelJobConfirm"]');"><input type="hidden" name="jobId" value="@job.JobId" /><button type="submit" class="btn btn-outline-warning btn-sm">@Localizer["CancelJob"]</button></form></div>}
+                                    else if (job.Status == MailArchiver.Models.SyncJobStatus.Completed && job.FailedEmails > 0 && !job.FailuresAcknowledged){<div class="tw-mt-2"><button type="button" class="btn btn-outline-success btn-sm" data-ui-toggle="dialog" data-ui-target="#acknowledgeFailuresModal-@job.JobId"><i class="bi bi-check2-all"></i> @Localizer["AcknowledgeFailures"]</button></div>}
+                                    else if (job.Status == MailArchiver.Models.SyncJobStatus.Completed && job.FailuresAcknowledged){<div class="tw-mt-2"><span class="badge bg-success"><i class="bi bi-check2-all"></i> @Localizer["FailuresAcknowledged"]</span></div>}
                                 </div>
                             </div>
                         }
@@ -138,19 +138,19 @@
             {
                 @if (job.Status == MailArchiver.Models.SyncJobStatus.Running)
                 {
-                    <!-- Bootstrap Modal for Cancel Confirmation -->
-                    <div class="modal fade" id="cancelSyncJobModal-@job.JobId" tabindex="-1" aria-labelledby="cancelSyncJobModalLabel-@job.JobId" aria-hidden="true">
-                        <div class="modal-dialog modal-dialog-centered">
+                    <!-- Dialog for Cancel Confirmation -->
+                    <dialog class="modal" id="cancelSyncJobModal-@job.JobId" aria-labelledby="cancelSyncJobModalLabel-@job.JobId">
+                        <div class="modal-dialog">
                             <div class="modal-content">
                                 <div class="modal-header">
                                     <h5 class="modal-title" id="cancelSyncJobModalLabel-@job.JobId">@Localizer["CancelJob"]</h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    <button type="button" class="btn-close" data-ui-dismiss="dialog" aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
                                     @Localizer["CancelJobConfirm"]
                                 </div>
                                 <div class="modal-footer">
-                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+                                    <button type="button" class="btn btn-secondary" data-ui-dismiss="dialog">@Localizer["Close"]</button>
                                     <form asp-action="CancelSyncJob" method="post" style="display: inline;">
                                         <input type="hidden" name="jobId" value="@job.JobId" />
                                         <button type="submit" class="btn btn-warning">
@@ -160,23 +160,23 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </dialog>
                 }
                 @if (job.Status == MailArchiver.Models.SyncJobStatus.Completed && job.FailedEmails > 0 && !job.FailuresAcknowledged)
                 {
-                    <!-- Bootstrap Modal for Acknowledge Failures Confirmation -->
-                    <div class="modal fade" id="acknowledgeFailuresModal-@job.JobId" tabindex="-1" aria-labelledby="acknowledgeFailuresModalLabel-@job.JobId" aria-hidden="true">
-                        <div class="modal-dialog modal-dialog-centered">
+                    <!-- Dialog for Acknowledge Failures Confirmation -->
+                    <dialog class="modal" id="acknowledgeFailuresModal-@job.JobId" aria-labelledby="acknowledgeFailuresModalLabel-@job.JobId">
+                        <div class="modal-dialog">
                             <div class="modal-content">
                                 <div class="modal-header">
                                     <h5 class="modal-title" id="acknowledgeFailuresModalLabel-@job.JobId">@Localizer["AcknowledgeFailures"]</h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    <button type="button" class="btn-close" data-ui-dismiss="dialog" aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
                                     @Localizer["AcknowledgeFailuresConfirm"]
                                 </div>
                                 <div class="modal-footer">
-                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+                                    <button type="button" class="btn btn-secondary" data-ui-dismiss="dialog">@Localizer["Close"]</button>
                                     <form asp-action="AcknowledgeSyncFailures" method="post" style="display: inline;">
                                         <input type="hidden" name="jobId" value="@job.JobId" />
                                         <button type="submit" class="btn btn-success">
@@ -186,7 +186,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </dialog>
                 }
             }
         }
@@ -198,13 +198,13 @@
         var emlImportJobs = ViewBag.EmlImportJobs as List<MailArchiver.Models.EmlImportJob>;
         if (emlImportJobs != null && emlImportJobs.Any())
         {
-            <div class="card mb-4">
+            <div class="card tw-mb-6">
                 <div class="card-header">
-                    <span class="h6 mb-0"><i class="bi bi-upload me-2"></i>@Localizer["EMLImportJobs"]</span>
+                    <span class="h6 tw-mb-0"><i class="bi bi-upload tw-me-2"></i>@Localizer["EMLImportJobs"]</span>
                 </div>
                 <div class="card-body">
-                    <div class="table-responsive d-none d-lg-block">
-                        <table class="table table-striped table-hover table-sm mb-0">
+                    <div class="table-responsive d-none lg:!tw-block">
+                        <table class="table table-striped table-hover table-sm tw-mb-0">
                             <thead class="table-dark">
                                 <tr>
                                     <th>@Localizer["JobID"]</th>
@@ -279,7 +279,7 @@
                                         <td>
                                             @if (job.ProcessedEmails > 0)
                                             {
-                                                <div class="small">
+                                                <div class="tw-text-sm">
                                                     <div>@Localizer["ProcessedSuffix"]: <strong>@job.ProcessedEmails.ToString("N0")</strong></div>
                                                      <div class="text-success">@Localizer["SuccessLabel"] @job.SuccessCount.ToString("N0")</div>
                                                      @if (job.FailedCount > 0)
@@ -317,7 +317,7 @@
                                                 @if (job.Status == MailArchiver.Models.EmlImportJobStatus.Running || job.Status == MailArchiver.Models.EmlImportJobStatus.Queued)
                                                 {
                                                     <!-- Button to trigger the modal -->
-                                                    <button type="button" class="btn btn-outline-warning btn-sm" data-bs-toggle="modal" data-bs-target="#cancelEmlImportModal-@job.JobId">
+                                                    <button type="button" class="btn btn-outline-warning btn-sm" data-ui-toggle="dialog" data-ui-target="#cancelEmlImportModal-@job.JobId">
                                                         @Localizer["CancelImport"]
                                                     </button>
                                                 }
@@ -333,11 +333,11 @@
                         {
                             <div class="card mb-3 border-info">
                                 <div class="card-body">
-                                    <div class="d-flex justify-content-between align-items-start mb-2"><h6 class="card-title mb-0"><i class="bi bi-upload me-1"></i>@(job.FileName.Length > 25 ? job.FileName.Substring(0, 25) + "..." : job.FileName)</h6>@{ var emlStatusClass = job.Status switch { MailArchiver.Models.EmlImportJobStatus.Running => "primary", MailArchiver.Models.EmlImportJobStatus.Completed => "success", MailArchiver.Models.EmlImportJobStatus.Failed => "danger", MailArchiver.Models.EmlImportJobStatus.Cancelled => "warning", _ => "secondary" }; }<span class="badge bg-@emlStatusClass">@Localizer[job.Status.ToString()]</span></div>
-                                    <div class="mb-2"><small><strong>@Localizer["JobID"]</strong> <code>@job.JobId.Substring(0, 8)...</code></small><br><small><strong>@Localizer["FileName"]</strong> @{ string[] sizes = { "B", "KB", "MB", "GB", "TB" }; int counter = 0; decimal number = job.FileSize; while (Math.Round(number / 1024) >= 1){ number /= 1024; counter++; } }@($"{number:n1} {sizes[counter]}")</small><br><small><strong>@Localizer["CreatedLabel"]</strong> <span class="utc-timestamp" data-utc-time="@job.Created.ToString("yyyy-MM-ddTHH:mm:ss")">@job.Created.ToString("g")</span></small></div>
-                                    <div class="mb-2">@{ var emlProgressPercent = job.FileSize > 0 ? (job.ProcessedBytes * 100.0 / job.FileSize) : 0; }<div class="progress" style="height: 20px;"><div class="progress-bar @(job.Status == MailArchiver.Models.EmlImportJobStatus.Running ? "progress-bar-striped progress-bar-animated" : "")" role="progressbar" style="width: @emlProgressPercent.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)%">@emlProgressPercent.ToString("F0")%</div></div></div>
-                                    @if (job.ProcessedEmails > 0){<div class="mb-2"><small><span class="text-success">@Localizer["SuccessLabel"] @job.SuccessCount.ToString("N0")</span> | <span class="text-danger">@Localizer["FailedLabel"] @job.FailedCount.ToString("N0")</span>@if (job.RecoveredCount > 0){<span> | <span class="text-info">@Localizer["RecoveredLabel"] @job.RecoveredCount.ToString("N0")</span></span>}@if (job.SkippedAlreadyExistsCount > 0){<span> | <span class="text-warning">@Localizer["SkippedLabel"] @job.SkippedAlreadyExistsCount.ToString("N0")</span></span>} | @Localizer["EmailsLabel"]: @job.ProcessedEmails.ToString("N0")</small></div>}
-                                    <div class="d-grid gap-2 d-md-flex"><a asp-controller="MailAccounts" asp-action="EmlImportStatus" asp-route-jobId="@job.JobId" class="btn btn-outline-primary btn-sm flex-fill"><i class="bi bi-eye"></i> @Localizer["Details"]</a>@if (job.Status == MailArchiver.Models.EmlImportJobStatus.Running || job.Status == MailArchiver.Models.EmlImportJobStatus.Queued){<form asp-controller="MailAccounts" asp-action="CancelEmlImport" method="post" class="flex-fill" onsubmit="return confirm('@Localizer["CancelImportConfirm"]');"><input type="hidden" name="jobId" value="@job.JobId" /><button type="submit" class="btn btn-outline-warning btn-sm w-100"><i class="bi bi-stop"></i> @Localizer["CancelImport"]</button></form>}</div>
+                                    <div class="d-flex justify-content-between tw-items-start tw-mb-2"><h6 class="card-title tw-mb-0"><i class="bi bi-upload tw-me-1"></i>@(job.FileName.Length > 25 ? job.FileName.Substring(0, 25) + "..." : job.FileName)</h6>@{ var emlStatusClass = job.Status switch { MailArchiver.Models.EmlImportJobStatus.Running => "primary", MailArchiver.Models.EmlImportJobStatus.Completed => "success", MailArchiver.Models.EmlImportJobStatus.Failed => "danger", MailArchiver.Models.EmlImportJobStatus.Cancelled => "warning", _ => "secondary" }; }<span class="badge bg-@emlStatusClass">@Localizer[job.Status.ToString()]</span></div>
+                                    <div class="tw-mb-2"><small><strong>@Localizer["JobID"]</strong> <code>@job.JobId.Substring(0, 8)...</code></small><br><small><strong>@Localizer["FileName"]</strong> @{ string[] sizes = { "B", "KB", "MB", "GB", "TB" }; int counter = 0; decimal number = job.FileSize; while (Math.Round(number / 1024) >= 1){ number /= 1024; counter++; } }@($"{number:n1} {sizes[counter]}")</small><br><small><strong>@Localizer["CreatedLabel"]</strong> <span class="utc-timestamp" data-utc-time="@job.Created.ToString("yyyy-MM-ddTHH:mm:ss")">@job.Created.ToString("g")</span></small></div>
+                                    <div class="tw-mb-2">@{ var emlProgressPercent = job.FileSize > 0 ? (job.ProcessedBytes * 100.0 / job.FileSize) : 0; }<div class="progress" style="height: 20px;"><div class="progress-bar @(job.Status == MailArchiver.Models.EmlImportJobStatus.Running ? "progress-bar-striped progress-bar-animated" : "")" role="progressbar" style="width: @emlProgressPercent.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)%">@emlProgressPercent.ToString("F0")%</div></div></div>
+                                    @if (job.ProcessedEmails > 0){<div class="tw-mb-2"><small><span class="text-success">@Localizer["SuccessLabel"] @job.SuccessCount.ToString("N0")</span> | <span class="text-danger">@Localizer["FailedLabel"] @job.FailedCount.ToString("N0")</span>@if (job.RecoveredCount > 0){<span> | <span class="text-info">@Localizer["RecoveredLabel"] @job.RecoveredCount.ToString("N0")</span></span>}@if (job.SkippedAlreadyExistsCount > 0){<span> | <span class="text-warning">@Localizer["SkippedLabel"] @job.SkippedAlreadyExistsCount.ToString("N0")</span></span>} | @Localizer["EmailsLabel"]: @job.ProcessedEmails.ToString("N0")</small></div>}
+                                    <div class="d-grid gap-2 md:!tw-flex"><a asp-controller="MailAccounts" asp-action="EmlImportStatus" asp-route-jobId="@job.JobId" class="btn btn-outline-primary btn-sm tw-flex-auto"><i class="bi bi-eye"></i> @Localizer["Details"]</a>@if (job.Status == MailArchiver.Models.EmlImportJobStatus.Running || job.Status == MailArchiver.Models.EmlImportJobStatus.Queued){<form asp-controller="MailAccounts" asp-action="CancelEmlImport" method="post" class="tw-flex-auto" onsubmit="return confirm('@Localizer["CancelImportConfirm"]');"><input type="hidden" name="jobId" value="@job.JobId" /><button type="submit" class="btn btn-outline-warning btn-sm tw-w-full"><i class="bi bi-stop"></i> @Localizer["CancelImport"]</button></form>}</div>
                                 </div>
                             </div>
                         }
@@ -357,19 +357,19 @@
             {
                 @if (job.Status == MailArchiver.Models.EmlImportJobStatus.Running || job.Status == MailArchiver.Models.EmlImportJobStatus.Queued)
                 {
-                    <!-- Bootstrap Modal for Cancel Confirmation -->
-                    <div class="modal fade" id="cancelEmlImportModal-@job.JobId" tabindex="-1" aria-labelledby="cancelEmlImportModalLabel-@job.JobId" aria-hidden="true">
-                        <div class="modal-dialog modal-dialog-centered">
+                    <!-- Dialog for Cancel Confirmation -->
+                    <dialog class="modal" id="cancelEmlImportModal-@job.JobId" aria-labelledby="cancelEmlImportModalLabel-@job.JobId">
+                        <div class="modal-dialog">
                             <div class="modal-content">
                                 <div class="modal-header">
                                     <h5 class="modal-title" id="cancelEmlImportModalLabel-@job.JobId">@Localizer["CancelImport"]</h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    <button type="button" class="btn-close" data-ui-dismiss="dialog" aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
                                     @Localizer["CancelImportConfirm"]
                                 </div>
                                 <div class="modal-footer">
-                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+                                    <button type="button" class="btn btn-secondary" data-ui-dismiss="dialog">@Localizer["Close"]</button>
                                     <form asp-controller="MailAccounts" asp-action="CancelEmlImport" method="post" style="display: inline;">
                                         <input type="hidden" name="jobId" value="@job.JobId" />
                                         <button type="submit" class="btn btn-warning">
@@ -379,7 +379,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </dialog>
                 }
             }
         }
@@ -391,13 +391,13 @@
         var mboxJobs = ViewBag.MBoxJobs as List<MailArchiver.Models.MBoxImportJob>;
         if (mboxJobs != null && mboxJobs.Any())
         {
-            <div class="card mb-4">
+            <div class="card tw-mb-6">
                 <div class="card-header">
-                    <span class="h6 mb-0"><i class="bi bi-upload me-2"></i>@Localizer["MBoxImportJobs"]</span>
+                    <span class="h6 tw-mb-0"><i class="bi bi-upload tw-me-2"></i>@Localizer["MBoxImportJobs"]</span>
                 </div>
                 <div class="card-body">
-                    <div class="table-responsive d-none d-lg-block">
-                        <table class="table table-striped table-hover table-sm mb-0">
+                    <div class="table-responsive d-none lg:!tw-block">
+                        <table class="table table-striped table-hover table-sm tw-mb-0">
                             <thead class="table-dark">
                                 <tr>
                                     <th>@Localizer["JobID"]</th>
@@ -476,7 +476,7 @@
                                         <td>
                                             @if (job.ProcessedEmails > 0)
                                             {
-                                                <div class="small">
+                                                <div class="tw-text-sm">
                                                     <div>@Localizer["ProcessedSuffix"]: <strong>@job.ProcessedEmails.ToString("N0")</strong></div>
                                                     <div class="text-success">@Localizer["SuccessLabel"] @job.SuccessCount.ToString("N0")</div>
                                                     @if (job.FailedCount > 0)
@@ -514,7 +514,7 @@
                                                 @if (job.Status == MailArchiver.Models.MBoxImportJobStatus.Running || job.Status == MailArchiver.Models.MBoxImportJobStatus.Queued)
                                                 {
                                                     <!-- Button to trigger the modal -->
-                                                    <button type="button" class="btn btn-outline-warning btn-sm" data-bs-toggle="modal" data-bs-target="#cancelMBoxImportModal-@job.JobId">
+                                                    <button type="button" class="btn btn-outline-warning btn-sm" data-ui-toggle="dialog" data-ui-target="#cancelMBoxImportModal-@job.JobId">
                                                         @Localizer["CancelImport"]
                                                     </button>
                                                 }
@@ -530,11 +530,11 @@
                         {
                             <div class="card mb-3 border-info">
                                 <div class="card-body">
-                                    <div class="d-flex justify-content-between align-items-start mb-2"><h6 class="card-title mb-0"><i class="bi bi-upload me-1"></i>@(job.FileName.Length > 25 ? job.FileName.Substring(0, 25) + "..." : job.FileName)</h6>@{ var mboxStatusClass = job.Status switch { MailArchiver.Models.MBoxImportJobStatus.Running => "primary", MailArchiver.Models.MBoxImportJobStatus.Completed => "success", MailArchiver.Models.MBoxImportJobStatus.CompletedWithErrors => "warning", MailArchiver.Models.MBoxImportJobStatus.Failed => "danger", MailArchiver.Models.MBoxImportJobStatus.Cancelled => "warning", _ => "secondary" }; }<span class="badge bg-@mboxStatusClass">@Localizer[job.Status.ToString()]</span></div>
-                                    <div class="mb-2"><small><strong>@Localizer["JobID"]</strong> <code>@job.JobId.Substring(0, 8)...</code></small><br><small><strong>@Localizer["FileName"]</strong> @{ string[] sizes = { "B", "KB", "MB", "GB", "TB" }; int counter = 0; decimal number = job.FileSize; while (Math.Round(number / 1024) >= 1){ number /= 1024; counter++; } }@($"{number:n1} {sizes[counter]}")</small><br><small><strong>@Localizer["CreatedLabel"]</strong> <span class="utc-timestamp" data-utc-time="@job.Created.ToString("yyyy-MM-ddTHH:mm:ss")">@job.Created.ToString("g")</span></small></div>
-                                    <div class="mb-2">@{ var mboxProgressPercent = job.FileSize > 0 ? (job.ProcessedBytes * 100.0 / job.FileSize) : 0; }<div class="progress" style="height: 20px;"><div class="progress-bar @(job.Status == MailArchiver.Models.MBoxImportJobStatus.Running ? "progress-bar-striped progress-bar-animated" : "")" role="progressbar" style="width: @mboxProgressPercent.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)%">@mboxProgressPercent.ToString("F0")%</div></div></div>
-                                    @if (job.ProcessedEmails > 0){<div class="mb-2"><small><span class="text-success">@Localizer["SuccessLabel"] @job.SuccessCount.ToString("N0")</span> | <span class="text-danger">@Localizer["FailedLabel"] @job.FailedCount.ToString("N0")</span>@if (job.SkippedMalformedCount > 0){<span> | <span class="text-warning">@Localizer["MalformedSkippedLabel"] @job.SkippedMalformedCount.ToString("N0")</span></span>}@if (job.SkippedAlreadyExistsCount > 0){<span> | <span class="text-warning">@Localizer["SkippedLabel"] @job.SkippedAlreadyExistsCount.ToString("N0")</span></span>} | @Localizer["EmailsLabel"]: @job.ProcessedEmails.ToString("N0")</small></div>}
-                                    <div class="d-grid gap-2 d-md-flex"><a asp-controller="MailAccounts" asp-action="MBoxImportStatus" asp-route-jobId="@job.JobId" class="btn btn-outline-primary btn-sm flex-fill"><i class="bi bi-eye"></i> @Localizer["Details"]</a>@if (job.Status == MailArchiver.Models.MBoxImportJobStatus.Running || job.Status == MailArchiver.Models.MBoxImportJobStatus.Queued){<form asp-controller="MailAccounts" asp-action="CancelMBoxImport" method="post" class="flex-fill" onsubmit="return confirm('@Localizer["CancelImportConfirm"]');"><input type="hidden" name="jobId" value="@job.JobId" /><button type="submit" class="btn btn-outline-warning btn-sm w-100"><i class="bi bi-stop"></i> @Localizer["CancelImport"]</button></form>}</div>
+                                    <div class="d-flex justify-content-between tw-items-start tw-mb-2"><h6 class="card-title tw-mb-0"><i class="bi bi-upload tw-me-1"></i>@(job.FileName.Length > 25 ? job.FileName.Substring(0, 25) + "..." : job.FileName)</h6>@{ var mboxStatusClass = job.Status switch { MailArchiver.Models.MBoxImportJobStatus.Running => "primary", MailArchiver.Models.MBoxImportJobStatus.Completed => "success", MailArchiver.Models.MBoxImportJobStatus.CompletedWithErrors => "warning", MailArchiver.Models.MBoxImportJobStatus.Failed => "danger", MailArchiver.Models.MBoxImportJobStatus.Cancelled => "warning", _ => "secondary" }; }<span class="badge bg-@mboxStatusClass">@Localizer[job.Status.ToString()]</span></div>
+                                    <div class="tw-mb-2"><small><strong>@Localizer["JobID"]</strong> <code>@job.JobId.Substring(0, 8)...</code></small><br><small><strong>@Localizer["FileName"]</strong> @{ string[] sizes = { "B", "KB", "MB", "GB", "TB" }; int counter = 0; decimal number = job.FileSize; while (Math.Round(number / 1024) >= 1){ number /= 1024; counter++; } }@($"{number:n1} {sizes[counter]}")</small><br><small><strong>@Localizer["CreatedLabel"]</strong> <span class="utc-timestamp" data-utc-time="@job.Created.ToString("yyyy-MM-ddTHH:mm:ss")">@job.Created.ToString("g")</span></small></div>
+                                    <div class="tw-mb-2">@{ var mboxProgressPercent = job.FileSize > 0 ? (job.ProcessedBytes * 100.0 / job.FileSize) : 0; }<div class="progress" style="height: 20px;"><div class="progress-bar @(job.Status == MailArchiver.Models.MBoxImportJobStatus.Running ? "progress-bar-striped progress-bar-animated" : "")" role="progressbar" style="width: @mboxProgressPercent.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)%">@mboxProgressPercent.ToString("F0")%</div></div></div>
+                                    @if (job.ProcessedEmails > 0){<div class="tw-mb-2"><small><span class="text-success">@Localizer["SuccessLabel"] @job.SuccessCount.ToString("N0")</span> | <span class="text-danger">@Localizer["FailedLabel"] @job.FailedCount.ToString("N0")</span>@if (job.SkippedMalformedCount > 0){<span> | <span class="text-warning">@Localizer["MalformedSkippedLabel"] @job.SkippedMalformedCount.ToString("N0")</span></span>}@if (job.SkippedAlreadyExistsCount > 0){<span> | <span class="text-warning">@Localizer["SkippedLabel"] @job.SkippedAlreadyExistsCount.ToString("N0")</span></span>} | @Localizer["EmailsLabel"]: @job.ProcessedEmails.ToString("N0")</small></div>}
+                                    <div class="d-grid gap-2 md:!tw-flex"><a asp-controller="MailAccounts" asp-action="MBoxImportStatus" asp-route-jobId="@job.JobId" class="btn btn-outline-primary btn-sm tw-flex-auto"><i class="bi bi-eye"></i> @Localizer["Details"]</a>@if (job.Status == MailArchiver.Models.MBoxImportJobStatus.Running || job.Status == MailArchiver.Models.MBoxImportJobStatus.Queued){<form asp-controller="MailAccounts" asp-action="CancelMBoxImport" method="post" class="tw-flex-auto" onsubmit="return confirm('@Localizer["CancelImportConfirm"]');"><input type="hidden" name="jobId" value="@job.JobId" /><button type="submit" class="btn btn-outline-warning btn-sm tw-w-full"><i class="bi bi-stop"></i> @Localizer["CancelImport"]</button></form>}</div>
                                 </div>
                             </div>
                         }
@@ -554,19 +554,19 @@
             {
                 @if (job.Status == MailArchiver.Models.MBoxImportJobStatus.Running || job.Status == MailArchiver.Models.MBoxImportJobStatus.Queued)
                 {
-                    <!-- Bootstrap Modal for Cancel Confirmation -->
-                    <div class="modal fade" id="cancelMBoxImportModal-@job.JobId" tabindex="-1" aria-labelledby="cancelMBoxImportModalLabel-@job.JobId" aria-hidden="true">
-                        <div class="modal-dialog modal-dialog-centered">
+                    <!-- Dialog for Cancel Confirmation -->
+                    <dialog class="modal" id="cancelMBoxImportModal-@job.JobId" aria-labelledby="cancelMBoxImportModalLabel-@job.JobId">
+                        <div class="modal-dialog">
                             <div class="modal-content">
                                 <div class="modal-header">
                                     <h5 class="modal-title" id="cancelMBoxImportModalLabel-@job.JobId">@Localizer["CancelImport"]</h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    <button type="button" class="btn-close" data-ui-dismiss="dialog" aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
                                     @Localizer["CancelImportConfirm"]
                                 </div>
                                 <div class="modal-footer">
-                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+                                    <button type="button" class="btn btn-secondary" data-ui-dismiss="dialog">@Localizer["Close"]</button>
                                     <form asp-controller="MailAccounts" asp-action="CancelMBoxImport" method="post" style="display: inline;">
                                         <input type="hidden" name="jobId" value="@job.JobId" />
                                         <button type="submit" class="btn btn-warning">
@@ -576,7 +576,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </dialog>
                 }
             }
         }
@@ -588,11 +588,11 @@
         var selectedEmailsExportJobs = ViewBag.SelectedEmailsExportJobs as List<MailArchiver.Models.SelectedEmailsExportJob>;
         if (selectedEmailsExportJobs != null && selectedEmailsExportJobs.Any())
         {
-            <div class="card mb-4">
-                <div class="card-header"><span class="h6 mb-0"><i class="bi bi-download me-2"></i>@Localizer["SelectedEmailsExportJobs"]</span></div>
+            <div class="card tw-mb-6">
+                <div class="card-header"><span class="h6 tw-mb-0"><i class="bi bi-download tw-me-2"></i>@Localizer["SelectedEmailsExportJobs"]</span></div>
                 <div class="card-body">
-                    <div class="table-responsive d-none d-lg-block">
-                        <table class="table table-striped table-hover table-sm mb-0">
+                    <div class="table-responsive d-none lg:!tw-block">
+                        <table class="table table-striped table-hover table-sm tw-mb-0">
                             <thead class="table-dark">
                                 <tr>
                                     <th>@Localizer["JobID"]</th>
@@ -618,7 +618,7 @@
                                                 @if ((job.Status == MailArchiver.Models.SelectedEmailsExportJobStatus.Running || job.Status == MailArchiver.Models.SelectedEmailsExportJobStatus.Queued) && MailArchiver.Services.JobOwnership.MayCancel(currentUser, currentIsAdmin, job.UserId))
                                                 {
                                                     <!-- Button to trigger the modal -->
-                                                    <button type="button" class="btn btn-outline-warning btn-sm" data-bs-toggle="modal" data-bs-target="#cancelSelectedEmailsExportModal-@job.JobId">
+                                                    <button type="button" class="btn btn-outline-warning btn-sm" data-ui-toggle="dialog" data-ui-target="#cancelSelectedEmailsExportModal-@job.JobId">
                                                         @Localizer["CancelJob"]
                                                     </button>
                                                 }
@@ -638,19 +638,19 @@
                         {
                             <div class="card mb-3 border-success">
                                 <div class="card-body">
-                                    <div class="d-flex justify-content-between align-items-start mb-2">
-                                        <h6 class="card-title mb-0"><i class="bi bi-download me-1"></i>@Localizer["SelectedEmailsExport"]</h6>
+                                    <div class="d-flex justify-content-between tw-items-start tw-mb-2">
+                                        <h6 class="card-title tw-mb-0"><i class="bi bi-download tw-me-1"></i>@Localizer["SelectedEmailsExport"]</h6>
                                         @{ var selectedEmailsExportStatusClass = job.Status switch { MailArchiver.Models.SelectedEmailsExportJobStatus.Running => "primary", MailArchiver.Models.SelectedEmailsExportJobStatus.Completed => "success", MailArchiver.Models.SelectedEmailsExportJobStatus.Failed => "danger", MailArchiver.Models.SelectedEmailsExportJobStatus.Cancelled => "warning", MailArchiver.Models.SelectedEmailsExportJobStatus.Downloaded => "info", _ => "secondary" }; }
                                         <span class="badge bg-@selectedEmailsExportStatusClass">@Localizer[job.Status.ToString()]</span>
                                     </div>
-                                    <div class="mb-2">
+                                    <div class="tw-mb-2">
                                         <small>
                                             <strong>@Localizer["JobID"]</strong> <code>@job.JobId.Substring(0, 8)...</code><br>
                                             <strong>@Localizer["EmailsLabel"]</strong> @job.EmailIds.Count.ToString("N0")<br>
                                             <strong>@Localizer["CreatedLabel"]</strong> <span class="utc-timestamp" data-utc-time="@job.Created.ToString("yyyy-MM-ddTHH:mm:ss")">@job.Created.ToString("g")</span>
                                         </small>
                                     </div>
-                                    <div class="mb-2">
+                                    <div class="tw-mb-2">
                                         @{ var progressPercent = job.EmailIds.Count > 0 ? (job.ProcessedEmails * 100.0 / job.EmailIds.Count) : 0; }
                                         <div class="progress" style="height: 20px;">
                                             <div class="progress-bar @(job.Status == MailArchiver.Models.SelectedEmailsExportJobStatus.Running ? "progress-bar-striped progress-bar-animated" : "")" role="progressbar" style="width: @progressPercent.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)%">
@@ -658,21 +658,21 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="d-grid gap-2 d-md-flex">
-                                        <a asp-action="SelectedEmailsExportStatus" asp-route-jobId="@job.JobId" class="btn btn-outline-primary btn-sm flex-fill"><i class="bi bi-eye"></i> @Localizer["Details"]</a>
+                                    <div class="d-grid gap-2 md:!tw-flex">
+                                        <a asp-action="SelectedEmailsExportStatus" asp-route-jobId="@job.JobId" class="btn btn-outline-primary btn-sm tw-flex-auto"><i class="bi bi-eye"></i> @Localizer["Details"]</a>
                                         @if (job.Status == MailArchiver.Models.SelectedEmailsExportJobStatus.Running || job.Status == MailArchiver.Models.SelectedEmailsExportJobStatus.Queued)
                                         {
                                             @if (MailArchiver.Services.JobOwnership.MayCancel(currentUser, currentIsAdmin, job.UserId))
                                             {
-                                                <form asp-action="CancelSelectedEmailsExport" method="post" class="flex-fill" onsubmit="return confirm('@Localizer["CancelJobConfirm"]');">
+                                                <form asp-action="CancelSelectedEmailsExport" method="post" class="tw-flex-auto" onsubmit="return confirm('@Localizer["CancelJobConfirm"]');">
                                                     <input type="hidden" name="jobId" value="@job.JobId" />
-                                                    <button type="submit" class="btn btn-outline-warning btn-sm w-100"><i class="bi bi-stop"></i> @Localizer["CancelJob"]</button>
+                                                    <button type="submit" class="btn btn-outline-warning btn-sm tw-w-full"><i class="bi bi-stop"></i> @Localizer["CancelJob"]</button>
                                                 </form>
                                             }
                                         }
                                         @if (job.Status == MailArchiver.Models.SelectedEmailsExportJobStatus.Completed)
                                         {
-                                            <a asp-action="DownloadSelectedEmailsExport" asp-route-jobId="@job.JobId" class="btn btn-outline-success btn-sm flex-fill"><i class="bi bi-download"></i> @Localizer["Download"]</a>
+                                            <a asp-action="DownloadSelectedEmailsExport" asp-route-jobId="@job.JobId" class="btn btn-outline-success btn-sm tw-flex-auto"><i class="bi bi-download"></i> @Localizer["Download"]</a>
                                         }
                                     </div>
                                 </div>
@@ -694,19 +694,19 @@
             {
                 @if (job.Status == MailArchiver.Models.SelectedEmailsExportJobStatus.Running || job.Status == MailArchiver.Models.SelectedEmailsExportJobStatus.Queued)
                 {
-                    <!-- Bootstrap Modal for Cancel Confirmation -->
-                    <div class="modal fade" id="cancelSelectedEmailsExportModal-@job.JobId" tabindex="-1" aria-labelledby="cancelSelectedEmailsExportModalLabel-@job.JobId" aria-hidden="true">
-                        <div class="modal-dialog modal-dialog-centered">
+                    <!-- Dialog for Cancel Confirmation -->
+                    <dialog class="modal" id="cancelSelectedEmailsExportModal-@job.JobId" aria-labelledby="cancelSelectedEmailsExportModalLabel-@job.JobId">
+                        <div class="modal-dialog">
                             <div class="modal-content">
                                 <div class="modal-header">
                                     <h5 class="modal-title" id="cancelSelectedEmailsExportModalLabel-@job.JobId">@Localizer["CancelJob"]</h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    <button type="button" class="btn-close" data-ui-dismiss="dialog" aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
                                     @Localizer["CancelJobConfirm"]
                                 </div>
                                 <div class="modal-footer">
-                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+                                    <button type="button" class="btn btn-secondary" data-ui-dismiss="dialog">@Localizer["Close"]</button>
                                     <form asp-action="CancelSelectedEmailsExport" method="post" style="display: inline;">
                                         <input type="hidden" name="jobId" value="@job.JobId" />
                                         <button type="submit" class="btn btn-warning">
@@ -716,7 +716,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </dialog>
                 }
             }
         }
@@ -728,11 +728,11 @@
         var exportJobs = ViewBag.ExportJobs as List<MailArchiver.Models.AccountExportJob>;
         if (exportJobs != null && exportJobs.Any())
         {
-            <div class="card mb-4">
-                <div class="card-header"><span class="h6 mb-0"><i class="bi bi-download me-2"></i>@Localizer["AccountExportJobs"]</span></div>
+            <div class="card tw-mb-6">
+                <div class="card-header"><span class="h6 tw-mb-0"><i class="bi bi-download tw-me-2"></i>@Localizer["AccountExportJobs"]</span></div>
                 <div class="card-body">
-                    <div class="table-responsive d-none d-lg-block">
-                        <table class="table table-striped table-hover table-sm mb-0">
+                    <div class="table-responsive d-none lg:!tw-block">
+                        <table class="table table-striped table-hover table-sm tw-mb-0">
                             <thead class="table-dark">
                                 <tr>
                                     <th>@Localizer["Account"]</th>
@@ -758,7 +758,7 @@
                                                 @if (job.Status == MailArchiver.Models.AccountExportJobStatus.Running || job.Status == MailArchiver.Models.AccountExportJobStatus.Queued)
                                                 {
                                                     <!-- Button to trigger the modal -->
-                                                    <button type="button" class="btn btn-outline-warning btn-sm" data-bs-toggle="modal" data-bs-target="#cancelAccountExportModal-@job.JobId">
+                                                    <button type="button" class="btn btn-outline-warning btn-sm" data-ui-toggle="dialog" data-ui-target="#cancelAccountExportModal-@job.JobId">
                                                         @Localizer["CancelJob"]
                                                     </button>
                                                 }
@@ -778,18 +778,18 @@
                         {
                             <div class="card mb-3 border-success">
                                 <div class="card-body">
-                                    <div class="d-flex justify-content-between align-items-start mb-2">
-                                        <h6 class="card-title mb-0"><i class="bi bi-download me-1"></i>@job.MailAccountName</h6>
+                                    <div class="d-flex justify-content-between tw-items-start tw-mb-2">
+                                        <h6 class="card-title tw-mb-0"><i class="bi bi-download tw-me-1"></i>@job.MailAccountName</h6>
                                         @{ var exportStatusClass = job.Status switch { MailArchiver.Models.AccountExportJobStatus.Running => "primary", MailArchiver.Models.AccountExportJobStatus.Completed => "success", MailArchiver.Models.AccountExportJobStatus.Failed => "danger", MailArchiver.Models.AccountExportJobStatus.Cancelled => "warning", MailArchiver.Models.AccountExportJobStatus.Downloaded => "info", _ => "secondary" }; }
                                         <span class="badge bg-@exportStatusClass">@Localizer[job.Status.ToString()]</span>
                                     </div>
-                                    <div class="mb-2">
+                                    <div class="tw-mb-2">
                                         <small>
                                             <strong>@Localizer["EmailsLabel"]</strong> @job.TotalEmails.ToString("N0")<br>
                                             <strong>@Localizer["CreatedLabel"]</strong> <span class="utc-timestamp" data-utc-time="@job.Created.ToString("yyyy-MM-ddTHH:mm:ss")">@job.Created.ToString("g")</span>
                                         </small>
                                     </div>
-                                    <div class="mb-2">
+                                    <div class="tw-mb-2">
                                         @{ var progressPercent = job.TotalEmails > 0 ? (job.ProcessedEmails * 100.0 / job.TotalEmails) : 0; }
                                         <div class="progress" style="height: 20px;">
                                             <div class="progress-bar @(job.Status == MailArchiver.Models.AccountExportJobStatus.Running ? "progress-bar-striped progress-bar-animated" : "")" role="progressbar" style="width: @progressPercent.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)%">
@@ -797,18 +797,18 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="d-grid gap-2 d-md-flex">
-                                        <a asp-controller="MailAccounts" asp-action="ExportStatus" asp-route-jobId="@job.JobId" class="btn btn-outline-primary btn-sm flex-fill"><i class="bi bi-eye"></i> @Localizer["Details"]</a>
+                                    <div class="d-grid gap-2 md:!tw-flex">
+                                        <a asp-controller="MailAccounts" asp-action="ExportStatus" asp-route-jobId="@job.JobId" class="btn btn-outline-primary btn-sm tw-flex-auto"><i class="bi bi-eye"></i> @Localizer["Details"]</a>
                                         @if (job.Status == MailArchiver.Models.AccountExportJobStatus.Running || job.Status == MailArchiver.Models.AccountExportJobStatus.Queued)
                                         {
-                                            <form asp-controller="MailAccounts" asp-action="CancelExport" method="post" class="flex-fill" onsubmit="return confirm('@Localizer["CancelJobConfirm"]');">
+                                            <form asp-controller="MailAccounts" asp-action="CancelExport" method="post" class="tw-flex-auto" onsubmit="return confirm('@Localizer["CancelJobConfirm"]');">
                                                 <input type="hidden" name="jobId" value="@job.JobId" />
-                                                <button type="submit" class="btn btn-outline-warning btn-sm w-100"><i class="bi bi-stop"></i> @Localizer["CancelJob"]</button>
+                                                <button type="submit" class="btn btn-outline-warning btn-sm tw-w-full"><i class="bi bi-stop"></i> @Localizer["CancelJob"]</button>
                                             </form>
                                         }
                                         @if (job.Status == MailArchiver.Models.AccountExportJobStatus.Completed)
                                         {
-                                            <a asp-controller="MailAccounts" asp-action="DownloadExport" asp-route-jobId="@job.JobId" class="btn btn-outline-success btn-sm flex-fill"><i class="bi bi-download"></i> @Localizer["Download"]</a>
+                                            <a asp-controller="MailAccounts" asp-action="DownloadExport" asp-route-jobId="@job.JobId" class="btn btn-outline-success btn-sm tw-flex-auto"><i class="bi bi-download"></i> @Localizer["Download"]</a>
                                         }
                                     </div>
                                 </div>
@@ -830,19 +830,19 @@
             {
                 @if (job.Status == MailArchiver.Models.AccountExportJobStatus.Running || job.Status == MailArchiver.Models.AccountExportJobStatus.Queued)
                 {
-                    <!-- Bootstrap Modal for Cancel Confirmation -->
-                    <div class="modal fade" id="cancelAccountExportModal-@job.JobId" tabindex="-1" aria-labelledby="cancelAccountExportModalLabel-@job.JobId" aria-hidden="true">
-                        <div class="modal-dialog modal-dialog-centered">
+                    <!-- Dialog for Cancel Confirmation -->
+                    <dialog class="modal" id="cancelAccountExportModal-@job.JobId" aria-labelledby="cancelAccountExportModalLabel-@job.JobId">
+                        <div class="modal-dialog">
                             <div class="modal-content">
                                 <div class="modal-header">
                                     <h5 class="modal-title" id="cancelAccountExportModalLabel-@job.JobId">@Localizer["CancelJob"]</h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    <button type="button" class="btn-close" data-ui-dismiss="dialog" aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
                                     @Localizer["CancelJobConfirm"]
                                 </div>
                                 <div class="modal-footer">
-                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+                                    <button type="button" class="btn btn-secondary" data-ui-dismiss="dialog">@Localizer["Close"]</button>
                                     <form asp-controller="MailAccounts" asp-action="CancelExport" method="post" style="display: inline;">
                                         <input type="hidden" name="jobId" value="@job.JobId" />
                                         <button type="submit" class="btn btn-warning">
@@ -852,7 +852,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </dialog>
                 }
             }
         }
@@ -866,13 +866,13 @@
         var accountDeletionJobs = ViewBag.AccountDeletionJobs as List<MailArchiver.Models.MailAccountDeletionJob>;
         if (accountDeletionJobs != null && accountDeletionJobs.Any())
         {
-            <div class="card mb-4">
+            <div class="card tw-mb-6">
                 <div class="card-header">
-                    <span class="h6 mb-0"><i class="bi bi-trash me-2"></i>@Localizer["AccountDeletionJobs"]</span>
+                    <span class="h6 tw-mb-0"><i class="bi bi-trash tw-me-2"></i>@Localizer["AccountDeletionJobs"]</span>
                 </div>
                 <div class="card-body">
-                    <div class="table-responsive d-none d-lg-block">
-                        <table class="table table-striped table-hover table-sm mb-0">
+                    <div class="table-responsive d-none lg:!tw-block">
+                        <table class="table table-striped table-hover table-sm tw-mb-0">
                             <thead class="table-dark">
                                 <tr>
                                     <th>@Localizer["JobID"]</th>
@@ -912,17 +912,17 @@
                     <div class="d-lg-none">
                         @foreach (var job in accountDeletionJobs)
                         {
-                            <div class="border rounded p-2 mb-2">
-                                <div class="d-flex justify-content-between align-items-start">
+                            <div class="border rounded p-2 tw-mb-2">
+                                <div class="d-flex justify-content-between tw-items-start">
                                     <strong>@job.MailAccountName</strong>
                                     <span class="badge bg-secondary">@Localizer[job.Status.ToString()]</span>
                                 </div>
-                                <div class="small text-muted">
+                                <div class="tw-text-sm text-muted">
                                     @job.DeletedEmails.ToString("N0") / @job.TotalEmails.ToString("N0")
                                     · <span class="utc-timestamp" data-utc-time="@job.Created.ToString("yyyy-MM-ddTHH:mm:ss")">@job.Created.ToString("g")</span>
                                 </div>
                                 <a asp-controller="MailAccounts" asp-action="DeletionStatus" asp-route-jobId="@job.JobId"
-                                   class="btn btn-outline-secondary btn-sm mt-2">@Localizer["Details"]</a>
+                                   class="btn btn-outline-secondary btn-sm tw-mt-2">@Localizer["Details"]</a>
                             </div>
                         }
                     </div>
@@ -936,13 +936,13 @@
         var emailDeletionJobs = ViewBag.EmailDeletionJobs as List<MailArchiver.Models.EmailDeletionJob>;
         if (emailDeletionJobs != null && emailDeletionJobs.Any())
         {
-            <div class="card mb-4">
+            <div class="card tw-mb-6">
                 <div class="card-header">
-                    <span class="h6 mb-0"><i class="bi bi-trash me-2"></i>@Localizer["EmailDeletionJobs"]</span>
+                    <span class="h6 tw-mb-0"><i class="bi bi-trash tw-me-2"></i>@Localizer["EmailDeletionJobs"]</span>
                 </div>
                 <div class="card-body">
-                    <div class="table-responsive d-none d-lg-block">
-                        <table class="table table-striped table-hover table-sm mb-0">
+                    <div class="table-responsive d-none lg:!tw-block">
+                        <table class="table table-striped table-hover table-sm tw-mb-0">
                             <thead class="table-dark">
                                 <tr>
                                     <th>@Localizer["JobID"]</th>
@@ -986,23 +986,23 @@
                     <div class="d-lg-none">
                         @foreach (var job in emailDeletionJobs)
                         {
-                            <div class="border rounded p-2 mb-2">
-                                <div class="d-flex justify-content-between align-items-start">
+                            <div class="border rounded p-2 tw-mb-2">
+                                <div class="d-flex justify-content-between tw-items-start">
                                     <span>
                                         <code>@job.JobId.Substring(0, 8)...</code>
                                         @if (job.Filter != null)
                                         {
-                                            <span class="badge bg-info ms-1">@Localizer["FilterJob"]</span>
+                                            <span class="badge bg-info tw-ms-1">@Localizer["FilterJob"]</span>
                                         }
                                     </span>
                                     <span class="badge bg-secondary">@Localizer[job.Status.ToString()]</span>
                                 </div>
-                                <div class="small text-muted">
+                                <div class="tw-text-sm text-muted">
                                     @job.DeletedEmails.ToString("N0") / @job.TotalEmails.ToString("N0")
                                     · <span class="utc-timestamp" data-utc-time="@job.Created.ToString("yyyy-MM-ddTHH:mm:ss")">@job.Created.ToString("g")</span>
                                 </div>
                                 <a asp-action="EmailDeletionStatus" asp-route-jobId="@job.JobId"
-                                   class="btn btn-outline-secondary btn-sm mt-2">@Localizer["Details"]</a>
+                                   class="btn btn-outline-secondary btn-sm tw-mt-2">@Localizer["Details"]</a>
                             </div>
                         }
                     </div>
@@ -1018,10 +1018,10 @@
         if (batchJobs != null && batchJobs.Any())
         {
             <div class="card">
-                <div class="card-header"><span class="h6 mb-0"><i class="bi bi-envelope-arrow-up me-2"></i>@Localizer["BatchRestoreJobs"]</span></div>
+                <div class="card-header"><span class="h6 tw-mb-0"><i class="bi bi-envelope-arrow-up tw-me-2"></i>@Localizer["BatchRestoreJobs"]</span></div>
                 <div class="card-body">
-                    <div class="table-responsive d-none d-lg-block">
-                        <table class="table table-striped table-hover table-sm mb-0">
+                    <div class="table-responsive d-none lg:!tw-block">
+                        <table class="table table-striped table-hover table-sm tw-mb-0">
                             <thead class="table-dark">
                                 <tr>
                                     <th>@Localizer["JobID"]</th>
@@ -1053,7 +1053,7 @@
                                         </td>
                                         <td>@{ var progressPercent = job.EmailIds.Count > 0 ? (job.ProcessedCount * 100.0 / job.EmailIds.Count) : 0; }<div class="progress" style="height: 20px;"><div class="progress-bar @(job.Status == MailArchiver.Models.BatchRestoreJobStatus.Running ? "progress-bar-striped progress-bar-animated" : "")" role="progressbar" style="width: @progressPercent.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)%">@progressPercent.ToString("F0")%</div></div></td>
                                         <td><span class="utc-timestamp" data-utc-time="@job.Created.ToString("yyyy-MM-ddTHH:mm:ss")">@job.Created.ToString("g")</span></td>
-                                        <td><div class="btn-group btn-group-sm"><a asp-action="BatchRestoreStatus" asp-route-jobId="@job.JobId" class="btn btn-outline-primary btn-sm">@Localizer["Details"]</a>@if ((job.Status == MailArchiver.Models.BatchRestoreJobStatus.Running || job.Status == MailArchiver.Models.BatchRestoreJobStatus.Queued) && MailArchiver.Services.JobOwnership.MayCancel(currentUser, currentIsAdmin, job.UserId)){<!-- Button to trigger the modal --><button type="button" class="btn btn-outline-warning btn-sm" data-bs-toggle="modal" data-bs-target="#cancelBatchRestoreModal-@job.JobId">@Localizer["CancelJob"]</button>}</div></td>
+                                        <td><div class="btn-group btn-group-sm"><a asp-action="BatchRestoreStatus" asp-route-jobId="@job.JobId" class="btn btn-outline-primary btn-sm">@Localizer["Details"]</a>@if ((job.Status == MailArchiver.Models.BatchRestoreJobStatus.Running || job.Status == MailArchiver.Models.BatchRestoreJobStatus.Queued) && MailArchiver.Services.JobOwnership.MayCancel(currentUser, currentIsAdmin, job.UserId)){<!-- Button to trigger the modal --><button type="button" class="btn btn-outline-warning btn-sm" data-ui-toggle="dialog" data-ui-target="#cancelBatchRestoreModal-@job.JobId">@Localizer["CancelJob"]</button>}</div></td>
                                     </tr>
                                 }
                             </tbody>
@@ -1064,10 +1064,10 @@
                         {
                             <div class="card mb-3 border-success">
                                 <div class="card-body">
-                                    <div class="d-flex justify-content-between align-items-start mb-2"><h6 class="card-title mb-0"><i class="bi bi-envelope-arrow-up me-1"></i>@Localizer["BatchRestore"]</h6>@{ var batchStatusClass = job.Status switch { MailArchiver.Models.BatchRestoreJobStatus.Running => "primary", MailArchiver.Models.BatchRestoreJobStatus.Completed => "success", MailArchiver.Models.BatchRestoreJobStatus.Failed => "danger", MailArchiver.Models.BatchRestoreJobStatus.Cancelled => "warning", _ => "secondary" }; }<span class="badge bg-@batchStatusClass">@Localizer[job.Status.ToString()]</span></div>
-                                    <div class="mb-2"><small><strong>@Localizer["JobID"]</strong> <code>@job.JobId.Substring(0, 8)...</code></small><br><small><strong>@Localizer["EmailsLabel"]</strong> @job.EmailIds.Count.ToString("N0")</small><br><small><strong>@Localizer["CreatedLabel"]</strong> <span class="utc-timestamp" data-utc-time="@job.Created.ToString("yyyy-MM-ddTHH:mm:ss")">@job.Created.ToString("g")</span></small></div>
-                                    <div class="mb-2">@{ var progressPercent = job.EmailIds.Count > 0 ? (job.ProcessedCount * 100.0 / job.EmailIds.Count) : 0; }<div class="progress" style="height: 20px;"><div class="progress-bar @(job.Status == MailArchiver.Models.BatchRestoreJobStatus.Running ? "progress-bar-striped progress-bar-animated" : "")" role="progressbar" style="width: @progressPercent.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)%">@progressPercent.ToString("F0")%</div></div></div>
-                                    <div class="d-grid gap-2 d-md-flex"><a asp-action="BatchRestoreStatus" asp-route-jobId="@job.JobId" class="btn btn-outline-primary btn-sm flex-fill"><i class="bi bi-eye"></i> @Localizer["Details"]</a>@if ((job.Status == MailArchiver.Models.BatchRestoreJobStatus.Running || job.Status == MailArchiver.Models.BatchRestoreJobStatus.Queued) && MailArchiver.Services.JobOwnership.MayCancel(currentUser, currentIsAdmin, job.UserId)){<form asp-action="CancelBatchRestore" method="post" class="flex-fill" onsubmit="return confirm('@Localizer["CancelJobConfirm"]');"><input type="hidden" name="jobId" value="@job.JobId" /><button type="submit" class="btn btn-outline-warning btn-sm w-100"><i class="bi bi-stop"></i> @Localizer["CancelJob"]</button></form>}</div>
+                                    <div class="d-flex justify-content-between tw-items-start tw-mb-2"><h6 class="card-title tw-mb-0"><i class="bi bi-envelope-arrow-up tw-me-1"></i>@Localizer["BatchRestore"]</h6>@{ var batchStatusClass = job.Status switch { MailArchiver.Models.BatchRestoreJobStatus.Running => "primary", MailArchiver.Models.BatchRestoreJobStatus.Completed => "success", MailArchiver.Models.BatchRestoreJobStatus.Failed => "danger", MailArchiver.Models.BatchRestoreJobStatus.Cancelled => "warning", _ => "secondary" }; }<span class="badge bg-@batchStatusClass">@Localizer[job.Status.ToString()]</span></div>
+                                    <div class="tw-mb-2"><small><strong>@Localizer["JobID"]</strong> <code>@job.JobId.Substring(0, 8)...</code></small><br><small><strong>@Localizer["EmailsLabel"]</strong> @job.EmailIds.Count.ToString("N0")</small><br><small><strong>@Localizer["CreatedLabel"]</strong> <span class="utc-timestamp" data-utc-time="@job.Created.ToString("yyyy-MM-ddTHH:mm:ss")">@job.Created.ToString("g")</span></small></div>
+                                    <div class="tw-mb-2">@{ var progressPercent = job.EmailIds.Count > 0 ? (job.ProcessedCount * 100.0 / job.EmailIds.Count) : 0; }<div class="progress" style="height: 20px;"><div class="progress-bar @(job.Status == MailArchiver.Models.BatchRestoreJobStatus.Running ? "progress-bar-striped progress-bar-animated" : "")" role="progressbar" style="width: @progressPercent.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)%">@progressPercent.ToString("F0")%</div></div></div>
+                                    <div class="d-grid gap-2 md:!tw-flex"><a asp-action="BatchRestoreStatus" asp-route-jobId="@job.JobId" class="btn btn-outline-primary btn-sm tw-flex-auto"><i class="bi bi-eye"></i> @Localizer["Details"]</a>@if ((job.Status == MailArchiver.Models.BatchRestoreJobStatus.Running || job.Status == MailArchiver.Models.BatchRestoreJobStatus.Queued) && MailArchiver.Services.JobOwnership.MayCancel(currentUser, currentIsAdmin, job.UserId)){<form asp-action="CancelBatchRestore" method="post" class="tw-flex-auto" onsubmit="return confirm('@Localizer["CancelJobConfirm"]');"><input type="hidden" name="jobId" value="@job.JobId" /><button type="submit" class="btn btn-outline-warning btn-sm tw-w-full"><i class="bi bi-stop"></i> @Localizer["CancelJob"]</button></form>}</div>
                                 </div>
                             </div>
                         }
@@ -1087,19 +1087,19 @@
             {
                 @if (job.Status == MailArchiver.Models.BatchRestoreJobStatus.Running || job.Status == MailArchiver.Models.BatchRestoreJobStatus.Queued)
                 {
-                    <!-- Bootstrap Modal for Cancel Confirmation -->
-                    <div class="modal fade" id="cancelBatchRestoreModal-@job.JobId" tabindex="-1" aria-labelledby="cancelBatchRestoreModalLabel-@job.JobId" aria-hidden="true">
-                        <div class="modal-dialog modal-dialog-centered">
+                    <!-- Dialog for Cancel Confirmation -->
+                    <dialog class="modal" id="cancelBatchRestoreModal-@job.JobId" aria-labelledby="cancelBatchRestoreModalLabel-@job.JobId">
+                        <div class="modal-dialog">
                             <div class="modal-content">
                                 <div class="modal-header">
                                     <h5 class="modal-title" id="cancelBatchRestoreModalLabel-@job.JobId">@Localizer["CancelJob"]</h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    <button type="button" class="btn-close" data-ui-dismiss="dialog" aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
                                     @Localizer["CancelJobConfirm"]
                                 </div>
                                 <div class="modal-footer">
-                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+                                    <button type="button" class="btn btn-secondary" data-ui-dismiss="dialog">@Localizer["Close"]</button>
                                     <form asp-action="CancelBatchRestore" method="post" style="display: inline;">
                                         <input type="hidden" name="jobId" value="@job.JobId" />
                                         <button type="submit" class="btn btn-warning">
@@ -1109,7 +1109,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </dialog>
                 }
             }
         }
@@ -1118,16 +1118,16 @@
     @{ var hasSyncJobs = ViewBag.SyncJobs != null && (ViewBag.SyncJobs as List<MailArchiver.Models.SyncJob>)?.Any() == true; var hasBatchJobs = ViewBag.BatchJobs != null && (ViewBag.BatchJobs as List<MailArchiver.Models.BatchRestoreJob>)?.Any() == true; var hasMBoxJobs = ViewBag.MBoxJobs != null && (ViewBag.MBoxJobs as List<MailArchiver.Models.MBoxImportJob>)?.Any() == true; }
     @if (!hasSyncJobs && !hasBatchJobs && !hasMBoxJobs)
     {
-        <div class="text-center dashboard-empty-state text-muted">
+        <div class="tw-text-center dashboard-empty-state text-muted">
             <i class="bi bi-clock-history empty-icon"></i>
             <div class="empty-text">@Localizer["NoBackgroundJobs"]</div>
-            <p class="mt-2">@Localizer["NoActiveBackgroundJobs"]</p>
-            <div class="d-grid gap-2 d-md-flex justify-content-center mt-3">
+            <p class="tw-mt-2">@Localizer["NoActiveBackgroundJobs"]</p>
+            <div class="d-grid gap-2 md:!tw-flex tw-justify-center tw-mt-4">
                 <a asp-controller="MailAccounts" asp-action="ImportMBox" class="btn btn-outline-success btn-sm">
-                    <i class="bi bi-upload me-1"></i>@Localizer["ImportMBoxFiles"]
+                    <i class="bi bi-upload tw-me-1"></i>@Localizer["ImportMBoxFiles"]
                 </a>
                 <a asp-controller="MailAccounts" asp-action="Index" class="btn btn-outline-primary btn-sm">
-                    <i class="bi bi-person-gear me-1"></i>@Localizer["ManageAccounts"]
+                    <i class="bi bi-person-gear tw-me-1"></i>@Localizer["ManageAccounts"]
                 </a>
             </div>
         </div>
@@ -1155,7 +1155,7 @@
 
         document.addEventListener('DOMContentLoaded', function(){
             const refreshInfo=document.createElement('small');
-            refreshInfo.className='text-muted float-end';
+            refreshInfo.className='text-muted tw-float-end';
             refreshInfo.textContent = lastUpdateLabel + ' ' + new Date().toLocaleTimeString();
             const firstCardHeader=document.querySelector('.card .card-header');
             if(firstCardHeader){ firstCardHeader.appendChild(refreshInfo);} });

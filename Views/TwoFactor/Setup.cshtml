@@ -28,12 +28,12 @@
         <p>@Localizer["EnterCodeDescription"]</p>
         
         <form asp-action="Enable" method="post">
-            <div class="mb-3 text-center">
+            <div class="mb-3 tw-text-center">
                 <label for="token" class="form-label">@Localizer["EnterCode"]</label>
                 <input type="text" class="form-control" id="token" name="token" required maxlength="6" />
             </div>
             
-            <div class="d-flex justify-content-center gap-2">
+            <div class="d-flex tw-justify-center gap-2">
                 <button type="submit" class="btn btn-primary">@Localizer["EnableTwoFactor"]</button>
                 <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">@Localizer["Cancel"]</a>
             </div>

@@ -29,38 +29,38 @@
 
 <div class="container-fluid">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-0">@Localizer["AccessLog"]</h1>
+        <h1 class="h3 tw-mb-0">@Localizer["AccessLog"]</h1>
         @if (isAdmin)
         {
             <a asp-controller="Logs" asp-action="AuditExport" class="btn btn-outline-primary btn-sm">
-                <i class="bi bi-box-arrow-up me-1"></i>@Localizer["AuditExport"]
+                <i class="bi bi-box-arrow-up tw-me-1"></i>@Localizer["AuditExport"]
             </a>
         }
     </div>
 
     <div class="card mb-3">
         <div class="card-header bg-light">
-            <span class="h6 mb-0"><i class="bi bi-funnel me-1"></i>@Localizer["Filter"]</span>
+            <span class="h6 tw-mb-0"><i class="bi bi-funnel tw-me-1"></i>@Localizer["Filter"]</span>
         </div>
         <div class="card-body">
-            <form method="get" class="mb-0">
+            <form method="get" class="tw-mb-0">
                 <div class="row g-2 mb-3">
-                    <div class="col-md-2">
-                        <div class="mb-0">
+                    <div class="md:tw-w-1/6">
+                        <div class="tw-mb-0">
                             <label for="fromDate" class="form-label">@Localizer["FromDate"]</label>
                             <input type="date" class="form-control form-control-sm" id="fromDate" name="fromDate" value="@(fromDate?.ToString("yyyy-MM-dd"))" />
                         </div>
                     </div>
-                    <div class="col-md-2">
-                        <div class="mb-0">
+                    <div class="md:tw-w-1/6">
+                        <div class="tw-mb-0">
                             <label for="toDate" class="form-label">@Localizer["ToDate"]</label>
                             <input type="date" class="form-control form-control-sm" id="toDate" name="toDate" value="@(toDate?.ToString("yyyy-MM-dd"))" />
                         </div>
                     </div>
                     @if (isAdmin)
                     {
-                        <div class="col-md-2">
-                            <div class="mb-0">
+                        <div class="md:tw-w-1/6">
+                            <div class="tw-mb-0">
                                 <label for="username" class="form-label">@Localizer["Username"]</label>
                                 <select class="form-select form-select-sm" id="username" name="username">
                                     <option value="">@Localizer["All"]</option>
@@ -72,8 +72,8 @@
                             </div>
                         </div>
                     }
-                    <div class="col-md-2">
-                        <div class="mb-0">
+                    <div class="md:tw-w-1/6">
+                        <div class="tw-mb-0">
                             <label for="type" class="form-label">@Localizer["Type"]</label>
                             <select class="form-select form-select-sm" id="type" name="type">
                                 <option value="">@Localizer["All"]</option>
@@ -84,9 +84,9 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col-md-2 d-flex align-items-end">
-                        <button type="submit" class="btn btn-primary btn-sm w-100">
-                            <i class="bi bi-search me-1"></i>@Localizer["Filter"]
+                    <div class="md:tw-w-1/6 d-flex tw-items-end">
+                        <button type="submit" class="btn btn-primary btn-sm tw-w-full">
+                            <i class="bi bi-search tw-me-1"></i>@Localizer["Filter"]
                         </button>
                     </div>
                 </div>
@@ -96,10 +96,10 @@
 
 
 
-    <div class="card d-none d-lg-block">
+    <div class="card d-none lg:!tw-block">
         <div class="card-body">
             <div class="table-responsive">
-                <table class="table table-striped table-hover table-sm mb-0">
+                <table class="table table-striped table-hover table-sm tw-mb-0">
                     <thead class="table-dark">
                         <tr>
                             <th style="width: 12%;">@Localizer["Timestamp"]</th>
@@ -144,7 +144,7 @@
                                     @{ var mailboxName = MailboxName(log); }
                                     @if (mailboxName != null)
                                     {
-                                        <span class="text-nowrap">@mailboxName</span>
+                                        <span class="tw-whitespace-nowrap">@mailboxName</span>
                                     }
                                     else
                                     {
@@ -186,7 +186,7 @@
         {
             <div class="card-footer">
                 <nav aria-label="Page navigation">
-                    <ul class="pagination pagination-sm justify-content-center mb-0">
+                    <ul class="pagination pagination-sm tw-justify-center tw-mb-0">
                         @if (currentPage > 1)
                         {
                             <li class="page-item">
@@ -213,7 +213,7 @@
         }
         else if (Model.Count == 0)
         {
-            <div class="card-footer text-center dashboard-empty-state text-muted">
+            <div class="card-footer tw-text-center dashboard-empty-state text-muted">
                 <i class="bi bi-clipboard empty-icon"></i>
                 <div class="empty-text">@Localizer["NoAccessLogEntries"]</div>
             </div>
@@ -225,8 +225,8 @@
         {
             <div class="card mb-3">
                 <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h6 class="card-title mb-0">
+                    <div class="d-flex justify-content-between tw-items-start tw-mb-2">
+                        <h6 class="card-title tw-mb-0">
                             <span class="utc-timestamp" data-utc-time="@log.Timestamp.ToString("yyyy-MM-ddTHH:mm:ss")">
                                 @log.Timestamp.ToString("g")
                             </span>
@@ -251,16 +251,16 @@
                         }
                         <span class="badge @badgeClass">@Localizer[log.Type.ToString()]</span>
                     </div>
-                    <p class="card-text small text-muted mb-1">@Localizer["Username"]: @log.Username</p>
+                    <p class="card-text tw-text-sm text-muted tw-mb-1">@Localizer["Username"]: @log.Username</p>
                     @if (MailboxName(log) is string mailboxLabel)
                     {
-                        <p class="card-text small text-muted mb-1">@Localizer["Mailbox"]: @mailboxLabel</p>
+                        <p class="card-text tw-text-sm text-muted tw-mb-1">@Localizer["Mailbox"]: @mailboxLabel</p>
                     }
-                    <div class="card-text small">
+                    <div class="card-text tw-text-sm">
                         <strong>@Localizer["Info"]:</strong>
                         @if (log.EmailId.HasValue)
                         {
-                            <div class="mt-1">
+                            <div class="tw-mt-1">
                                 @if (!string.IsNullOrEmpty(log.EmailSubject))
                                 {
                                     <a asp-controller="Emails" asp-action="Details" asp-route-id="@log.EmailId" target="_blank">
@@ -277,11 +277,11 @@
                         }
                         else if (!string.IsNullOrEmpty(log.SearchParameters))
                         {
-                            <div class="mt-1">@log.SearchParameters</div>
+                            <div class="tw-mt-1">@log.SearchParameters</div>
                         }
                         else
                         {
-                            <div class="mt-1 text-muted">@Localizer["NoInfo"]</div>
+                            <div class="tw-mt-1 text-muted">@Localizer["NoInfo"]</div>
                         }
                     </div>
                 </div>
@@ -289,7 +289,7 @@
         }
         @if (!Model.Any())
         {
-            <div class="text-center dashboard-empty-state text-muted">
+            <div class="tw-text-center dashboard-empty-state text-muted">
                 <i class="bi bi-clipboard empty-icon"></i>
                 <div class="empty-text">@Localizer["NoAccessLogEntries"]</div>
             </div>

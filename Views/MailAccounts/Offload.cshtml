@@ -7,7 +7,7 @@
 
 <div class="container-fluid">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 class="mb-0"><i class="bi bi-box-arrow-right me-2"></i>@Localizer["OffloadTitle"]</h2>
+        <h2 class="tw-mb-0"><i class="bi bi-box-arrow-right tw-me-2"></i>@Localizer["OffloadTitle"]</h2>
         <a asp-action="Details" asp-route-id="@Model.SourceAccountId" class="btn btn-outline-secondary">
             <i class="bi bi-arrow-left"></i> @Localizer["Back"]
         </a>
@@ -18,7 +18,7 @@
     @if (!Model.AvailableTargets.Any())
     {
         <div class="alert alert-warning">
-            <i class="bi bi-exclamation-triangle me-2"></i>@(Model.TargetsAreScopedToUser
+            <i class="bi bi-exclamation-triangle tw-me-2"></i>@(Model.TargetsAreScopedToUser
                 ? Localizer["OffloadNoTargetsAssigned"]
                 : Localizer["OffloadNoTargets"])
         </div>
@@ -30,10 +30,10 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
             <div class="row">
-                <div class="col-lg-7">
+                <div class="lg:tw-w-7/12">
                     <div class="card mb-3">
                         <div class="card-header">
-                            <span class="h6 mb-0">@Localizer["OffloadSourceAndTarget"]</span>
+                            <span class="h6 tw-mb-0">@Localizer["OffloadSourceAndTarget"]</span>
                         </div>
                         <div class="card-body">
                             <div class="mb-3">
@@ -73,7 +73,7 @@
 
                     <div class="card mb-3">
                         <div class="card-header">
-                            <span class="h6 mb-0">@Localizer["OffloadWindow"]</span>
+                            <span class="h6 tw-mb-0">@Localizer["OffloadWindow"]</span>
                         </div>
                         <div class="card-body">
                             <div class="mb-3">
@@ -84,13 +84,13 @@
                             </div>
 
                             <div class="row">
-                                <div class="col-md-6 mb-3">
+                                <div class="md:tw-w-1/2 mb-3">
                                     <label asp-for="CutoffFrom" class="form-label">@Localizer["OffloadCutoffFrom"]</label>
                                     <input asp-for="CutoffFrom" type="date" class="form-control" />
                                     <div class="form-text">@Localizer["OffloadCutoffFromHelp"]</div>
                                     <span asp-validation-for="CutoffFrom" class="text-danger"></span>
                                 </div>
-                                <div class="col-md-6 mb-3">
+                                <div class="md:tw-w-1/2 mb-3">
                                     <label asp-for="CutoffTo" class="form-label">@Localizer["OffloadCutoffTo"]</label>
                                     <input asp-for="CutoffTo" type="date" class="form-control" />
                                     <div class="form-text">@Localizer["OffloadCutoffToHelp"]</div>
@@ -101,10 +101,10 @@
                     </div>
                 </div>
 
-                <div class="col-lg-5">
+                <div class="lg:tw-w-5/12">
                     <div class="card mb-3">
                         <div class="card-header">
-                            <span class="h6 mb-0">@Localizer["OffloadOptions"]</span>
+                            <span class="h6 tw-mb-0">@Localizer["OffloadOptions"]</span>
                         </div>
                         <div class="card-body">
                             <div class="form-check mb-3">
@@ -125,14 +125,14 @@
                        nasty surprise, so whatever is configured is visible where the button is. *@
                     <div class="card mb-3">
                         <div class="card-header">
-                            <span class="h6 mb-0">@Localizer["OffloadFolderHandling"]</span>
+                            <span class="h6 tw-mb-0">@Localizer["OffloadFolderHandling"]</span>
                         </div>
                         <div class="card-body">
                             <div class="mb-3">
                                 <label class="form-label">@Localizer["OffloadExcludedFolders"]</label>
                                 @if (Model.ExcludedSourceFolders.Any())
                                 {
-                                    <ul class="list-unstyled mb-0">
+                                    <ul class="tw-list-none tw-mb-0">
                                         @foreach (var folder in Model.ExcludedSourceFolders)
                                         {
                                             <li><code>@folder</code></li>
@@ -141,7 +141,7 @@
                                 }
                                 else
                                 {
-                                    <p class="text-muted mb-0"><em>@Localizer["OffloadNoneConfigured"]</em></p>
+                                    <p class="text-muted tw-mb-0"><em>@Localizer["OffloadNoneConfigured"]</em></p>
                                 }
                             </div>
 
@@ -149,7 +149,7 @@
                                 <label class="form-label">@Localizer["OffloadRenameMap"]</label>
                                 @if (Model.FolderRenameMap.Any())
                                 {
-                                    <ul class="list-unstyled mb-0">
+                                    <ul class="tw-list-none tw-mb-0">
                                         @foreach (var entry in Model.FolderRenameMap)
                                         {
                                             <li><code>@entry.Key</code> &rarr; <code>@entry.Value</code></li>
@@ -158,17 +158,17 @@
                                 }
                                 else
                                 {
-                                    <p class="text-muted mb-0"><em>@Localizer["OffloadNoneConfigured"]</em></p>
+                                    <p class="text-muted tw-mb-0"><em>@Localizer["OffloadNoneConfigured"]</em></p>
                                 }
                             </div>
 
-                            <div class="form-text mt-2">@Localizer["OffloadFolderHandlingHelp"]</div>
+                            <div class="form-text tw-mt-2">@Localizer["OffloadFolderHandlingHelp"]</div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="d-flex gap-2 mb-4">
+            <div class="d-flex gap-2 tw-mb-6">
                 <button type="submit" class="btn btn-success">
                     <i class="bi bi-box-arrow-right"></i> @Localizer["OffloadStart"]
                 </button>

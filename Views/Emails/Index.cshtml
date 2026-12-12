@@ -10,11 +10,11 @@
 @* Anti-Forgery Token für JavaScript *@
 @Html.AntiForgeryToken()
 
-<div class="container-fluid">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3">@Localizer["EmailArchive"]</h1>
+<div>
+    <div class="app-page-header">
+        <h1>@Localizer["EmailArchive"]</h1>
         @* Mobile folder tree toggle button *@
-        <button type="button" class="btn btn-outline-secondary folder-tree-mobile-toggle" data-bs-toggle="offcanvas" data-bs-target="#folderTreeOffcanvas">
+        <button type="button" class="btn btn-outline-secondary folder-tree-mobile-toggle" data-ui-toggle="dialog" data-ui-target="#folderTreeOffcanvas">
             <i class="bi bi-folder"></i> <span>@Localizer["Folders"]</span>
         </button>
     </div>
@@ -22,87 +22,82 @@
     @* Active Jobs Alert *@
     @if (User.IsInRole("Admin") && ViewBag.ActiveJobsCount != null && ViewBag.ActiveJobsCount > 0)
     {
-        <div class="alert alert-info alert-dismissible fade show alert-persistent">
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
+        <div class="alert alert-info alert-dismissible alert-persistent">
+            <div class="d-flex flex-column md:tw-flex-row justify-content-between tw-items-start md:tw-items-center gap-2">
                 <div>
-                    <i class="bi bi-clock-history me-2"></i>
+                    <i class="bi bi-clock-history tw-me-2"></i>
                     <strong>@Localizer["BackgroundJobsActive"]</strong> @string.Format(Localizer["BackgroundJobsActiveCount"].Value, ViewBag.ActiveJobsCount)
                 </div>
                 <div class="d-flex align-items-center gap-2">
                     <a asp-action="Jobs" class="btn btn-outline-primary btn-sm">
-                        <i class="bi bi-eye me-1"></i> @Localizer["ViewJobs"]
+                        <i class="bi bi-eye tw-me-1"></i> @Localizer["ViewJobs"]
                     </a>
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-ui-dismiss="alert" aria-label="Close"></button>
                 </div>
             </div>
         </div>
     }
 
-    <div class="card mb-4">
-        <div class="card-header bg-light">
-            <span class="h6 mb-0"><i class="bi bi-search me-1"></i>@Localizer["Search"]</span>
+    <div class="card app-panel tw-mb-6">
+        <div class="card-header">
+            <span class="h6 tw-mb-0"><i class="bi bi-search tw-me-1"></i>@Localizer["Search"]</span>
         </div>
         <div class="card-body">
             <form asp-action="Index" method="get" id="searchForm">
-                <div class="row">
-                    <div class="col-12 col-md-6 col-lg-3 mb-3">
+                <div class="tw-grid tw-grid-cols-2 tw-gap-3 lg:tw-grid-cols-6">
+                    <div class="tw-col-span-2">
                         <label asp-for="SearchTerm" class="form-label">@Localizer["SearchTerm"]</label>
                         <input asp-for="SearchTerm" class="form-control form-control-sm" placeholder="@Localizer["SubjectSender"]" />
-                        <div class="form-text small text-muted">
-                            <i class="bi bi-info-circle me-1"></i>
-                            <strong>@Localizer["AdvancedSearch"]</strong><br>
-                            @Localizer["AdvancedSearchInfo1"]<br>
-                            @Localizer["AdvancedSearchInfo2"]<br>
-                            @Localizer["AdvancedSearchInfo3"]
-                        </div>
                     </div>
-                    <div class="col-6 col-md-3 col-lg-2 mb-3">
+                    <div class="tw-min-w-0">
                         <label asp-for="FromDate" class="form-label">@Localizer["FromDate"]</label>
                         <input asp-for="FromDate" class="form-control form-control-sm" type="date" />
                     </div>
-                    <div class="col-6 col-md-3 col-lg-2 mb-3">
+                    <div class="tw-min-w-0">
                         <label asp-for="ToDate" class="form-label">@Localizer["ToDate"]</label>
                         <input asp-for="ToDate" class="form-control form-control-sm" type="date" />
                     </div>
-                    <div class="col-12 col-md-6 col-lg-3 mb-3">
+                    <div class="tw-min-w-0">
                         <label asp-for="SelectedAccountId" class="form-label">@Localizer["Account"]</label>
                         <select asp-for="SelectedAccountId" asp-items="Model.AccountOptions" class="form-select form-select-sm" id="accountSelect"></select>
                     </div>
-                    <div class="col-12 col-md-6 col-lg-2 mb-3">
+                    <div class="tw-min-w-0">
                         <label asp-for="IsOutgoing" class="form-label">@Localizer["Direction"]</label>
                         <select asp-for="IsOutgoing" asp-items="Model.DirectionOptions" class="form-select form-select-sm"></select>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-12">
-                        <div class="d-flex flex-column flex-md-row justify-content-between gap-2">
-                            <div class="d-flex flex-wrap gap-2">
-                                <button type="submit" class="btn btn-primary btn-sm" id="searchSubmitBtn">
-                                    <i class="bi bi-search" id="searchSubmitIcon"></i>
-                                    <span id="searchSubmitText">@Localizer["Search"]</span>
-                                </button>
-                                <a asp-action="Index" class="btn btn-outline-secondary btn-sm">@Localizer["Reset"]</a>
-                                @if (User.IsInRole("Admin") || User.IsInRole("SelfManager"))
-                                {
-                                    <button type="button" id="deleteAllMatchesBtn" class="btn btn-link btn-sm text-danger text-decoration-none">
-                                        <i class="bi bi-trash3"></i> @Localizer["DeleteAllMatches"]
-                                    </button>
-                                }
-                                <div class="form-check d-flex align-items-center ms-2">
-                                    <input class="form-check-input me-2" type="checkbox" id="toggleSelectionMode" name="ShowSelectionControls" value="true"
-                                           @(Model.ShowSelectionControls ? "checked" : "")>
-                                    <label class="form-check-label small" for="toggleSelectionMode">@Localizer["SelectionMode"]</label>
-                                    <input type="hidden" id="userTimezone" name="UserTimezone" value="" />
-                                    <input type="hidden" id="pageSizeHidden" name="PageSize" value="@Model.PageSize" />
-                                    <input type="hidden" name="SelectedFolder" value="@Model.SelectedFolder" />
-                                    <input type="hidden" name="SortBy" value="@Model.SortBy" />
-                                    <input type="hidden" name="SortOrder" value="@Model.SortOrder" />
-                                    <input type="hidden" name="PageNumber" value="@Model.PageNumber" />
-                                </div>
-                            </div>
-                        </div>
+                <details class="tw-my-3 tw-text-sm tw-text-slate-600 dark:tw-text-slate-300">
+                    <summary class="tw-cursor-pointer tw-font-medium">@Localizer["AdvancedSearch"]</summary>
+                    <div class="tw-mt-2">
+                        @Localizer["AdvancedSearchInfo1"]<br>
+                        @Localizer["AdvancedSearchInfo2"]<br>
+                        @Localizer["AdvancedSearchInfo3"]
+                    </div>
+                </details>
+                <div class="tw-flex tw-flex-wrap tw-items-center tw-gap-2">
+                    <button type="submit" class="btn btn-primary btn-sm" id="searchSubmitBtn">
+                        <i class="bi bi-search" id="searchSubmitIcon"></i>
+                        <span id="searchSubmitText">@Localizer["Search"]</span>
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">@Localizer["Reset"]</a>
+                    @if (User.IsInRole("Admin") || User.IsInRole("SelfManager"))
+                    {
+                        <button type="button" id="deleteAllMatchesBtn" class="btn btn-link btn-sm text-danger tw-no-underline">
+                            <i class="bi bi-trash3"></i> @Localizer["DeleteAllMatches"]
+                        </button>
+                    }
+                    <div class="tw-flex tw-items-center tw-gap-2">
+                        <input class="tw-m-0 tw-h-4 tw-w-4 tw-accent-sky-700" type="checkbox" id="toggleSelectionMode" name="ShowSelectionControls" value="true"
+                               @(Model.ShowSelectionControls ? "checked" : "")>
+                        <label class="tw-cursor-pointer tw-text-sm" for="toggleSelectionMode">@Localizer["SelectionMode"]</label>
                     </div>
                 </div>
+                <input type="hidden" id="userTimezone" name="UserTimezone" value="" />
+                <input type="hidden" id="pageSizeHidden" name="PageSize" value="@Model.PageSize" />
+                <input type="hidden" name="SelectedFolder" value="@Model.SelectedFolder" />
+                <input type="hidden" name="SortBy" value="@Model.SortBy" />
+                <input type="hidden" name="SortOrder" value="@Model.SortOrder" />
+                <input type="hidden" name="PageNumber" value="@Model.PageNumber" />
             </form>
         </div>
     </div>
@@ -110,30 +105,30 @@
     @* Batch Operation Information *@
     @if (Model.ShowSelectionControls)
     {
-        <div class="card mb-4 border-info">
+        <div class="card tw-mb-6 border-info">
             <div class="card-header bg-light">
-                <h6 class="mb-0 text-info">
-                    <i class="bi bi-info-circle me-1"></i>@Localizer["BatchOperationInformation"]
+                <h6 class="tw-mb-0 text-info">
+                    <i class="bi bi-info-circle tw-me-1"></i>@Localizer["BatchOperationInformation"]
                 </h6>
             </div>
             <div class="card-body">
                 <div class="row">
                     <div class="col-12 col-lg-8">
                         <div class="row">
-                            <div class="col-12 col-md-4 mb-2">
-                                <small class="text-muted d-block">@Localizer["DirectProcessing"]</small>
+                            <div class="col-12 md:tw-w-1/3 tw-mb-2">
+                                <small class="text-muted !tw-block">@Localizer["DirectProcessing"]</small>
                                 <strong class="text-success">1 - @ViewBag.AsyncThreshold emails</strong>
-                                <small class="d-block text-muted">@Localizer["ProcessOnPage"]</small>
+                                <small class="!tw-block text-muted">@Localizer["ProcessOnPage"]</small>
                             </div>
-                            <div class="col-12 col-md-4 mb-2">
-                                <small class="text-muted d-block">@Localizer["BackgroundJob"]</small>
+                            <div class="col-12 md:tw-w-1/3 tw-mb-2">
+                                <small class="text-muted !tw-block">@Localizer["BackgroundJob"]</small>
                                 <strong class="text-primary">@(ViewBag.AsyncThreshold + 1) - @ViewBag.MaxAsyncEmails.ToString("N0") emails</strong>
-                                <small class="d-block text-muted">@Localizer["ProcessInBackground"]</small>
+                                <small class="!tw-block text-muted">@Localizer["ProcessInBackground"]</small>
                             </div>
-                            <div class="col-12 col-md-4 mb-2">
-                                <small class="text-muted d-block">@Localizer["MaximumLimit"]</small>
+                            <div class="col-12 md:tw-w-1/3 tw-mb-2">
+                                <small class="text-muted !tw-block">@Localizer["MaximumLimit"]</small>
                                 <strong class="text-warning">@ViewBag.MaxAsyncEmails.ToString("N0") emails</strong>
-                                <small class="d-block text-muted">@Localizer["SplitLargerOperations"]</small>
+                                <small class="!tw-block text-muted">@Localizer["SplitLargerOperations"]</small>
                             </div>
                         </div>
                     </div>
@@ -143,24 +138,24 @@
                             <div class="d-flex flex-column gap-2">
                                 @if (ViewBag.ActiveJobsCount != null && ViewBag.ActiveJobsCount > 0)
                                 {
-                                    <div class="alert alert-warning mb-2 p-2">
+                                    <div class="alert alert-warning tw-mb-2 p-2">
                                         <small>
-                                            <i class="bi bi-clock-history me-1"></i>
+                                            <i class="bi bi-clock-history tw-me-1"></i>
                                             <strong>@ViewBag.ActiveJobsCount active job(s)</strong> currently running
                                         </small>
                                     </div>
                                     <a asp-action="Jobs" class="btn btn-outline-primary btn-sm">
-                                        <i class="bi bi-eye me-1"></i>@Localizer["MonitorBackgroundJobs"]
+                                        <i class="bi bi-eye tw-me-1"></i>@Localizer["MonitorBackgroundJobs"]
                                     </a>
                                 }
                                 else
                                 {
                                     <small class="text-muted">
-                                        <i class="bi bi-check-circle me-1 text-success"></i>
+                                        <i class="bi bi-check-circle tw-me-1 text-success"></i>
                                         @Localizer["NoBackgroundJobsRunning"]
                                     </small>
                                     <a asp-action="Jobs" class="btn btn-outline-secondary btn-sm">
-                                        <i class="bi bi-clock-history me-1"></i>@Localizer["ViewJobHistory"]
+                                        <i class="bi bi-clock-history tw-me-1"></i>@Localizer["ViewJobHistory"]
                                     </a>
                                 }
                             </div>
@@ -172,16 +167,16 @@
     }
 
     @* Folder Tree Panel - Desktop *@
-    @* g-0: the two columns below are custom flex items, not Bootstrap columns, so the
+    @* g-0: the two columns below are custom flex items, custom-width columns, so the
        gutters would only shift the whole row 0.75rem left of the search card above. *@
     <div class="row g-0">
         @* d-lg-flex, not d-lg-block: the column has to be a flex container so the panel inside it
-           can take the row's height, and Bootstrap's display utilities carry !important. *@
-        <div class="d-none d-lg-flex" id="folderTreeColumn">
+           can take the row's height, and the responsive display utilities are important. *@
+        <div class="d-none lg:!tw-flex" id="folderTreeColumn">
             <div class="folder-tree-panel" id="folderTreePanel">
                 <div class="folder-tree-header" id="folderTreeHeader" role="button" tabindex="0" title="@Localizer["ToggleFolderTree"]">
                     <div class="d-flex align-items-center">
-                        <i class="bi bi-folder me-2"></i><span class="folder-tree-header-text">@Localizer["Folders"]</span>
+                        <i class="bi bi-folder tw-me-2"></i><span class="folder-tree-header-text">@Localizer["Folders"]</span>
                     </div>
                     @* Own class, not d-flex align-items-center: site.css widens that pair to 100%
                        and spreads its children below 1024px, which is meant for the navbar and
@@ -209,7 +204,7 @@
                     else
                     {
                         <div class="folder-tree-empty">
-                            <i class="bi bi-folder2-open d-block mb-2" style="font-size: 1.5rem;"></i>
+                            <i class="bi bi-folder2-open !tw-block tw-mb-2" style="font-size: 1.5rem;"></i>
                             <span class="text-muted">@Localizer["NoFolders"]</span>
                         </div>
                     }
@@ -224,24 +219,24 @@
             <div class="folder-tree-busy" id="folderTreeBusy" hidden>
                 <div class="folder-tree-busy-box">
                     <div class="spinner-border text-primary" role="status">
-                        <span class="visually-hidden">@Localizer["Loading"]</span>
+                        <span class="tw-sr-only">@Localizer["Loading"]</span>
                     </div>
-                    <div class="mt-2 small">@Localizer["Loading"]</div>
+                    <div class="tw-mt-2 tw-text-sm">@Localizer["Loading"]</div>
                 </div>
             </div>
             @if (Model.SearchResults != null && Model.SearchResults.Any())
             {
-                <div class="card">
-                    <div class="card-header bg-light">
-                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
+                <div class="card app-panel">
+                    <div class="card-header">
+                        <div class="d-flex flex-column md:tw-flex-row justify-content-between tw-items-start md:tw-items-center gap-2">
                             <div class="d-flex align-items-center gap-2">
                                 <button type="button" class="btn btn-outline-secondary btn-sm folder-tree-toggle-btn" id="folderTreeToggleBtn" title="@Localizer["ToggleFolderTree"]" style="display: none;">
-                                    <i class="bi bi-folder me-1"></i><i class="bi bi-chevron-right"></i>
+                                    <i class="bi bi-folder tw-me-1"></i><i class="bi bi-chevron-right"></i>
                                 </button>
-                                <span class="small"><strong>@Model.TotalResults</strong> @Localizer["EmailsFound", ""]</span>
+                                <span class="tw-text-sm"><strong>@Model.TotalResults</strong> @Localizer["EmailsFound", ""]</span>
                             </div>
                             <div class="d-flex align-items-center gap-2">
-                                <span class="small">@Localizer["PageOf", Model.PageNumber, Model.TotalPages]</span>
+                                <span class="tw-text-sm">@Localizer["PageOf", Model.PageNumber, Model.TotalPages]</span>
                                 <select asp-for="PageSize" asp-items="Model.PageSizeOptions" class="form-select form-select-sm" id="pageSizeSelect" style="width: 80px;"></select>
                             </div>
                         </div>
@@ -250,7 +245,7 @@
                     @if (Model.ShowSelectionControls)
                     {
                         <div class="p-2 bg-light border-bottom">
-                            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-2">
+                            <div class="d-flex flex-column md:tw-flex-row justify-content-between tw-items-start gap-2">
                                 <div class="d-flex flex-wrap gap-2 align-items-center">
                                     <button type="button" id="selectAllBtn" class="btn btn-sm btn-outline-primary">@Localizer["SelectAll"]</button>
                                     <button type="button" id="deselectAllBtn" class="btn btn-sm btn-outline-secondary">@Localizer["DeselectAll"]</button>
@@ -265,19 +260,19 @@
                                     <span id="operationMode" class="badge bg-info" style="display:none;"></span>
                                 </div>
                                 <div id="selectionActions" style="display:none;">
-                                    <button type="button" id="batchRestoreBtn" class="btn btn-sm btn-success me-2">
+                                    <button type="button" id="batchRestoreBtn" class="btn btn-sm btn-success tw-me-2">
                                         <i class="bi bi-envelope-arrow-up"></i>
-                                        <span class="d-inline">@Localizer["CopySelected"]</span>
+                                        <span class="!tw-inline">@Localizer["CopySelected"]</span>
                                     </button>
-                                    <button type="button" id="exportSelectedBtn" class="btn btn-sm btn-primary me-2">
+                                    <button type="button" id="exportSelectedBtn" class="btn btn-sm btn-primary tw-me-2">
                                         <i class="bi bi-download"></i>
-                                        <span class="d-inline">@Localizer["ExportSelected"]</span>
+                                        <span class="!tw-inline">@Localizer["ExportSelected"]</span>
                                     </button>
                                     @if (User.IsInRole("Admin") || User.IsInRole("SelfManager"))
                                     {
                                         <button type="button" id="deleteSelectedBtn" class="btn btn-sm btn-danger">
                                             <i class="bi bi-trash"></i>
-                                            <span class="d-inline">@Localizer["DeleteSelected"]</span>
+                                            <span class="!tw-inline">@Localizer["DeleteSelected"]</span>
                                         </button>
                                     }
                                 </div>
@@ -286,9 +281,9 @@
                     }
 
                     <!-- Desktop Table -->
-                    <div class="card-body p-0 d-none d-lg-block">
+                    <div class="card-body tw-p-0 d-none lg:!tw-block">
                         <div class="table-responsive">
-                            <table class="table table-hover table-striped table-sm mb-0" data-resizable-columns data-fit-columns="true">
+                            <table class="table table-hover table-striped table-sm tw-mb-0" data-resizable-columns data-fit-columns="true">
                                 <thead class="table-dark">
                                     <tr>
                                         @if (Model.ShowSelectionControls)
@@ -348,11 +343,11 @@
                                             <td title="@email.Subject">
                                                 @if (email.IsOutgoing)
                                                 {
-                                                    <i class="bi bi-arrow-up-right text-primary me-1" title="@Localizer["Out"]"></i>
+                                                    <i class="bi bi-arrow-up-right text-primary tw-me-1" title="@Localizer["Out"]"></i>
                                                 }
                                                 else
                                                 {
-                                                    <i class="bi bi-arrow-down-left text-success me-1" title="@Localizer["In"]"></i>
+                                                    <i class="bi bi-arrow-down-left text-success tw-me-1" title="@Localizer["In"]"></i>
                                                 }
                                                 @email.Subject
                                             </td>
@@ -394,11 +389,11 @@
                                         <div class="email-card-title">
                                             @if (email.IsOutgoing)
                                             {
-                                                <i class="bi bi-arrow-up-right text-primary me-1"></i>
+                                                <i class="bi bi-arrow-up-right text-primary tw-me-1"></i>
                                             }
                                             else
                                             {
-                                                <i class="bi bi-arrow-down-left text-success me-1"></i>
+                                                <i class="bi bi-arrow-down-left text-success tw-me-1"></i>
                                             }
                                             @email.Subject
                                             @if (email.HasAttachments)
@@ -414,7 +409,7 @@
                                         <div><strong>@Localizer["Account"]:</strong> @email.MailAccount.Name</div>
                                     </div>
                                     <div class="email-card-actions email-row-no-nav">
-                                        <a asp-action="Details" asp-route-id="@email.Id" asp-route-returnUrl="@Context.Request.GetDisplayUrl()" class="btn btn-outline-primary btn-sm w-100">
+                                        <a asp-action="Details" asp-route-id="@email.Id" asp-route-returnUrl="@Context.Request.GetDisplayUrl()" class="btn btn-outline-primary btn-sm tw-w-full">
                                             <i class="bi bi-eye"></i> @Localizer["Details"]
                                         </a>
                                     </div>
@@ -434,9 +429,9 @@
             }
             else if (Model.SearchResults != null)
             {
-                <div class="text-center py-5">
+                <div class="tw-text-center tw-py-12">
                     <div class="mb-3">
-                        <i class="bi bi-search display-1 text-muted"></i>
+                        <i class="bi bi-search tw-text-7xl text-muted"></i>
                     </div>
                     <h5 class="text-muted">@Localizer["NoEmailsFoundTitle"]</h5>
                     <p class="text-muted">@Localizer["NoEmailsFoundText"]</p>
@@ -447,10 +442,10 @@
 </div>
 
 <!-- Mobile Folder Tree Offcanvas -->
-<div class="offcanvas offcanvas-start" tabindex="-1" id="folderTreeOffcanvas" aria-labelledby="folderTreeOffcanvasLabel">
+<dialog class="offcanvas" id="folderTreeOffcanvas" aria-labelledby="folderTreeOffcanvasLabel">
     <div class="offcanvas-header">
         <h5 class="offcanvas-title" id="folderTreeOffcanvasLabel">
-            <i class="bi bi-folder me-2"></i>@Localizer["Folders"]
+            <i class="bi bi-folder tw-me-2"></i>@Localizer["Folders"]
         </h5>
         <div class="folder-tree-header-actions">
             <button type="button" class="folder-tree-bulk-btn" data-tree-action="expand"
@@ -461,10 +456,10 @@
                     title="@Localizer["CollapseAllFolders"]" aria-label="@Localizer["CollapseAllFolders"]">
                 <i class="bi bi-arrows-collapse"></i>
             </button>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            <button type="button" class="btn-close" data-ui-dismiss="dialog" aria-label="Close"></button>
         </div>
     </div>
-    <div class="offcanvas-body p-0">
+    <div class="offcanvas-body tw-p-0">
         <div class="folder-tree-content" id="folderTreeContentMobile">
             @if (Model.FolderTree != null && Model.FolderTree.Any())
             {
@@ -473,57 +468,57 @@
             else
             {
                 <div class="folder-tree-empty">
-                    <i class="bi bi-folder2-open d-block mb-2" style="font-size: 1.5rem;"></i>
+                    <i class="bi bi-folder2-open !tw-block tw-mb-2" style="font-size: 1.5rem;"></i>
                     <span class="text-muted">@Localizer["NoFolders"]</span>
                 </div>
             }
         </div>
     </div>
-</div>
+</dialog>
 
 <!-- Batch Restore Confirmation Modal -->
-<div class="modal fade" id="batchRestoreConfirmModal" tabindex="-1" aria-labelledby="batchRestoreConfirmModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+<dialog class="modal" id="batchRestoreConfirmModal" aria-labelledby="batchRestoreConfirmModalLabel">
+    <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="batchRestoreConfirmModalLabel">@Localizer["ConfirmBatchRestore"]</h5>
                 <span id="batchRestoreConfirmModalTitleText" style="display:none;">@Localizer["ConfirmBatchRestore"]</span>
                 <span id="batchDeleteConfirmModalTitleText" style="display:none;">@Localizer["ConfirmBatchDelete"]</span>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-ui-dismiss="dialog" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <p id="confirmMessage"></p>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+                <button type="button" class="btn btn-secondary" data-ui-dismiss="dialog">@Localizer["Cancel"]</button>
                 <button type="button" class="btn btn-primary" id="confirmBatchRestoreBtn">@Localizer["Continue"]</button>
             </div>
         </div>
     </div>
-</div>
+</dialog>
 
 
 <!-- Delete All Matches Confirmation Modal -->
-<div class="modal fade" id="deleteAllMatchesModal" tabindex="-1" aria-labelledby="deleteAllMatchesModalLabel" aria-hidden="true">
+<dialog class="modal" id="deleteAllMatchesModal" aria-labelledby="deleteAllMatchesModalLabel">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="deleteAllMatchesModalLabel">@Localizer["DeleteAllMatchesTitle"]</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-ui-dismiss="dialog" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <div id="deleteAllMatchesLoading" class="text-muted small">@Localizer["Loading"]</div>
                 <div id="deleteAllMatchesContent" style="display:none;">
-                    <p id="deleteAllMatchesWarning" class="mb-2"></p>
-                    <p id="deleteAllMatchesLocked" class="text-warning small mb-2" style="display:none;"></p>
+                    <p id="deleteAllMatchesWarning" class="tw-mb-2"></p>
+                    <p id="deleteAllMatchesLocked" class="text-warning small tw-mb-2" style="display:none;"></p>
                     <label for="deleteAllMatchesConfirmInput" class="form-label small">@Localizer["DeleteAllMatchesConfirmLabel"]</label>
                     <input type="text" inputmode="numeric" class="form-control form-control-sm" id="deleteAllMatchesConfirmInput" autocomplete="off" />
                 </div>
-                <div id="deleteAllMatchesError" class="alert alert-danger small mt-3" style="display:none;"></div>
+                <div id="deleteAllMatchesError" class="alert alert-danger small tw-mt-4" style="display:none;"></div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
-                <form asp-action="DeleteByFilter" method="post" id="deleteAllMatchesForm" class="d-inline">
+                <button type="button" class="btn btn-secondary" data-ui-dismiss="dialog">@Localizer["Cancel"]</button>
+                <form asp-action="DeleteByFilter" method="post" id="deleteAllMatchesForm" class="tw-inline">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="SearchTerm" id="deleteAllMatchesSearchTerm" />
                     <input type="hidden" name="FromDate" id="deleteAllMatchesFromDate" />
@@ -540,24 +535,24 @@
             </div>
         </div>
     </div>
-</div>
+</dialog>
 
 <!-- Export Format Selection Modal -->
-<div class="modal fade" id="exportFormatModal" tabindex="-1" aria-labelledby="exportFormatModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+<dialog class="modal" id="exportFormatModal" aria-labelledby="exportFormatModalLabel">
+    <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="exportFormatModalLabel">@Localizer["ExportSelected"]</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-ui-dismiss="dialog" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <div class="mb-3">
                     <h6>@Localizer["ExportFormatSelection"]</h6>
-                    <p class="text-muted small">@Localizer["ExportFormatSelectionInfo"]</p>
+                    <p class="text-muted tw-text-sm">@Localizer["ExportFormatSelectionInfo"]</p>
                 </div>
                 <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <div class="card h-100">
+                    <div class="md:tw-w-1/2 mb-3">
+                        <div class="card !tw-h-full">
                             <div class="card-body">
                                 <div class="form-check">
                                     <input class="form-check-input" type="radio" name="exportFormat" id="formatEML" value="EML" checked>
@@ -567,8 +562,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-6 mb-3">
-                        <div class="card h-100">
+                    <div class="md:tw-w-1/2 mb-3">
+                        <div class="card !tw-h-full">
                             <div class="card-body">
                                 <div class="form-check">
                                     <input class="form-check-input" type="radio" name="exportFormat" id="formatMBox" value="MBox">
@@ -580,16 +575,16 @@
                     </div>
                 </div>
                 <div class="alert alert-info">
-                    <small><i class="bi bi-info-circle me-1"></i>@Localizer["ExportSelectedInfo"]</small>
+                    <small><i class="bi bi-info-circle tw-me-1"></i>@Localizer["ExportSelectedInfo"]</small>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+                <button type="button" class="btn btn-secondary" data-ui-dismiss="dialog">@Localizer["Cancel"]</button>
                 <button type="button" class="btn btn-primary" id="confirmExportBtn">@Localizer["StartExport"]</button>
             </div>
         </div>
     </div>
-</div>
+</dialog>
 
 @section Scripts {
 <script>
@@ -1014,6 +1009,10 @@
         const selectionCounter = document.getElementById('selectionCounter');
         const selectionActions = document.getElementById('selectionActions');
         const batchRestoreBtn = document.getElementById('batchRestoreBtn');
+        const confirmModal = document.getElementById('batchRestoreConfirmModal');
+        const exportFormatModal = document.getElementById('exportFormatModal');
+        let confirmModalTimeout;
+        confirmModal.addEventListener('close', () => clearTimeout(confirmModalTimeout));
         const operationMode = document.getElementById('operationMode');
 
         // Show a spinner on the search submit button while the search request is in flight.
@@ -1024,7 +1023,7 @@
                 if (searchSubmitIcon) searchSubmitIcon.style.display = 'none';
                 if (searchSubmitText) searchSubmitText.textContent = i18n.loading;
                 const spinner = document.createElement('span');
-                spinner.className = 'spinner-border spinner-border-sm me-1';
+                spinner.className = 'spinner-border spinner-border-sm tw-me-1';
                 spinner.setAttribute('role', 'status');
                 spinner.setAttribute('aria-hidden', 'true');
                 searchSubmitBtn.prepend(spinner);
@@ -1072,9 +1071,12 @@
             document.getElementById('batchRestoreConfirmModalLabel').textContent = i18n.info;
             document.getElementById('confirmMessage').textContent = message;
             document.getElementById('confirmBatchRestoreBtn').style.display = 'none';
-            var modal = new bootstrap.Modal(noticeModal);
-            modal.show();
-            setTimeout(function () { modal.hide(); }, 5000);
+            if (!noticeModal.open) noticeModal.showModal();
+            setTimeout(function () {
+                if (noticeModal.open && document.getElementById('confirmBatchRestoreBtn').style.display === 'none') {
+                    noticeModal.close();
+                }
+            }, 5000);
         }
 
         function updateSelectionCounter() {
@@ -1113,12 +1115,12 @@
                 if (batchRestoreBtn && totalSelected > 0) {
                     if (totalSelected > maxAsyncEmails) {
                         batchRestoreBtn.disabled = true;
-                        batchRestoreBtn.innerHTML = '<i class="bi bi-exclamation-triangle"></i> <span class="d-inline">' + i18n.tooManySelected + '</span>';
-                        batchRestoreBtn.className = 'btn btn-sm btn-danger me-2';
+                        batchRestoreBtn.innerHTML = '<i class="bi bi-exclamation-triangle"></i> <span class="!tw-inline">' + i18n.tooManySelected + '</span>';
+                        batchRestoreBtn.className = 'btn btn-sm btn-danger tw-me-2';
                     } else {
                         batchRestoreBtn.disabled = false;
-                        batchRestoreBtn.innerHTML = '<i class="bi bi-envelope-arrow-up"></i> <span class="d-inline">' + i18n.copySelected + '</span>';
-                        batchRestoreBtn.className = 'btn btn-sm btn-success me-2';
+                        batchRestoreBtn.innerHTML = '<i class="bi bi-envelope-arrow-up"></i> <span class="!tw-inline">' + i18n.copySelected + '</span>';
+                        batchRestoreBtn.className = 'btn btn-sm btn-success tw-me-2';
                     }
                 }
             }
@@ -1230,31 +1232,28 @@
                 const storedSelections = getStoredSelections();
                 if (totalSelected === 0) {
                     document.getElementById('confirmMessage').textContent = i18n.pleaseSelectAtLeastOne;
-                    var confirmModal = new bootstrap.Modal(document.getElementById('batchRestoreConfirmModal'));
                     document.getElementById('confirmBatchRestoreBtn').style.display = 'none';
-                    confirmModal.show();
-                    setTimeout(function() { confirmModal.hide(); }, 3000);
+                    confirmModal.showModal();
+                    confirmModalTimeout = setTimeout(() => confirmModal.close(), 3000);
                     return;
                 }
                 if (totalSelected > maxAsyncEmails) {
                     document.getElementById('confirmMessage').innerHTML = i18n.tooManyEmailsSelected.replace('{0}', totalSelected.toLocaleString()).replace('{1}', maxAsyncEmails.toLocaleString());
-                    var confirmModal = new bootstrap.Modal(document.getElementById('batchRestoreConfirmModal'));
                     document.getElementById('confirmBatchRestoreBtn').style.display = 'none';
-                    confirmModal.show();
-                    setTimeout(function() { confirmModal.hide(); }, 5000);
+                    confirmModal.showModal();
+                    confirmModalTimeout = setTimeout(() => confirmModal.close(), 5000);
                     return;
                 }
                 // Set modal title for batch restore
                 document.getElementById('batchRestoreConfirmModalLabel').textContent = document.getElementById('batchRestoreConfirmModalTitleText').textContent;
                 if (totalSelected > asyncThreshold) {
                     document.getElementById('confirmMessage').innerHTML = i18n.continueWithOperation.replace('{0}', totalSelected.toLocaleString());
-                    var confirmModal = new bootstrap.Modal(document.getElementById('batchRestoreConfirmModal'));
                     document.getElementById('confirmBatchRestoreBtn').style.display = 'inline-block';
                     document.getElementById('confirmBatchRestoreBtn').onclick = function() {
-                        confirmModal.hide();
+                        confirmModal.close();
                         submitBatchRestoreForm(storedSelections);
                     };
-                    confirmModal.show();
+                    confirmModal.showModal();
                     return;
                 }
                 submitBatchRestoreForm(storedSelections);
@@ -1285,14 +1284,12 @@
             exportSelectedBtn.addEventListener('click', function() {
                 if (getTotalSelectedCount() === 0) {
                     document.getElementById('confirmMessage').textContent = i18n.pleaseSelectAtLeastOne;
-                    var confirmModal = new bootstrap.Modal(document.getElementById('batchRestoreConfirmModal'));
                     document.getElementById('confirmBatchRestoreBtn').style.display = 'none';
-                    confirmModal.show();
-                    setTimeout(function() { confirmModal.hide(); }, 3000);
+                    confirmModal.showModal();
+                    confirmModalTimeout = setTimeout(() => confirmModal.close(), 3000);
                     return;
                 }
-                var exportFormatModal = new bootstrap.Modal(document.getElementById('exportFormatModal'));
-                exportFormatModal.show();
+                exportFormatModal.showModal();
                 window.selectedEmailsForExport = getStoredSelections();
             });
         }
@@ -1301,7 +1298,7 @@
         if (confirmExportBtn) {
             confirmExportBtn.addEventListener('click', function() {
                 const selectedFormat = document.querySelector('input[name="exportFormat"]:checked').value;
-                bootstrap.Modal.getInstance(document.getElementById('exportFormatModal')).hide();
+                exportFormatModal.close();
                 submitExportForm(window.selectedEmailsForExport, selectedFormat);
             });
         }
@@ -1323,22 +1320,20 @@
             deleteSelectedBtn.addEventListener('click', function() {
                 if (getTotalSelectedCount() === 0) {
                     document.getElementById('confirmMessage').textContent = i18n.pleaseSelectAtLeastOne;
-                    var confirmModal = new bootstrap.Modal(document.getElementById('batchRestoreConfirmModal'));
                     document.getElementById('confirmBatchRestoreBtn').style.display = 'none';
-                    confirmModal.show();
-                    setTimeout(function() { confirmModal.hide(); }, 3000);
+                    confirmModal.showModal();
+                    confirmModalTimeout = setTimeout(() => confirmModal.close(), 3000);
                     return;
                 }
                 // Set modal title for batch delete
                 document.getElementById('batchRestoreConfirmModalLabel').textContent = document.getElementById('batchDeleteConfirmModalTitleText').textContent;
                 document.getElementById('confirmMessage').innerHTML = i18n.deleteSelectedEmailsConfirm.replace('{0}', getTotalSelectedCount().toLocaleString());
-                var confirmModal = new bootstrap.Modal(document.getElementById('batchRestoreConfirmModal'));
                 document.getElementById('confirmBatchRestoreBtn').style.display = 'inline-block';
                 document.getElementById('confirmBatchRestoreBtn').onclick = function() {
-                    confirmModal.hide();
+                    confirmModal.close();
                     submitDeleteForm(getStoredSelections());
                 };
-                confirmModal.show();
+                confirmModal.showModal();
             });
         }
 
@@ -1360,7 +1355,7 @@
         const deleteAllMatchesBtn = document.getElementById('deleteAllMatchesBtn');
         if (deleteAllMatchesBtn) {
             const deleteAllMatchesModalEl = document.getElementById('deleteAllMatchesModal');
-            const deleteAllMatchesModal = new bootstrap.Modal(deleteAllMatchesModalEl);
+            const deleteAllMatchesModal = deleteAllMatchesModalEl;
             const deleteAllMatchesLoading = document.getElementById('deleteAllMatchesLoading');
             const deleteAllMatchesContent = document.getElementById('deleteAllMatchesContent');
             const deleteAllMatchesWarning = document.getElementById('deleteAllMatchesWarning');
@@ -1384,7 +1379,7 @@
                 deleteAllMatchesError.style.display = 'none';
                 deleteAllMatchesInput.value = '';
                 deleteAllMatchesConfirmBtn.disabled = true;
-                deleteAllMatchesModal.show();
+                if (!deleteAllMatchesModal.open) deleteAllMatchesModal.showModal();
 
                 const params = new URLSearchParams();
                 ['SearchTerm', 'FromDate', 'ToDate', 'SelectedAccountId', 'SelectedFolder', 'IsOutgoing']

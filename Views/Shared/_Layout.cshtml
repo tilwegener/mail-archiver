@@ -16,11 +16,11 @@
         })();
     </script>
     <title>@ViewData["Title"] - Mail-Archiver</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/lib/bootstrap-icons/bootstrap-icons.css">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/mobile-tables.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/dark-mode.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/tailwind.css" asp-append-version="true" />
     <link rel="icon" type="image/svg" href="~/favicon.svg">
     <link rel="manifest" href="~/manifest.json">
     <!-- Apple touch icons for iOS home screen -->
@@ -33,29 +33,30 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
 </head>
 
-<body>
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+<body class="archive-app">
+    <header class="tw-sticky tw-top-0 tw-z-[1030]">
+        <nav class="navbar navbar-expand-xl app-navbar">
             <div class="container-fluid">
                 <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
-                    <i class="bi bi-envelope-check me-1"></i>Mail-Archiver
+                    <span class="brand-icon" aria-hidden="true"><i class="bi bi-envelope-check"></i></span>
+                    Mail-Archiver
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                <button class="navbar-toggler" type="button" data-ui-toggle="collapse" data-ui-target="#navbarSupportedContent"
                     aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse">
-                    <ul class="navbar-nav me-auto">
+                <div class="navbar-collapse collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav tw-me-auto">
                         <li class="nav-item">
                             <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["Action"]?.ToString() == "Index" ? "active" : "")"
                                 asp-controller="Home" asp-action="Index">
-                                <i class="bi bi-speedometer2 me-1"></i>@Localizer["Dashboard"]
+                                <i class="bi bi-speedometer2 tw-me-1"></i>@Localizer["Dashboard"]
                             </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Emails" && (ViewContext.RouteData.Values["Action"]?.ToString() == "Index" || ViewContext.RouteData.Values["Action"]?.ToString() == "Details") ? "active" : "")"
                                 asp-controller="Emails" asp-action="Index">
-                                <i class="bi bi-archive me-1"></i>@Localizer["Archive"]
+                                <i class="bi bi-archive tw-me-1"></i>@Localizer["Archive"]
                             </a>
                         </li>
                         @if (AuthService.IsCurrentUserAdmin(Context) || AuthService.IsCurrentUserSelfManager(Context))
@@ -63,7 +64,7 @@
                             <li class="nav-item">
                                 <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "MailAccounts" ? "active" : "")"
                                     asp-controller="MailAccounts" asp-action="Index">
-                                    <i class="bi bi-envelope-at me-1"></i>@Localizer["MailAccounts"]
+                                    <i class="bi bi-envelope-at tw-me-1"></i>@Localizer["MailAccounts"]
                                 </a>
                             </li>
                         }
@@ -72,7 +73,7 @@
                             <li class="nav-item">
                                 <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Users" ? "active" : "")"
                                     asp-controller="Users" asp-action="Index">
-                                    <i class="bi bi-people me-1"></i>@Localizer["Users"]
+                                    <i class="bi bi-people tw-me-1"></i>@Localizer["Users"]
                                 </a>
                             </li>
                         }
@@ -81,7 +82,7 @@
                             <li class="nav-item">
                                 <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Emails" && ViewContext.RouteData.Values["Action"]?.ToString()?.Contains("BatchRestore") == true ? "active" : "")"
                                     asp-controller="Emails" asp-action="Jobs">
-                                    <i class="bi bi-clock-history me-1"></i>
+                                    <i class="bi bi-clock-history tw-me-1"></i>
                                     @Localizer["Jobs"]
                                     @{
                                         try
@@ -93,7 +94,7 @@
                                                 var activeJobs = batchService.GetActiveJobs();
                                                 if (activeJobs.Count > 0)
                                                 {
-                                                    <span class="badge bg-danger rounded-pill ms-1">@activeJobs.Count</span>
+                                                    <span class="badge bg-danger tw-rounded-full ms-1">@activeJobs.Count</span>
                                                 }
                                             }
                                         }
@@ -108,15 +109,15 @@
                         <li class="nav-item">
                             <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Logs" ? "active" : "")"
                                 asp-controller="Logs" asp-action="Index">
-                                <i class="bi bi-list-check me-1"></i>@Localizer["Log"]
+                                <i class="bi bi-list-check tw-me-1"></i>@Localizer["Log"]
                             </a>
                         </li>
                     </ul>
-                    <div class="d-flex align-items-center">
-                        <span class="navbar-text me-3 d-none d-lg-inline">
+                    <div class="tw-flex tw-items-center tw-gap-2 tw-py-2 xl:tw-py-0">
+                        <span class="navbar-text tw-hidden tw-whitespace-nowrap 2xl:tw-inline">
                             <i class="bi bi-clock-history"></i> @Localizer["LastUpdate"] <span class="utc-timestamp" data-utc-time="@DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ss")">@DateTime.Now.ToString("g")</span>
                         </span>
-                        <button id="theme-toggle" class="btn btn-outline-light me-2" type="button" title="Toggle Dark Mode">
+                        <button id="theme-toggle" class="btn btn-outline-light" type="button" title="Toggle Dark Mode">
                             <i class="bi bi-circle-half"></i>
                         </button>
                         @await Html.PartialAsync("_UserInfo")
@@ -125,20 +126,20 @@
             </div>
         </nav>
     </header>
-    <div class="container-fluid body-content">
-        <main role="main" class="pb-3">
+    <div class="app-content">
+        <main role="main">
             @if (TempData["SuccessMessage"] != null)
             {
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    <i class="bi bi-check-circle-fill me-2"></i>@TempData["SuccessMessage"]
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                <div class="alert alert-success alert-dismissible" role="alert">
+                    <i class="bi bi-check-circle-fill tw-me-2"></i>@TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-ui-dismiss="alert" aria-label="Close"></button>
                 </div>
             }
             @if (TempData["ErrorMessage"] != null)
             {
-                <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                    <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["ErrorMessage"]
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                <div class="alert alert-danger alert-dismissible" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill tw-me-2"></i>@TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-ui-dismiss="alert" aria-label="Close"></button>
                 </div>
             }
             @RenderBody()
@@ -148,43 +149,43 @@
         @{
             var asmVer = ReleaseNotesOptions.Value.AppVersion ?? "dev";
         }
-        <a href="https://mail-archiver.org/" class="text-muted text-decoration-none" target="_blank" rel="noopener">Mail-Archiver @asmVer</a>
+        <a href="https://mail-archiver.org/" class="text-muted tw-no-underline" target="_blank" rel="noopener">Mail-Archiver @asmVer</a>
         <span class="footer-sep" aria-hidden="true">·</span>
-        <a href="https://s1t5.github.io/mail-archiver/" class="text-muted text-decoration-none" target="_blank" rel="noopener">
-            <i class="bi bi-book me-1"></i>@Localizer["Documentation"]
+        <a href="https://s1t5.github.io/mail-archiver/" class="text-muted tw-no-underline" target="_blank" rel="noopener">
+            <i class="bi bi-book tw-me-1"></i>@Localizer["Documentation"]
         </a>
     </footer>
 
     <!-- =============================================================== -->
     <!--         Version Update / Changelog Splash Screen Modal           -->
     <!-- =============================================================== -->
-    <div class="modal fade" id="changelogModal" tabindex="-1" aria-labelledby="changelogModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
-        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <dialog class="modal" id="changelogModal" aria-labelledby="changelogModalLabel" data-dialog-required>
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="modal-header bg-primary text-white">
-                    <h5 class="modal-title fw-bold" id="changelogModalLabel">
-                        <i class="bi bi-stars me-1"></i>Update: <span id="changelogVersion">-</span>
+                    <h5 class="modal-title tw-font-bold" id="changelogModalLabel">
+                        <i class="bi bi-stars tw-me-1"></i>Update: <span id="changelogVersion">-</span>
                     </h5>
-                    <span class="badge bg-light text-dark ms-2">@Localizer["NewFeatures"]</span>
+                    <span class="badge bg-light text-dark tw-ms-2">@Localizer["NewFeatures"]</span>
                 </div>
                 <div class="modal-body" id="changelogBody">
-                    <div class="d-flex justify-content-center py-5">
+                    <div class="d-flex tw-justify-center tw-py-12">
                         <div class="spinner-border text-primary" role="status">
-                            <span class="visually-hidden">Loading...</span>
+                            <span class="tw-sr-only">Loading...</span>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <a href="https://github.com/s1t5/mail-archiver/releases" target="_blank" class="btn btn-outline-secondary me-auto">
-                        <i class="bi bi-github me-1"></i>@Localizer["AllReleases"]
+                    <a href="https://github.com/s1t5/mail-archiver/releases" target="_blank" class="btn btn-outline-secondary tw-me-auto">
+                        <i class="bi bi-github tw-me-1"></i>@Localizer["AllReleases"]
                     </a>
                     <button type="button" class="btn btn-primary" id="dismissChangelogBtn">
-                        <i class="bi bi-check-lg me-1"></i>@Localizer["GotIt"]
+                        <i class="bi bi-check-lg tw-me-1"></i>@Localizer["GotIt"]
                     </button>
                 </div>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <!-- =============================================================== -->
     <!--        Update Available Toast (administrators only)             -->
@@ -194,18 +195,18 @@
          && ReleaseNotesOptions.Value.UpdateHintEnabled
          && !string.IsNullOrWhiteSpace(ReleaseNotesOptions.Value.AppVersion))
     {
-        <div class="toast-container position-fixed end-0 p-3 update-toast-container">
-            <div id="updateToast" class="toast update-toast" role="status" aria-live="polite" aria-atomic="true"
-                 data-bs-autohide="false" data-bs-animation="false" data-template="@Localizer["UpdateAvailableBody"]">
-                <div class="toast-header">
-                    <i class="bi bi-arrow-up-circle me-2 text-warning"></i>
-                    <strong class="me-auto">@Localizer["UpdateAvailableTitle"]</strong>
-                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="@Localizer["Close"]"></button>
+        <div class="tw-fixed tw-end-0 tw-p-4 update-toast-container">
+            <div id="updateToast" class="update-toast tw-rounded-lg tw-overflow-hidden" role="status" aria-live="polite" aria-atomic="true" hidden
+                 data-template="@Localizer["UpdateAvailableBody"]">
+                <div class="toast-header tw-flex tw-items-center tw-gap-2 tw-px-4 tw-py-2">
+                    <i class="bi bi-arrow-up-circle tw-me-2 text-warning"></i>
+                    <strong class="tw-me-auto">@Localizer["UpdateAvailableTitle"]</strong>
+                    <button type="button" class="btn-close" id="dismissUpdateToastBtn" aria-label="@Localizer["Close"]"></button>
                 </div>
-                <div class="toast-body">
+                <div class="toast-body tw-px-4 tw-py-3">
                     <span id="updateToastText"></span>
                     <a id="updateToastLink" href="https://github.com/s1t5/mail-archiver/releases"
-                       target="_blank" rel="noopener" class="d-inline-block mt-2">
+                       target="_blank" rel="noopener" class="tw-inline-block tw-mt-2">
                         @Localizer["ViewRelease"] <i class="bi bi-box-arrow-up-right ms-1"></i>
                     </a>
                 </div>
@@ -214,7 +215,7 @@
     }
 
     <script src="~/lib/jquery/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/ui.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="~/js/column-resize.js" asp-append-version="true"></script>
     <script>
@@ -325,9 +326,9 @@
                             'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]')?.value || ''
                         }
                     }).then(function () {
-                        if (changelogModal) changelogModal.hide();
+                        if (changelogModal) changelogModal.close();
                     }).catch(function () {
-                        if (changelogModal) changelogModal.hide();
+                        if (changelogModal) changelogModal.close();
                     });
                 }
 
@@ -350,11 +351,8 @@
                             // Show modal
                             var modalEl = document.getElementById('changelogModal');
                             if (!modalEl) return;
-                            changelogModal = new bootstrap.Modal(modalEl, {
-                                backdrop: 'static',
-                                keyboard: false
-                            });
-                            changelogModal.show();
+                            changelogModal = modalEl;
+                            changelogModal.showModal();
                         })
                         .catch(function () {
                             // Silently ignore - GitHub API may be unreachable
@@ -366,7 +364,8 @@
                 var updateToastEl = document.getElementById('updateToast');
 
                 if (updateToastEl) {
-                    updateToastEl.addEventListener('hidden.bs.toast', function () {
+                    document.getElementById('dismissUpdateToastBtn')?.addEventListener('click', function () {
+                        updateToastEl.hidden = true;
                         var version = updateToastEl.getAttribute('data-version');
                         if (!version) return;
                         try { localStorage.setItem(UPDATE_HINT_KEY, version); } catch (e) { }
@@ -392,7 +391,7 @@
                                 if (linkEl && data.releaseUrl) linkEl.href = data.releaseUrl;
 
                                 updateToastEl.setAttribute('data-version', data.latestVersion);
-                                new bootstrap.Toast(updateToastEl, { autohide: false, animation: false }).show();
+                                updateToastEl.hidden = false;
                             })
                             .catch(function () {
                                 // Silently ignore - GitHub API may be unreachable

@@ -12,11 +12,11 @@
     <div class="card mb-3">
         <div class="card-body">
             <h5 class="card-title">@Model.Name</h5>
-            <dl class="row mb-0 small">
-                <dt class="col-sm-3">@L["MailcowUrl"]</dt><dd class="col-sm-9">@Model.ApiUrl</dd>
-                <dt class="col-sm-3">@L["MailcowImapHost"]</dt><dd class="col-sm-9">@Model.ImapHost:@Model.ImapPort</dd>
-                <dt class="col-sm-3">@L["MailcowMailboxes"]</dt><dd class="col-sm-9">@Model.BindingCount</dd>
-                <dt class="col-sm-3">@L["MailcowActive"]</dt><dd class="col-sm-9">@Model.ActiveBindingCount</dd>
+            <dl class="row tw-mb-0 small">
+                <dt class="sm:tw-w-1/4">@L["MailcowUrl"]</dt><dd class="sm:tw-w-3/4">@Model.ApiUrl</dd>
+                <dt class="sm:tw-w-1/4">@L["MailcowImapHost"]</dt><dd class="sm:tw-w-3/4">@Model.ImapHost:@Model.ImapPort</dd>
+                <dt class="sm:tw-w-1/4">@L["MailcowMailboxes"]</dt><dd class="sm:tw-w-3/4">@Model.BindingCount</dd>
+                <dt class="sm:tw-w-1/4">@L["MailcowActive"]</dt><dd class="sm:tw-w-3/4">@Model.ActiveBindingCount</dd>
             </dl>
         </div>
     </div>

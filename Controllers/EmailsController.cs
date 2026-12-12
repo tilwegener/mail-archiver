@@ -631,13 +631,13 @@ namespace MailArchiver.Controllers
             }
             catch
             {
-                return Content("<div class=\"alert alert-warning m-3\">Unable to decode calendar content.</div>", "text/html");
+                return Content("<div class=\"alert alert-warning tw-m-4\">Unable to decode calendar content.</div>", "text/html");
             }
 
             var evt = MailArchiver.Services.Shared.CalendarContentHelper.ParseICalEvent(icsContent);
             if (evt == null)
             {
-                return Content("<div class=\"alert alert-warning m-3\">" + EscapeHtml(_localizer["FileTypeCannotBePreviewed"].Value) + "</div>", "text/html");
+                return Content("<div class=\"alert alert-warning tw-m-4\">" + EscapeHtml(_localizer["FileTypeCannotBePreviewed"].Value) + "</div>", "text/html");
             }
 
             var labels = new Dictionary<string, string>
@@ -666,15 +666,15 @@ namespace MailArchiver.Controllers
             sb.Append("<div class=\"calendar-preview-card\">");
 
             // Header: icon + title + badge, all left-aligned
-            sb.Append("<div class=\"d-flex align-items-start mb-4\">");
-            sb.Append("<div class=\"calendar-preview-icon rounded-3 me-3 d-flex align-items-center justify-content-center flex-shrink-0\">");
+            sb.Append("<div class=\"d-flex tw-items-start tw-mb-6\">");
+            sb.Append("<div class=\"calendar-preview-icon tw-rounded-lg tw-me-4 d-flex align-items-center tw-justify-center tw-shrink-0\">");
             sb.Append("<i class=\"bi bi-calendar-event\"></i>");
             sb.Append("</div>");
-            sb.Append("<div class=\"flex-grow-1 min-width-0\">");
-            sb.Append("<span class=\"badge bg-primary mb-1\">").Append(EscapeHtml(L("MeetingInvitation", "Meeting Invitation"))).Append("</span>");
+            sb.Append("<div class=\"tw-grow tw-min-w-0\">");
+            sb.Append("<span class=\"badge bg-primary tw-mb-1\">").Append(EscapeHtml(L("MeetingInvitation", "Meeting Invitation"))).Append("</span>");
             if (!string.IsNullOrEmpty(evt.Summary))
             {
-                sb.Append("<h4 class=\"mb-0 text-break\">").Append(EscapeHtml(evt.Summary)).Append("</h4>");
+                sb.Append("<h4 class=\"tw-mb-0 tw-break-words\">").Append(EscapeHtml(evt.Summary)).Append("</h4>");
             }
             sb.Append("</div>");
             sb.Append("</div>");
@@ -686,7 +686,7 @@ namespace MailArchiver.Controllers
 
                 if (!string.IsNullOrEmpty(evt.DtStart) || !string.IsNullOrEmpty(evt.DtEnd))
                 {
-                    sb.Append("<div class=\"d-flex align-items-start\">");
+                    sb.Append("<div class=\"d-flex tw-items-start\">");
                     sb.Append("<div class=\"calendar-preview-meta-icon\"><i class=\"bi bi-clock\"></i></div>");
                     sb.Append("<div>");
                     if (!string.IsNullOrEmpty(evt.DtStart))
@@ -695,7 +695,7 @@ namespace MailArchiver.Controllers
                     }
                     if (!string.IsNullOrEmpty(evt.DtStart) && !string.IsNullOrEmpty(evt.DtEnd))
                     {
-                        sb.Append("<span class=\"text-muted mx-1\">–</span>");
+                        sb.Append("<span class=\"text-muted tw-mx-1\">–</span>");
                     }
                     if (!string.IsNullOrEmpty(evt.DtEnd))
                     {
@@ -707,9 +707,9 @@ namespace MailArchiver.Controllers
 
                 if (!string.IsNullOrEmpty(evt.Location))
                 {
-                    sb.Append("<div class=\"d-flex align-items-start\">");
+                    sb.Append("<div class=\"d-flex tw-items-start\">");
                     sb.Append("<div class=\"calendar-preview-meta-icon\"><i class=\"bi bi-geo-alt\"></i></div>");
-                    sb.Append("<div class=\"text-break\">").Append(EscapeHtml(evt.Location)).Append("</div>");
+                    sb.Append("<div class=\"tw-break-words\">").Append(EscapeHtml(evt.Location)).Append("</div>");
                     sb.Append("</div>");
                 }
 
@@ -726,8 +726,8 @@ namespace MailArchiver.Controllers
                 if (!string.IsNullOrEmpty(evt.Organizer))
                 {
                     sb.Append("<div class=\"calendar-preview-chip\">");
-                    sb.Append("<i class=\"bi bi-person-badge me-1\"></i>");
-                    sb.Append("<span class=\"text-break\">").Append(EscapeHtml(evt.Organizer)).Append("</span>");
+                    sb.Append("<i class=\"bi bi-person-badge tw-me-1\"></i>");
+                    sb.Append("<span class=\"tw-break-words\">").Append(EscapeHtml(evt.Organizer)).Append("</span>");
                     sb.Append("<span class=\"badge bg-secondary ms-1\">").Append(EscapeHtml(L("MeetingOrganizer", "Organizer"))).Append("</span>");
                     sb.Append("</div>");
                 }
@@ -735,8 +735,8 @@ namespace MailArchiver.Controllers
                 foreach (var attendee in evt.Attendees)
                 {
                     sb.Append("<div class=\"calendar-preview-chip\">");
-                    sb.Append("<i class=\"bi bi-person me-1\"></i>");
-                    sb.Append("<span class=\"text-break\">").Append(EscapeHtml(attendee)).Append("</span>");
+                    sb.Append("<i class=\"bi bi-person tw-me-1\"></i>");
+                    sb.Append("<span class=\"tw-break-words\">").Append(EscapeHtml(attendee)).Append("</span>");
                     sb.Append("</div>");
                 }
 

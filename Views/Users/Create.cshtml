@@ -20,18 +20,18 @@
 
                 <div class="form-section">
                     <div class="form-section-header">
-                        <i class="bi bi-person-badge me-1"></i> @Localizer["UserAccountSection"]
+                        <i class="bi bi-person-badge tw-me-1"></i> @Localizer["UserAccountSection"]
                     </div>
 
                     <div class="row">
-                        <div class="col-md-6">
+                        <div class="md:tw-w-1/2">
                             <div class="mb-3">
                                 <label asp-for="Username" class="form-label">@Localizer["Username"]</label>
                                 <input asp-for="Username" class="form-control" autofocus />
                                 <span asp-validation-for="Username" class="text-danger"></span>
                             </div>
                         </div>
-                        <div class="col-md-6">
+                        <div class="md:tw-w-1/2">
                             <div class="mb-3">
                                 <label asp-for="Email" class="form-label">@Localizer["Email"]</label>
                                 <input asp-for="Email" class="form-control" />
@@ -43,7 +43,7 @@
 
                 <div class="form-section">
                     <div class="form-section-header">
-                        <i class="bi bi-shield-lock me-1"></i> @Localizer["UserSecuritySection"]
+                        <i class="bi bi-shield-lock tw-me-1"></i> @Localizer["UserSecuritySection"]
                     </div>
 
                     <div class="mb-3">
@@ -56,9 +56,9 @@
                         </div>
                         <span class="text-danger" id="password-error"></span>
 
-                        <div class="mt-2">
+                        <div class="tw-mt-2">
                             <small class="text-muted">@Localizer["PasswordRequirements"]:</small>
-                            <ul class="small text-muted mt-1" id="passwordRequirements">
+                            <ul class="tw-text-sm text-muted tw-mt-1" id="passwordRequirements">
                                 <li id="create-req-length" class="requirement-unchecked"><i class="bi bi-x-circle"></i> @Localizer["PasswordMinLength"]</li>
                                 <li id="create-req-uppercase" class="requirement-unchecked"><i class="bi bi-x-circle"></i> @Localizer["PasswordRequiresUppercase"]</li>
                                 <li id="create-req-lowercase" class="requirement-unchecked"><i class="bi bi-x-circle"></i> @Localizer["PasswordRequiresLowercase"]</li>
@@ -71,25 +71,25 @@
 
                 <div class="form-section">
                     <div class="form-section-header">
-                        <i class="bi bi-person-gear me-1"></i> @Localizer["Admin"]
+                        <i class="bi bi-person-gear tw-me-1"></i> @Localizer["Admin"]
                     </div>
 
                     <div class="row">
-                        <div class="col-md-4">
+                        <div class="md:tw-w-1/3">
                             <div class="mb-3 form-check">
                                 <input asp-for="IsAdmin" class="form-check-input" />
                                 <label class="form-check-label">@Localizer["Admin"]</label>
                                 <div class="form-text">@Localizer["AdminRoleDescription"]</div>
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="md:tw-w-1/3">
                             <div class="mb-3 form-check">
                                 <input asp-for="IsSelfManager" class="form-check-input" />
                                 <label class="form-check-label">@Localizer["SelfManager"]</label>
                                 <div class="form-text">@Localizer["SelfManagerRoleDescription"]</div>
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="md:tw-w-1/3">
                             <div class="mb-3 form-check">
                                 <input asp-for="IsActive" class="form-check-input" checked />
                                 <label class="form-check-label">@Localizer["Active"]</label>
@@ -98,7 +98,7 @@
                     </div>
                 </div>
 
-                <div class="mt-4 d-flex justify-content-between">
+                <div class="tw-mt-6 d-flex justify-content-between">
                     <a asp-action="Index" class="btn btn-outline-secondary">@Localizer["Cancel"]</a>
                     <button type="submit" class="btn btn-primary" id="saveBtn">
                         <i class="bi bi-save"></i> @Localizer["CreateUser"]

@@ -7,14 +7,14 @@
 <div class="login-container">
     <div class="card login-card">
         <div class="card-body">
-            <div class="text-center mb-4">
-                <i class="bi bi-shield-x display-3 text-danger"></i>
-                <h2 class="mt-3 text-danger">@Localizer["LoginBlocked"]</h2>
+            <div class="tw-text-center tw-mb-6">
+                <i class="bi bi-shield-x tw-text-5xl text-danger"></i>
+                <h2 class="tw-mt-4 text-danger">@Localizer["LoginBlocked"]</h2>
                 <p class="text-muted">@Localizer["LoginBlockedMessage"]</p>
             </div>
 
             <div class="alert alert-warning" role="alert">
-                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <i class="bi bi-exclamation-triangle-fill tw-me-2"></i>
                 @if (!string.IsNullOrEmpty(ViewBag.BlockedMessage as string))
                 {
                     @ViewBag.BlockedMessage
@@ -25,13 +25,13 @@
                 }
             </div>
 
-            <div class="d-grid mt-4">
+            <div class="d-grid tw-mt-6">
                 <a href="@Url.Action("Login", "Auth")" class="btn btn-primary btn-lg">
-                    <i class="bi bi-arrow-left me-2"></i>@Localizer["BackToLogin"]
+                    <i class="bi bi-arrow-left tw-me-2"></i>@Localizer["BackToLogin"]
                 </a>
             </div>
         </div>
-        <div class="card-footer text-center text-muted">
+        <div class="card-footer tw-text-center text-muted">
             <small>@DateTime.Now.Year - s1t5</small>
         </div>
     </div>

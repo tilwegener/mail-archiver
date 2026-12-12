@@ -24,6 +24,11 @@
     <Content Remove="site\**" />
     <None Remove="site\**" />
     <EmbeddedResource Remove="site\**" />
+    <!-- Tailwind build inputs and npm dependencies are development-only.
+         Publish only the generated stylesheet in wwwroot. -->
+    <Content Remove="tools/tailwind/**" />
+    <None Remove="tools/tailwind/**" />
+    <EmbeddedResource Remove="tools/tailwind/**" />
   </ItemGroup>
 
   <ItemGroup>

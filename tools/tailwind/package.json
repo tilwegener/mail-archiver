@@ -1,0 +1,10 @@
+{
+  "name": "mail-archiver-tailwind",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss --config tailwind.config.cjs --input input.css --output ../../wwwroot/css/tailwind.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.19"
+  }
+}

@@ -38,7 +38,7 @@
         <div class="card-body">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
                 <div>
-                    <h2 class="h4 mb-1">@Model.Name</h2>
+                    <h2 class="h4 tw-mb-1">@Model.Name</h2>
                     <div class="text-muted">@Model.EmailAddress</div>
                 </div>
                 <div class="d-flex flex-wrap align-items-center gap-2">
@@ -58,21 +58,21 @@
 
     <div class="card mb-3">
         <div class="card-header">
-            <i class="bi bi-info-circle me-1"></i> @Localizer["AccountDetailsTitle"]
+            <i class="bi bi-info-circle tw-me-1"></i> @Localizer["AccountDetailsTitle"]
         </div>
         <div class="card-body">
-            <dl class="row mb-0">
-                <dt class="col-sm-3">@Localizer["Name"]</dt>
-                <dd class="col-sm-9">@Model.Name</dd>
+            <dl class="row tw-mb-0">
+                <dt class="sm:tw-w-1/4">@Localizer["Name"]</dt>
+                <dd class="sm:tw-w-3/4">@Model.Name</dd>
 
-                <dt class="col-sm-3">@Localizer["EmailAddress"]</dt>
-                <dd class="col-sm-9">@Model.EmailAddress</dd>
+                <dt class="sm:tw-w-1/4">@Localizer["EmailAddress"]</dt>
+                <dd class="sm:tw-w-3/4">@Model.EmailAddress</dd>
 
-                <dt class="col-sm-3">@Localizer["Provider"]</dt>
-                <dd class="col-sm-9"><span class="badge @providerBadgeClass">@providerBadgeText</span></dd>
+                <dt class="sm:tw-w-1/4">@Localizer["Provider"]</dt>
+                <dd class="sm:tw-w-3/4"><span class="badge @providerBadgeClass">@providerBadgeText</span></dd>
 
-                <dt class="col-sm-3">@Localizer["Status"]</dt>
-                <dd class="col-sm-9">
+                <dt class="sm:tw-w-1/4">@Localizer["Status"]</dt>
+                <dd class="sm:tw-w-3/4">
                     @if (Model.IsEnabled)
                     {
                         <span class="badge bg-success">@Localizer["Enabled"]</span>
@@ -85,8 +85,8 @@
 
                 @if (Model.Provider == ProviderType.IMAP)
                 {
-                    <dt class="col-sm-3">@Localizer["IMAPServer"]</dt>
-                    <dd class="col-sm-9">
+                    <dt class="sm:tw-w-1/4">@Localizer["IMAPServer"]</dt>
+                    <dd class="sm:tw-w-3/4">
                         @if (string.IsNullOrWhiteSpace(Model.ImapServer))
                         {
                             <span class="text-muted">—</span>
@@ -97,8 +97,8 @@
                         }
                     </dd>
 
-                    <dt class="col-sm-3">@Localizer["Username"]</dt>
-                    <dd class="col-sm-9">
+                    <dt class="sm:tw-w-1/4">@Localizer["Username"]</dt>
+                    <dd class="sm:tw-w-3/4">
                         @if (string.IsNullOrWhiteSpace(Model.Username))
                         {
                             <span class="text-muted">—</span>
@@ -109,13 +109,13 @@
                         }
                     </dd>
 
-                    <dt class="col-sm-3">SSL</dt>
-                    <dd class="col-sm-9">@(Model.UseSSL ? Localizer["Enabled"] : Localizer["Disabled"])</dd>
+                    <dt class="sm:tw-w-1/4">SSL</dt>
+                    <dd class="sm:tw-w-3/4">@(Model.UseSSL ? Localizer["Enabled"] : Localizer["Disabled"])</dd>
                 }
                 else if (Model.Provider == ProviderType.M365)
                 {
-                    <dt class="col-sm-3">@Localizer["TenantId"]</dt>
-                    <dd class="col-sm-9">
+                    <dt class="sm:tw-w-1/4">@Localizer["TenantId"]</dt>
+                    <dd class="sm:tw-w-3/4">
                         @if (string.IsNullOrWhiteSpace(Model.TenantId))
                         {
                             <span class="text-muted">—</span>
@@ -128,8 +128,8 @@
                 }
                 else if (Model.Provider == ProviderType.MSA)
                 {
-                    <dt class="col-sm-3">@Localizer["ClientId"]</dt>
-                    <dd class="col-sm-9">
+                    <dt class="sm:tw-w-1/4">@Localizer["ClientId"]</dt>
+                    <dd class="sm:tw-w-3/4">
                         @if (string.IsNullOrWhiteSpace(Model.MsaClientId))
                         {
                             <span class="text-muted">—</span>
@@ -140,15 +140,15 @@
                         }
                     </dd>
 
-                    <dt class="col-sm-3">@Localizer["Status"]</dt>
-                    <dd class="col-sm-9">
+                    <dt class="sm:tw-w-1/4">@Localizer["Status"]</dt>
+                    <dd class="sm:tw-w-3/4">
                         @if (Model.MsaIsAuthorized)
                         {
-                            <span class="badge bg-success"><i class="bi bi-check-circle-fill me-1"></i>@Localizer["MsaAuthorized"]</span>
+                            <span class="badge bg-success"><i class="bi bi-check-circle-fill tw-me-1"></i>@Localizer["MsaAuthorized"]</span>
                         }
                         else
                         {
-                            <span class="badge bg-warning text-dark"><i class="bi bi-exclamation-triangle me-1"></i>@Localizer["MsaNotYetAuthorized"]</span>
+                            <span class="badge bg-warning text-dark"><i class="bi bi-exclamation-triangle tw-me-1"></i>@Localizer["MsaNotYetAuthorized"]</span>
                         }
                     </dd>
                 }
@@ -198,38 +198,38 @@
         <div class="card-header">
             @if (lastRun == null)
             {
-                <i class="bi bi-dash-circle me-1"></i>
+                <i class="bi bi-dash-circle tw-me-1"></i>
             }
             else if (runHasIssues)
             {
-                <i class="bi bi-exclamation-triangle text-warning me-1"></i>
+                <i class="bi bi-exclamation-triangle text-warning tw-me-1"></i>
             }
             else if (runPaused)
             {
-                <i class="bi bi-hourglass-split text-secondary me-1"></i>
+                <i class="bi bi-hourglass-split text-secondary tw-me-1"></i>
             }
             else
             {
-                <i class="bi bi-check-circle text-success me-1"></i>
+                <i class="bi bi-check-circle text-success tw-me-1"></i>
             }
             @Localizer["LastRunTitle"]
             @if (outcomeLabel != null)
             {
-                <span class="badge @outcomeBadgeClass ms-2">@outcomeLabel</span>
+                <span class="badge @outcomeBadgeClass tw-ms-2">@outcomeLabel</span>
             }
         </div>
         <div class="card-body">
             @if (Model.IsSyncing)
             {
-                <div class="small text-muted mb-2">
-                    <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                <div class="tw-text-sm text-muted tw-mb-2">
+                    <span class="spinner-border spinner-border-sm tw-me-1" role="status" aria-hidden="true"></span>
                     @Localizer["LastRunSyncInProgress"]
                 </div>
             }
 
             @if (lastRun == null)
             {
-                <p class="mb-0 text-muted">@Localizer["LastRunNone"]</p>
+                <p class="tw-mb-0 text-muted">@Localizer["LastRunNone"]</p>
             }
             else
             {
@@ -238,7 +238,7 @@
 
                 var finishedStamp = $"<span class=\"utc-timestamp\" data-utc-time=\"{finished.ToString("yyyy-MM-ddTHH:mm:ss")}\">{finished.ToString("g")}</span>";
 
-                <p class="mb-2">
+                <p class="tw-mb-2">
                     @Html.Raw(string.Format(Localizer["LastRunSummary"].Value,
                         finishedStamp,
                         duration.TotalSeconds < 60
@@ -250,30 +250,30 @@
 
                 @if (runHeldBack)
                 {
-                    <p class="mb-2 text-warning-emphasis">
-                        <i class="bi bi-pause-circle me-1"></i>@Localizer["LastRunHeldBack"]
+                    <p class="tw-mb-2 text-warning-emphasis">
+                        <i class="bi bi-pause-circle tw-me-1"></i>@Localizer["LastRunHeldBack"]
                     </p>
                 }
 
                 @if (runAcknowledged)
                 {
-                    <p class="mb-2 text-muted">
-                        <i class="bi bi-check2-all me-1"></i>@Localizer["LastRunFailuresAcknowledged"]
+                    <p class="tw-mb-2 text-muted">
+                        <i class="bi bi-check2-all tw-me-1"></i>@Localizer["LastRunFailuresAcknowledged"]
                     </p>
                 }
 
                 @if (runPaused)
                 {
-                    <p class="mb-2 text-muted">
-                        <i class="bi bi-arrow-repeat me-1"></i>@Localizer["LastRunResumes"]
+                    <p class="tw-mb-2 text-muted">
+                        <i class="bi bi-arrow-repeat tw-me-1"></i>@Localizer["LastRunResumes"]
                     </p>
                 }
 
                 @if (lastRun.Status == MailArchiver.Models.SyncJobStatus.Failed
                     && !string.IsNullOrWhiteSpace(lastRun.ErrorMessage))
                 {
-                    <p class="mb-2 text-danger-emphasis">
-                        <i class="bi bi-x-circle me-1"></i>@lastRun.ErrorMessage
+                    <p class="tw-mb-2 text-danger-emphasis">
+                        <i class="bi bi-x-circle tw-me-1"></i>@lastRun.ErrorMessage
                     </p>
                 }
 
@@ -292,24 +292,24 @@
                         var shown = issues.Where(i => i.Kind == group.Kind).ToList();
                         var dropped = lastRun.Issues.DroppedFor(group.Kind);
 
-                        <h6 class="mt-3 mb-1">@group.Label <span class="badge bg-secondary">@group.Count</span></h6>
+                        <h6 class="tw-mt-4 tw-mb-1">@group.Label <span class="badge bg-secondary">@group.Count</span></h6>
 
                         @if (group.Kind == MailArchiver.Models.SyncIssueKind.FolderMissing)
                         {
-                            <p class="small text-muted mb-1">@Localizer["IssueKindFolderMissingHint"]</p>
+                            <p class="tw-text-sm text-muted tw-mb-1">@Localizer["IssueKindFolderMissingHint"]</p>
                         }
 
                         @if (shown.Count == 0)
                         {
-                            <p class="small text-muted mb-0">@Localizer["IssueNoDetails"]</p>
+                            <p class="tw-text-sm text-muted tw-mb-0">@Localizer["IssueNoDetails"]</p>
                         }
                         else
                         {
-                            <ul class="list-unstyled small mb-0">
+                            <ul class="tw-list-none tw-text-sm tw-mb-0">
                                 @foreach (var issue in shown)
                                 {
-                                    <li class="mb-1">
-                                        <i class="bi bi-folder me-1"></i><code>@issue.Folder</code>
+                                    <li class="tw-mb-1">
+                                        <i class="bi bi-folder tw-me-1"></i><code>@issue.Folder</code>
                                         @if (!string.IsNullOrWhiteSpace(issue.Subject))
                                         {
                                             <span class="ms-1">— @issue.Subject</span>
@@ -318,14 +318,14 @@
                                         {
                                             <span class="text-muted ms-1">(UID @issue.Uid)</span>
                                         }
-                                        <div class="text-muted ms-4">@issue.Reason</div>
+                                        <div class="text-muted tw-ms-6">@issue.Reason</div>
                                     </li>
                                 }
                             </ul>
 
                             @if (dropped > 0)
                             {
-                                <p class="small text-muted mb-0">@string.Format(Localizer["IssueAndMore"], dropped)</p>
+                                <p class="tw-text-sm text-muted tw-mb-0">@string.Format(Localizer["IssueAndMore"], dropped)</p>
                             }
                         }
                     }
@@ -337,18 +337,18 @@
     @* Storage & Sync Card *@
     <div class="card mb-3">
         <div class="card-header">
-            <i class="bi bi-database me-1"></i> @Localizer["TotalEmails"]
+            <i class="bi bi-database tw-me-1"></i> @Localizer["TotalEmails"]
         </div>
         <div class="card-body">
-            <dl class="row mb-0">
-                <dt class="col-sm-3">@Localizer["TotalEmails"]</dt>
-                <dd class="col-sm-9">
+            <dl class="row tw-mb-0">
+                <dt class="sm:tw-w-1/4">@Localizer["TotalEmails"]</dt>
+                <dd class="sm:tw-w-3/4">
                     <strong>@ViewBag.EmailCount.ToString("N0")</strong> @string.Format(Localizer["EmailsArchived"], "")
                     @if (ViewBag.EmailCount > 0)
                     {
-                        <div class="mt-1">
+                        <div class="tw-mt-1">
                             <small class="text-warning">
-                                <i class="bi bi-exclamation-triangle me-1"></i>
+                                <i class="bi bi-exclamation-triangle tw-me-1"></i>
                                 @string.Format(Localizer["DeletingAccountWillRemoveAllEmails"], ViewBag.EmailCount.ToString("N0"))
                             </small>
                         </div>
@@ -357,12 +357,12 @@
 
                 @if (!string.IsNullOrWhiteSpace(Model.StorageUsed))
                 {
-                    <dt class="col-sm-3">@Localizer["StorageUsed"]</dt>
-                    <dd class="col-sm-9">@Model.StorageUsed</dd>
+                    <dt class="sm:tw-w-1/4">@Localizer["StorageUsed"]</dt>
+                    <dd class="sm:tw-w-3/4">@Model.StorageUsed</dd>
                 }
 
-                <dt class="col-sm-3">@Localizer["LastSync"]</dt>
-                <dd class="col-sm-9">
+                <dt class="sm:tw-w-1/4">@Localizer["LastSync"]</dt>
+                <dd class="sm:tw-w-3/4">
                     @if (Model.IsSyncing)
                     {
                         <span class="badge bg-primary">
@@ -388,7 +388,7 @@
                     {
                         <span class="text-muted">@Localizer["NotYetSynchronized"]</span>
                     }
-                    <div class="mt-2">
+                    <div class="tw-mt-2">
                         <div class="d-flex flex-wrap gap-2">
                             <form asp-action="ResetSyncTime" asp-route-id="@Model.Id" method="post" style="display: inline;">
                                 @Html.AntiForgeryToken()
@@ -401,16 +401,16 @@
                                 <i class="bi bi-pencil"></i> @Localizer["EditSyncTime"]
                             </a>
                         </div>
-                        <div class="small text-muted mt-1">@Localizer["ResetSyncTimeNote"]</div>
+                        <div class="tw-text-sm text-muted tw-mt-1">@Localizer["ResetSyncTimeNote"]</div>
                     </div>
                 </dd>
 
-                <dt class="col-sm-3">@Localizer["AutoDelete"]</dt>
-                <dd class="col-sm-9">
+                <dt class="sm:tw-w-1/4">@Localizer["AutoDelete"]</dt>
+                <dd class="sm:tw-w-3/4">
                     @if (Model.DeleteAfterDays.HasValue)
                     {
                         <span class="badge bg-warning">@Model.DeleteAfterDays.Value @Localizer["Days"]</span>
-                        <div class="mt-1">
+                        <div class="tw-mt-1">
                             <small class="text-muted">
                                 @string.Format(Localizer["AutoDeleteEnabledInfo"], Model.DeleteAfterDays.Value)
                             </small>
@@ -419,7 +419,7 @@
                     else
                     {
                         <span class="text-muted">@Localizer["Disabled"]</span>
-                        <div class="mt-1">
+                        <div class="tw-mt-1">
                             <small class="text-muted">@Localizer["AutoDeleteDisabledInfo"]</small>
                         </div>
                     }
@@ -427,8 +427,8 @@
 
                 @if (Model.LocalRetentionDays.HasValue)
                 {
-                    <dt class="col-sm-3">@Localizer["LocalRetentionDays"]</dt>
-                    <dd class="col-sm-9">
+                    <dt class="sm:tw-w-1/4">@Localizer["LocalRetentionDays"]</dt>
+                    <dd class="sm:tw-w-3/4">
                         @Model.LocalRetentionDays.Value @Localizer["Days"]
                     </dd>
                 }
@@ -443,15 +443,15 @@
                 }
                 @if (!string.IsNullOrWhiteSpace(Model.ExcludedFolders))
                 {
-                    <dt class="col-sm-3">@Localizer["ExcludedFolders"]</dt>
-                    <dd class="col-sm-9">
+                    <dt class="sm:tw-w-1/4">@Localizer["ExcludedFolders"]</dt>
+                    <dd class="sm:tw-w-3/4">
                         <div class="d-flex flex-wrap gap-1">
                             @* Semicolon, because that is what MailAccount.ExcludedFoldersList parses
                                and what the edit form writes. Splitting on commas here showed two
                                badges for a single entry that matched nothing. *@
                             @foreach (var folder in Model.ExcludedFolders.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
                             {
-                                <span class="badge bg-light text-dark"><i class="bi bi-folder-x me-1"></i>@folder</span>
+                                <span class="badge bg-light text-dark"><i class="bi bi-folder-x tw-me-1"></i>@folder</span>
                             }
                         </div>
                         @if (subfolderHint)
@@ -466,12 +466,12 @@
                 }
                 @if (globalExcluded.Any())
                 {
-                    <dt class="col-sm-3">@Localizer["GlobalExcludedFolders"]</dt>
-                    <dd class="col-sm-9">
-                        <div class="d-flex flex-wrap gap-1 mb-1">
+                    <dt class="sm:tw-w-1/4">@Localizer["GlobalExcludedFolders"]</dt>
+                    <dd class="sm:tw-w-3/4">
+                        <div class="d-flex flex-wrap gap-1 tw-mb-1">
                             @foreach (var folder in globalExcluded)
                             {
-                                <span class="badge bg-secondary-subtle text-dark border"><i class="bi bi-folder-x me-1"></i>@folder</span>
+                                <span class="badge bg-secondary-subtle text-dark border"><i class="bi bi-folder-x tw-me-1"></i>@folder</span>
                             }
                         </div>
                         <div class="form-text">@Localizer["GlobalExcludedFoldersHint"]</div>
@@ -488,7 +488,7 @@
     @* Actions Card *@
     <div class="card mb-3">
         <div class="card-header">
-            <i class="bi bi-gear me-1"></i> @Localizer["PrimaryActions"]
+            <i class="bi bi-gear tw-me-1"></i> @Localizer["PrimaryActions"]
         </div>
         <div class="card-body">
             <div class="d-flex flex-wrap gap-2 mb-3">
@@ -510,7 +510,7 @@
                             <i class="bi bi-arrow-clockwise"></i> @Localizer["QuickSync"]
                         </button>
                     </form>
-                    <button type="button" class="btn btn-outline-warning" data-bs-toggle="modal" data-bs-target="#fullResyncModal">
+                    <button type="button" class="btn btn-outline-warning" data-ui-toggle="dialog" data-ui-target="#fullResyncModal">
                         <i class="bi bi-arrow-clockwise"></i> @Localizer["FullResync"]
                     </button>
                 }
@@ -539,25 +539,25 @@
                     </a>
                 }
                 <div class="dropdown">
-                    <button class="btn btn-outline-success dropdown-toggle" type="button" id="importDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                    <button class="btn btn-outline-success dropdown-toggle" type="button" id="importDropdown" data-ui-toggle="dropdown" aria-expanded="false">
                         <i class="bi bi-upload"></i> @Localizer["Import"]
                     </button>
                     <ul class="dropdown-menu" aria-labelledby="importDropdown">
-                        <li><a class="dropdown-item" asp-action="ImportMBox" asp-route-id="@Model.Id"><i class="bi bi-file-earmark-text me-2"></i>@Localizer["ImportMBox"]</a></li>
-                        <li><a class="dropdown-item" asp-action="ImportEml" asp-route-id="@Model.Id"><i class="bi bi-file-earmark-zip me-2"></i>@Localizer["ImportEml"]</a></li>
+                        <li><a class="dropdown-item" asp-action="ImportMBox" asp-route-id="@Model.Id"><i class="bi bi-file-earmark-text tw-me-2"></i>@Localizer["ImportMBox"]</a></li>
+                        <li><a class="dropdown-item" asp-action="ImportEml" asp-route-id="@Model.Id"><i class="bi bi-file-earmark-zip tw-me-2"></i>@Localizer["ImportEml"]</a></li>
                     </ul>
                 </div>
             </div>
 
             <div class="border border-danger rounded p-3 bg-light danger-zone">
-                <h6 class="text-danger mb-2">
-                    <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                <h6 class="text-danger tw-mb-2">
+                    <i class="bi bi-exclamation-triangle-fill tw-me-1"></i>
                     @Localizer["DangerZone"]
                 </h6>
-                <p class="small text-muted mb-3">@Localizer["DangerZoneInfo"]</p>
-                <div class="d-flex flex-column flex-md-row gap-2">
-                    <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal"
-                        data-bs-target="#deleteAccountModal-@Model.Id">
+                <p class="tw-text-sm text-muted mb-3">@Localizer["DangerZoneInfo"]</p>
+                <div class="d-flex flex-column md:tw-flex-row gap-2">
+                    <button type="button" class="btn btn-danger btn-sm" data-ui-toggle="dialog"
+                        data-ui-target="#deleteAccountModal-@Model.Id">
                         <i class="bi bi-trash-fill"></i>
                         @Localizer["DeleteEmailAccountTitle"]
                     </button>
@@ -566,7 +566,7 @@
         </div>
     </div>
 
-    <div class="mt-3">
+    <div class="tw-mt-4">
         <a asp-action="Index" class="btn btn-outline-secondary">
             <i class="bi bi-arrow-left"></i> @Localizer["BackToAccounts"]
         </a>

@@ -6,7 +6,7 @@
 
 <div class="container">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-0">@Localizer["SelectedEmailsExportStatusTitle"]</h1>
+        <h1 class="h3 tw-mb-0">@Localizer["SelectedEmailsExportStatusTitle"]</h1>
         <div class="d-flex gap-2">
             <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
                 <i class="bi bi-arrow-left"></i> @Localizer["BackToArchive"]
@@ -19,14 +19,14 @@
 
     <div class="card">
         <div class="card-header bg-light">
-            <span class="h6 mb-0"><i class="bi bi-info-circle me-1"></i>@Localizer["JobInformation"]</span>
+            <span class="h6 tw-mb-0"><i class="bi bi-info-circle tw-me-1"></i>@Localizer["JobInformation"]</span>
         </div>
         <div class="card-body">
             <dl class="row">
-                <dt class="col-sm-3">@Localizer["JobIDLabel"]</dt>
-                <dd class="col-sm-9"><code>@Model.JobId</code></dd>
-                <dt class="col-sm-3">@Localizer["StatusLabel"]</dt>
-                <dd class="col-sm-9">
+                <dt class="sm:tw-w-1/4">@Localizer["JobIDLabel"]</dt>
+                <dd class="sm:tw-w-3/4"><code>@Model.JobId</code></dd>
+                <dt class="sm:tw-w-1/4">@Localizer["StatusLabel"]</dt>
+                <dd class="sm:tw-w-3/4">
                     <span class="badge bg-@(Model.Status == SelectedEmailsExportJobStatus.Running ? "primary" : 
                                            Model.Status == SelectedEmailsExportJobStatus.Completed ? "success" : 
                                            Model.Status == SelectedEmailsExportJobStatus.Failed ? "danger" : 
@@ -34,22 +34,22 @@
                         @Model.Status
                     </span>
                 </dd>
-                <dt class="col-sm-3">@Localizer["ExportFormat"]</dt>
-                <dd class="col-sm-9">
+                <dt class="sm:tw-w-1/4">@Localizer["ExportFormat"]</dt>
+                <dd class="sm:tw-w-3/4">
                     @{
                         var formatText = Model.Format == MailArchiver.Models.AccountExportFormat.EML ? "EML" : "MBox";
                     }
                     @formatText
                 </dd>
-                <dt class="col-sm-3">@Localizer["TotalEmailsLabel"]</dt>
-                <dd class="col-sm-9">@Model.EmailIds.Count.ToString("N0")</dd>
-                <dt class="col-sm-3">@Localizer["ProgressLabel"]</dt>
-                <dd class="col-sm-9">
+                <dt class="sm:tw-w-1/4">@Localizer["TotalEmailsLabel"]</dt>
+                <dd class="sm:tw-w-3/4">@Model.EmailIds.Count.ToString("N0")</dd>
+                <dt class="sm:tw-w-1/4">@Localizer["ProgressLabel"]</dt>
+                <dd class="sm:tw-w-3/4">
                     @{ var progressPercent = Model.TotalEmails > 0 ? Math.Round((double)Model.ProcessedEmails * 100.0 / Model.TotalEmails, 1) : 0; var progressWidth = Math.Min(100, Math.Max(0, progressPercent)); }
                     <div class="mb-3">
-                        <div class="d-flex justify-content-between align-items-center mb-1">
-                            <span class="small text-muted">@Localizer["ProgressLabel"]</span>
-                            <span class="small fw-bold">@progressPercent.ToString("F1")%</span>
+                        <div class="d-flex justify-content-between align-items-center tw-mb-1">
+                            <span class="tw-text-sm text-muted">@Localizer["ProgressLabel"]</span>
+                            <span class="tw-text-sm tw-font-bold">@progressPercent.ToString("F1")%</span>
                         </div>
                         <div class="progress" style="height: 25px;">
                             <div class="progress-bar progress-bar-striped @(Model.Status == SelectedEmailsExportJobStatus.Running ? "progress-bar-animated" : "")" 
@@ -60,11 +60,11 @@
                                  aria-valuemax="100">
                                 @if (progressPercent > 10)
                                 {
-                                    <span class="fw-bold">@progressPercent.ToString("F1")%</span>
+                                    <span class="tw-font-bold">@progressPercent.ToString("F1")%</span>
                                 }
                             </div>
                         </div>
-                        <div class="d-flex justify-content-between mt-1">
+                        <div class="d-flex justify-content-between tw-mt-1">
                             <small class="text-muted">
                                 @Model.ProcessedEmails.ToString("N0") @Localizer["Of"] @Model.TotalEmails.ToString("N0") @Localizer["ProcessedSuffix"]
                             </small>
@@ -78,16 +78,16 @@
                         </div>
                     </div>
                 </dd>
-                <dt class="col-sm-3">@Localizer["CreatedLabel"]</dt>
-                <dd class="col-sm-9">
+                <dt class="sm:tw-w-1/4">@Localizer["CreatedLabel"]</dt>
+                <dd class="sm:tw-w-3/4">
                     <span class="utc-timestamp" data-utc-time="@Model.Created.ToString("yyyy-MM-ddTHH:mm:ss")">
                         @Model.Created.ToString("g")
                     </span>
                 </dd>
                 @if (Model.Started.HasValue)
                 {
-                    <dt class="col-sm-3">@Localizer["StartedLabel"]</dt>
-                    <dd class="col-sm-9">
+                    <dt class="sm:tw-w-1/4">@Localizer["StartedLabel"]</dt>
+                    <dd class="sm:tw-w-3/4">
                         <span class="utc-timestamp" data-utc-time="@Model.Started.Value.ToString("yyyy-MM-ddTHH:mm:ss")">
                             @Model.Started.Value.ToString("g")
                         </span>
@@ -95,8 +95,8 @@
                 }
                 @if (Model.Completed.HasValue)
                 {
-                    <dt class="col-sm-3">@Localizer["CompletedLabel"]</dt>
-                    <dd class="col-sm-9">
+                    <dt class="sm:tw-w-1/4">@Localizer["CompletedLabel"]</dt>
+                    <dd class="sm:tw-w-3/4">
                         <span class="utc-timestamp" data-utc-time="@Model.Completed.Value.ToString("yyyy-MM-ddTHH:mm:ss")">
                             @Model.Completed.Value.ToString("g")
                         </span>
@@ -104,8 +104,8 @@
                     @if (Model.Started.HasValue)
                     {
                         var duration = Model.Completed.Value - Model.Started.Value;
-                        <dt class="col-sm-3">@Localizer["DurationLabel"]</dt>
-                        <dd class="col-sm-9">
+                        <dt class="sm:tw-w-1/4">@Localizer["DurationLabel"]</dt>
+                        <dd class="sm:tw-w-3/4">
                             <span class="badge bg-info">
                                 @duration.ToString(@"hh\:mm\:ss")
                             </span>
@@ -114,10 +114,10 @@
                 }
                 @if (!string.IsNullOrEmpty(Model.ErrorMessage))
                 {
-                    <dt class="col-sm-3">@Localizer["ErrorLabel"]</dt>
-                    <dd class="col-sm-9">
+                    <dt class="sm:tw-w-1/4">@Localizer["ErrorLabel"]</dt>
+                    <dd class="sm:tw-w-3/4">
                         <div class="alert alert-danger">
-                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                            <i class="bi bi-exclamation-triangle-fill tw-me-2"></i>
                             @Model.ErrorMessage
                         </div>
                     </dd>
@@ -125,16 +125,16 @@
             </dl>
             @if (Model.Status == SelectedEmailsExportJobStatus.Running || Model.Status == SelectedEmailsExportJobStatus.Queued)
             {
-                <div class="mt-4 pt-3">
+                <div class="tw-mt-6 tw-pt-4">
                     <!-- Button to trigger the modal -->
-                    <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#cancelExportModal">
+                    <button type="button" class="btn btn-warning" data-ui-toggle="dialog" data-ui-target="#cancelExportModal">
                         <i class="bi bi-stop-circle"></i> @Localizer["CancelExport"]
                     </button>
                 </div>
             }
             @if (Model.Status == SelectedEmailsExportJobStatus.Completed && !string.IsNullOrEmpty(Model.OutputFilePath))
             {
-                <div class="mt-4 pt-3">
+                <div class="tw-mt-6 tw-pt-4">
                     <a asp-action="DownloadSelectedEmailsExport" asp-route-jobId="@Model.JobId" class="btn btn-success">
                         <i class="bi bi-download"></i> @Localizer["DownloadExport"]
                     </a>
@@ -142,10 +142,10 @@
             }
             @if (Model.Status == SelectedEmailsExportJobStatus.Completed && Model.FailedEmails.Any())
             {
-                <div class="alert alert-warning mt-4">
-                    <h6><i class="bi bi-exclamation-triangle-fill me-2"></i>@Model.ProcessedEmails.ToString("N0") @Localizer["ProcessedEmails"] / @Model.TotalEmails.ToString("N0") @Localizer["TotalEmails"] — @Model.FailedEmails.Count @(Model.FailedEmails.Count == 1 ? Localizer["FailedEmailSingular"] : Localizer["FailedEmailsPlural"])</h6>
+                <div class="alert alert-warning tw-mt-6">
+                    <h6><i class="bi bi-exclamation-triangle-fill tw-me-2"></i>@Model.ProcessedEmails.ToString("N0") @Localizer["ProcessedEmails"] / @Model.TotalEmails.ToString("N0") @Localizer["TotalEmails"] — @Model.FailedEmails.Count @(Model.FailedEmails.Count == 1 ? Localizer["FailedEmailSingular"] : Localizer["FailedEmailsPlural"])</h6>
                     <div class="table-responsive" style="max-height: 300px; overflow-y: auto;">
-                        <table class="table table-sm table-striped mb-0">
+                        <table class="table table-sm table-striped tw-mb-0">
                             <thead>
                                 <tr>
                                     <th>@Localizer["EmailId"]</th>
@@ -172,9 +172,9 @@
 
             @if (Model.Status == SelectedEmailsExportJobStatus.Completed)
             {
-                <div class="mt-4 pt-3">
+                <div class="tw-mt-6 tw-pt-4">
                     <div class="alert alert-success">
-                        <i class="bi bi-check-circle-fill me-2"></i>
+                        <i class="bi bi-check-circle-fill tw-me-2"></i>
                         <strong>@Localizer["ExportCompletedTitle"]</strong> 
                         @string.Format(Localizer["ExportCompletedSummary"], Model.ProcessedEmails.ToString("N0"))
                     </div>
@@ -236,19 +236,19 @@
     }
 }
 
-<!-- Bootstrap Modal for Cancel Confirmation -->
-<div class="modal fade" id="cancelExportModal" tabindex="-1" aria-labelledby="cancelExportModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+<!-- Dialog for Cancel Confirmation -->
+<dialog class="modal" id="cancelExportModal" aria-labelledby="cancelExportModalLabel">
+    <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="cancelExportModalLabel">@Localizer["CancelExport"]</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-ui-dismiss="dialog" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 @Localizer["CancelJobConfirm"]
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+                <button type="button" class="btn btn-secondary" data-ui-dismiss="dialog">@Localizer["Close"]</button>
                 <form asp-action="CancelSelectedEmailsExport" method="post" style="display: inline;">
                     <input type="hidden" name="jobId" value="@Model.JobId" />
                     <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
@@ -259,4 +259,4 @@
             </div>
         </div>
     </div>
-</div>
+</dialog>

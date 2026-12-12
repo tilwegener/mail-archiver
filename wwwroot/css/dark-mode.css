@@ -13,7 +13,6 @@
   --text-color: #e2e8f0;
   --text-muted: #a0aec0;
   --border-color: #4a5568;
-  --navbar-bg: #1f2937;
   --footer-bg: #1f2937;
   --table-bg: #2d3748;
   --table-hover-bg: #4a5568;
@@ -35,36 +34,16 @@
   color: var(--text-color);
 }
 
-[data-theme="dark"] .navbar {
-  background-color: var(--navbar-bg) !important;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-}
-
 [data-theme="dark"] .card {
   background-color: var(--card-bg);
   box-shadow: var(--card-shadow);
   border: 1px solid var(--border-color);
 }
 
+[data-theme="dark"] .card-footer,
 [data-theme="dark"] .card-header {
   background-color: rgba(255, 255, 255, 0.05);
-  border-bottom: 1px solid var(--border-color);
-}
-
-[data-theme="dark"] .table {
-  --bs-table-bg: var(--table-bg);
-  --bs-table-striped-bg: rgba(255, 255, 255, 0.05);
-  --bs-table-hover-bg: var(--table-hover-bg);
-  --bs-table-border-color: var(--border-color);
-  color: var(--text-color);
-}
-
-[data-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd) > * {
-  color: var(--text-color);
-}
-
-[data-theme="dark"] .table-hover > tbody > tr:hover > * {
-  color: var(--text-color);
+  border-color: var(--border-color);
 }
 
 [data-theme="dark"] .form-control,
@@ -104,29 +83,6 @@
 
 [data-theme="dark"] .form-label {
   color: var(--text-color);
-}
-
-/* Button backgrounds use the theme colors in site.css so hover states still apply. */
-[data-theme="dark"] .btn-primary {
-  color: white !important;
-}
-
-[data-theme="dark"] .btn-success {
-  color: white !important;
-}
-
-[data-theme="dark"] .btn-danger {
-  color: white;
-}
-
-[data-theme="dark"] .btn-outline-primary {
-  color: var(--primary-color);
-  border-color: var(--primary-color);
-}
-
-[data-theme="dark"] .btn-outline-primary:hover {
-  background-color: var(--primary-color);
-  color: white;
 }
 
 [data-theme="dark"] .pagination .page-link {
@@ -272,38 +228,11 @@
   border-bottom-color: var(--border-color) !important;
 }
 
-/* Dark Mode für Buttons in Selection Toolbar */
-[data-theme="dark"] .btn-outline-secondary {
-  color: var(--text-color);
-  border-color: var(--border-color);
-}
-
-[data-theme="dark"] .btn-outline-secondary:hover {
-  background-color: var(--table-hover-bg);
-  border-color: var(--border-color);
-  color: var(--text-color);
-}
-
 /* Dark Mode für Recent Emails Tabelle */
 [data-theme="dark"] .table-responsive.bg-white.rounded.shadow-sm {
   background-color: var(--card-bg) !important;
   box-shadow: var(--card-shadow) !important;
   border: 1px solid var(--border-color);
-}
-
-/* Dark Mode für Badges und Buttons - Schriftfarbe bleibt gleich */
-[data-theme="dark"] .badge.bg-info {
-  background-color: #17a2b8 !important;
-  border-color: #17a2b8 !important;
-  color: white !important;
-}
-
-/* Spezielle Anpassung für btn-info und btn-warning in Desktop-Ansicht */
-@media (min-width: 769px) {
-  [data-theme="dark"] .btn-info,
-  [data-theme="dark"] .btn-warning {
-    color: #000 !important;
-  }
 }
 
 /* Dark Mode für Attachments */
@@ -378,66 +307,14 @@
   border-color: var(--border-color) !important;
 }
 
-/* Zusätzliche Dark Mode Regeln für Tabellen */
-[data-theme="dark"] .table > :not(caption) > * > * {
-  background-color: var(--table-bg);
-  border-color: var(--border-color);
+/* Dark Mode für Theme Toggle Button */
+[data-theme="dark"] #theme-toggle {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
 }
 
-[data-theme="dark"] .table-striped > tbody > tr:nth-of-type(even) > * {
-  background-color: rgba(255, 255, 255, 0.05);
-}
-
-[data-theme="dark"] .table-hover > tbody > tr:hover > * {
-  background-color: var(--table-hover-bg);
-}
-
-[data-theme="dark"] .table-primary {
-  --bs-table-bg: #1f3a5a;
-  --bs-table-striped-bg: #2a4463;
-  --bs-table-striped-color: #fff;
-  --bs-table-active-bg: #344e6c;
-  --bs-table-active-color: #fff;
-  --bs-table-hover-bg: #2f4967;
-  --bs-table-hover-color: #fff;
-  color: #fff;
-  border-color: #344e6c;
-}
-
-[data-theme="dark"] .table-secondary {
-  --bs-table-bg: #343a40;
-  --bs-table-striped-bg: #3e444a;
-  --bs-table-striped-color: #fff;
-  --bs-table-active-bg: #484e53;
-  --bs-table-active-color: #fff;
-  --bs-table-hover-bg: #43494e;
-  --bs-table-hover-color: #fff;
-  color: #fff;
-  border-color: #484e53;
-}
-
-[data-theme="dark"] .table-success {
-  --bs-table-bg: #1f5a3d;
-  --bs-table-striped-bg: #2a6144;
-  --bs-table-striped-color: #fff;
-  --bs-table-active-bg: #34684b;
-  --bs-table-active-color: #fff;
-  --bs-table-hover-bg: #2f6447;
-  --bs-table-hover-color: #fff;
-  color: #fff;
-  border-color: #34684b;
-}
-
-[data-theme="dark"] .table-danger {
-  --bs-table-bg: #5a1f1f;
-  --bs-table-striped-bg: #612a2a;
-  --bs-table-striped-color: #fff;
-  --bs-table-active-bg: #683434;
-  --bs-table-active-color: #fff;
-  --bs-table-hover-bg: #642f2f;
-  --bs-table-hover-color: #fff;
-  color: #fff;
-  border-color: #683434;
+[data-theme="dark"] #theme-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 /* Dark Mode für Dropdown Menüs */
@@ -637,10 +514,6 @@
   color: var(--text-color);
 }
 
-[data-theme="dark"] .btn-close {
-  filter: invert(1) grayscale(100%) brightness(200%);
-}
-
 /* ======================================================= */
 /*    Version Update / Changelog Splash Screen Modal        */
 /* ======================================================= */
@@ -751,34 +624,6 @@
 /* ======================================================= */
 /*    Dashboard Visual Polish — Dark Mode                   */
 /* ======================================================= */
-
-[data-theme="dark"] .dashboard-hero {
-  border-bottom-color: var(--border-color);
-}
-
-[data-theme="dark"] .dashboard-hero .hero-subtitle {
-  color: var(--text-muted);
-}
-
-[data-theme="dark"] .stat-card-modern.bg-primary {
-  background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%) !important;
-}
-
-[data-theme="dark"] .stat-card-modern.bg-success {
-  background: linear-gradient(135deg, #198754 0%, #12573f 100%) !important;
-}
-
-[data-theme="dark"] .stat-card-modern.bg-info {
-  background: linear-gradient(135deg, #0dcaf0 0%, #0a9ab5 100%) !important;
-}
-
-[data-theme="dark"] .stat-card-modern.bg-warning {
-  background: linear-gradient(135deg, #ffc107 0%, #cc9a00 100%) !important;
-}
-
-[data-theme="dark"] .stat-card-modern .stat-icon {
-  opacity: 0.08;
-}
 
 [data-theme="dark"] .dashboard-chart-body {
   background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.02) 100%);

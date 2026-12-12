@@ -15,7 +15,7 @@
 
     <div class="card">
         <div class="card-header">
-            <h5 class="card-title mb-0">@Localizer["UserLabel"] @Model.User.Username</h5>
+            <h5 class="card-title tw-mb-0">@Localizer["UserLabel"] @Model.User.Username</h5>
         </div>
         <div class="card-body">
             <form asp-action="AssignAccounts">
@@ -30,7 +30,7 @@
                                 <div class="row">
                                     @foreach (var account in Model.AllMailAccounts)
                                     {
-                                        <div class="col-md-6 mb-2">
+                                        <div class="md:tw-w-1/2 tw-mb-2">
                                             <div class="form-check">
                                                 <input class="form-check-input" 
                                                        type="checkbox" 
@@ -42,11 +42,11 @@
                                                     <strong>@account.Name</strong> (@account.EmailAddress)
                                                     @if (account.IsEnabled)
                                                     { 
-                                                        <span class="badge bg-success ms-2">@Localizer["Enabled"]</span> 
+                                                        <span class="badge bg-success tw-ms-2">@Localizer["Enabled"]</span>
                                                     }
                                                     else
                                                     { 
-                                                        <span class="badge bg-danger ms-2">@Localizer["Disabled"]</span> 
+                                                        <span class="badge bg-danger tw-ms-2">@Localizer["Disabled"]</span>
                                                     }
                                                 </label>
                                             </div>
