@@ -1,6 +1,10 @@
-name: Publish Docker image to Docker Hub & GHCR
+name: Publish Docker image to GHCR
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/push-to-github-packages.yaml'
   release:
     types: [published]
   workflow_dispatch:
@@ -12,11 +16,11 @@ on:
 
 jobs:
   build-and-push:
+    if: github.repository == 'tilwegener/mail-archiver'
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
-      id-token: write
 
     steps:
       - name: Check out the repo
@@ -27,12 +31,6 @@ jobs:
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
-
-      - name: Log in to Docker Hub
-        uses: docker/login-action@v3
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Log in to GHCR
         uses: docker/login-action@v3
@@ -46,10 +44,10 @@ jobs:
         uses: docker/metadata-action@v5
         with:
           images: |
-            docker.io/s1t5/mailarchiver
             ghcr.io/${{ github.repository_owner }}/mailarchiver
           tags: |
-            type=raw,value=latest
+            type=raw,value=latest,enable=${{ github.event_name == 'release' }}
+            type=raw,value=tailwind,enable=${{ github.event_name == 'push' }}
             type=raw,value=${{ github.event.release.tag_name }},enable=${{ github.event_name == 'release' }}
             type=raw,value=${{ inputs.version }},enable=${{ github.event_name == 'workflow_dispatch' }}
 
