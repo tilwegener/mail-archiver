@@ -32,6 +32,8 @@ jobs:
         run: |
           test -s wwwroot/css/workspace.css
           test -s Views/Users/_UserActions.cshtml
+          test -s Views/Emails/Details.cshtml
+          test -s Views/TwoFactor/Verify.cshtml
           test -s Views/Shared/_UserInfo.cshtml
           test -s Views/TwoFactor/Setup.cshtml
           test -s Views/Home/NotFoundPage.cshtml

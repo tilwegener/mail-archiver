@@ -15,10 +15,12 @@
             <div class="alert alert-danger" role="alert">@error</div>
         }
 
-        <form asp-action="Verify" method="post">
+        <form asp-action="Verify" method="post" id="two-factor-form">
+            @* Password-manager hint only; verification always uses the account in the server session. *@
+            <input type="hidden" name="username" autocomplete="username" value="@ViewData["TwoFactorUsername"]" />
             <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
-            <label for="token" class="form-label">@Localizer["VerificationCode"]</label>
-            <input type="text" class="form-control" id="token" name="token" required autofocus
+            <label for="otp" class="form-label">@Localizer["VerificationCode"]</label>
+            <input type="text" class="form-control" id="otp" name="otp" required autofocus
                    autocomplete="one-time-code" autocapitalize="off" spellcheck="false" dir="ltr"
                    aria-describedby="login-code-hint"
                    placeholder="@Localizer["EnterCodePlaceholder"]" />

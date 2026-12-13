@@ -226,6 +226,7 @@ namespace MailArchiver.Controllers
                 return RedirectToAction("Login", "Auth");
             }
 
+            ViewData["TwoFactorUsername"] = user.Username;
             return View();
         }
 
@@ -233,7 +234,7 @@ namespace MailArchiver.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [EnableRateLimiting("TwoFactorVerify")]
-        public async Task<IActionResult> Verify(string token)
+        public async Task<IActionResult> Verify([FromForm] string? token, [FromForm] string? otp = null)
         {
             // Get username from session
             var username = HttpContext.Session.GetString("TwoFactorUsername");
@@ -254,6 +255,15 @@ namespace MailArchiver.Controllers
             {
                 TempData["ErrorMessage"] = _localizer["TwoFactorNotEnabled"].Value;
                 return RedirectToAction("Login", "Auth");
+            }
+
+            ViewData["TwoFactorUsername"] = user.Username;
+            // Accept the old form field too, e.g. if the tab was open during an update.
+            token = (otp ?? token)?.Trim();
+            if (string.IsNullOrEmpty(token))
+            {
+                TempData["ErrorMessage"] = _localizer["TwoFactorTokenInvalid"].Value;
+                return View();
             }
 
             // Check if token is a backup code
@@ -356,11 +366,8 @@ namespace MailArchiver.Controllers
             }
             else
             {
-                // Log failed 2FA attempt with security details
-                _logger.LogWarning("2FA verification failed for user {Username} from IP {IP}. Token: {TokenMask}", 
-                    user.Username, 
-                    HttpContext.Connection.RemoteIpAddress,
-                    string.IsNullOrEmpty(token) ? "[empty]" : $"{token[..Math.Min(2, token.Length)]}****");
+                _logger.LogWarning("2FA verification failed for user {Username} from IP {IP}",
+                    user.Username, HttpContext.Connection.RemoteIpAddress);
                 
                 TempData["ErrorMessage"] = _localizer["TwoFactorTokenInvalid"].Value;
                 return View();

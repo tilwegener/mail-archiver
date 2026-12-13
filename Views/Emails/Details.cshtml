@@ -12,54 +12,42 @@
         class="d-flex flex-column md:tw-flex-row justify-content-between tw-items-start md:tw-items-center mb-3 gap-2">
         <h1 class="h3 tw-mb-0">@Localizer["EmailDetails"]</h1>
 
-        <!-- Mobile Button Layout -->
-        <div class="d-md-none tw-w-full">
-            <div class="d-grid gap-2">
-                <a href="@returnUrl" class="btn btn-outline-secondary btn-sm">
-                    <i class="bi bi-arrow-left"></i> @Localizer["BackToList"]
-                </a>
-                <a href="#" class="btn btn-outline-info btn-sm" id="replyButtonMobile" onclick="handleReplyClick(event)">
-                    <i class="bi bi-arrow-return-left"></i> @Localizer["Reply"]
-                </a>
-                <a asp-action="Export" asp-route-id="@Model.Email.Id" asp-route-format="Eml"
-                    class="btn btn-outline-primary btn-sm">
-                    <i class="bi bi-envelope"></i> @Localizer["ExportEML"]
-                </a>
-                <a asp-action="Restore" asp-route-id="@Model.Email.Id"
-                    asp-route-returnUrl="@returnUrl" class="btn btn-success btn-sm">
-                    <i class="bi bi-envelope-arrow-up"></i> @Localizer["CopyToMailbox"]
-                </a>
-                @if (User.IsInRole("Admin") || User.IsInRole("SelfManager"))
-                {
-                    <button type="button" class="btn btn-danger btn-sm" data-ui-toggle="dialog" data-ui-target="#deleteEmailModal">
-                        <i class="bi bi-trash"></i> @Localizer["DeleteEmail"]
-                    </button>
-                }
-            </div>
-        </div>
-
-        <!-- Desktop Button Layout -->
-        <div class="d-none md:!tw-flex gap-2">
+        <div class="d-flex flex-wrap align-items-center gap-2">
             <a href="@returnUrl" class="btn btn-outline-secondary">
-                <i class="bi bi-arrow-left"></i> @Localizer["BackToList"]
+                <i class="bi bi-arrow-left" aria-hidden="true"></i> @Localizer["BackToList"]
             </a>
-            <a href="#" class="btn btn-outline-info" id="replyButton" title="@Localizer["Reply"]" onclick="handleReplyClick(event)">
-                <i class="bi bi-arrow-return-left"></i>
-            </a>
-            <a asp-action="Export" asp-route-id="@Model.Email.Id" asp-route-format="Eml"
-                class="btn btn-outline-primary">
-                <i class="bi bi-envelope"></i> @Localizer["ExportEML"]
-            </a>
-            <a asp-action="Restore" asp-route-id="@Model.Email.Id"
-                asp-route-returnUrl="@returnUrl" class="btn btn-success">
-                <i class="bi bi-envelope-arrow-up"></i> @Localizer["CopyToMailbox"]
-            </a>
-            @if (User.IsInRole("Admin") || User.IsInRole("SelfManager"))
-            {
-                <button type="button" class="btn btn-danger" data-ui-toggle="dialog" data-ui-target="#deleteEmailModal">
-                    <i class="bi bi-trash"></i> @Localizer["DeleteEmail"]
+            <div class="dropdown">
+                <button type="button" class="btn btn-outline-secondary" data-ui-toggle="dropdown"
+                        aria-expanded="false" aria-controls="email-actions-menu">
+                    <i class="bi bi-three-dots-vertical" aria-hidden="true"></i> @Localizer["Actions"]
                 </button>
-            }
+                <ul class="dropdown-menu dropdown-menu-end email-actions-menu" id="email-actions-menu">
+                    <li>
+                        <button type="button" class="dropdown-item" id="replyButton">
+                            <i class="bi bi-arrow-return-left" aria-hidden="true"></i> @Localizer["Reply"]
+                        </button>
+                    </li>
+                    <li>
+                        <a asp-action="Export" asp-route-id="@Model.Email.Id" asp-route-format="Eml" class="dropdown-item">
+                            <i class="bi bi-envelope" aria-hidden="true"></i> @Localizer["ExportEML"]
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-action="Restore" asp-route-id="@Model.Email.Id" asp-route-returnUrl="@returnUrl" class="dropdown-item">
+                            <i class="bi bi-envelope-arrow-up" aria-hidden="true"></i> @Localizer["CopyToMailbox"]
+                        </a>
+                    </li>
+                    @if (User.IsInRole("Admin") || User.IsInRole("SelfManager"))
+                    {
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <button type="button" class="dropdown-item text-danger" data-ui-toggle="dialog" data-ui-target="#deleteEmailModal">
+                                <i class="bi bi-trash" aria-hidden="true"></i> @Localizer["DeleteEmail"]
+                            </button>
+                        </li>
+                    }
+                </ul>
+            </div>
         </div>
     </div>
 
@@ -461,15 +449,8 @@
         window.location.href = mailtoUrl;
     }
 
-    // Handle mobile reply button click
     document.addEventListener('DOMContentLoaded', function () {
-        const mobileReplyButton = document.getElementById('replyButtonMobile');
-        if (mobileReplyButton) {
-            mobileReplyButton.addEventListener('click', function(e) {
-                e.preventDefault();
-                handleReplyClick(e);
-            });
-        }
+        document.getElementById('replyButton')?.addEventListener('click', handleReplyClick);
 
         // Attachment preview functionality
         const previewButtons = document.querySelectorAll('.attachment-preview-btn');

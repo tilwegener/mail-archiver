@@ -223,17 +223,20 @@ body.login-shell {
 .app-account-heading > i { flex: 0 0 auto; }
 .app-account-heading > span { min-width: 0; overflow-wrap: anywhere; }
 
-.app-account-menu .app-account-logout {
+.app-account-menu .app-account-logout,
+.email-actions-menu .text-danger {
     --dropdown-item-color: #b91c1c;
     --dropdown-item-hover-color: #991b1b;
     color: var(--dropdown-item-color);
 }
 
-.app-account-menu .app-account-logout:is(:hover, :focus) {
+.app-account-menu .app-account-logout:is(:hover, :focus),
+.email-actions-menu .text-danger:is(:hover, :focus) {
     color: var(--dropdown-item-hover-color);
 }
 
-[data-theme="dark"] .app-account-menu .app-account-logout {
+[data-theme="dark"] .app-account-menu .app-account-logout,
+[data-theme="dark"] .email-actions-menu .text-danger {
     --dropdown-item-color: #fca5a5;
     --dropdown-item-hover-color: #fecaca;
 }
@@ -421,8 +424,10 @@ body.login-shell {
     outline-offset: 2px;
 }
 
-.user-actions-menu .dropdown-item { display: flex; align-items: center; gap: .6rem; }
-.user-actions-menu .dropdown-item > i { flex: 0 0 1.15rem; text-align: center; }
+.user-actions-menu .dropdown-item,
+.email-actions-menu .dropdown-item { display: flex; align-items: center; gap: .6rem; }
+.user-actions-menu .dropdown-item > i,
+.email-actions-menu .dropdown-item > i { flex: 0 0 1.15rem; text-align: center; }
 
 .user-card-heading {
     display: flex;

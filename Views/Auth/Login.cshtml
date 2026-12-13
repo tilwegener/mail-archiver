@@ -39,7 +39,7 @@
                             <span class="input-group-text">
                                 <i class="bi bi-person"></i>
                             </span>
-                            <input asp-for="Username" class="form-control" placeholder="@Localizer["UsernamePlaceholder"]" autofocus />
+                            <input asp-for="Username" class="form-control" autocomplete="username" placeholder="@Localizer["UsernamePlaceholder"]" autofocus />
                         </div>
                         <span asp-validation-for="Username" class="text-danger"></span>
                     </div>
@@ -49,7 +49,7 @@
                             <span class="input-group-text">
                                 <i class="bi bi-lock"></i>
                             </span>
-                            <input asp-for="Password" class="form-control" placeholder="@Localizer["PasswordPlaceholder"]" />
+                            <input asp-for="Password" class="form-control" autocomplete="current-password" placeholder="@Localizer["PasswordPlaceholder"]" />
                         </div>
                         <span asp-validation-for="Password" class="text-danger"></span>
                     </div>
