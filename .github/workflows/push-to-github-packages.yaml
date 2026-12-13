@@ -10,8 +10,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version tag (e.g., 2509.1)'
+        description: 'GHCR tag (use tailwind for the current UI)'
         required: true
+        default: tailwind
         type: string
 
 jobs:
