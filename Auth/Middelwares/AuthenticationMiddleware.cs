@@ -1,3 +1,4 @@
+using MailArchiver.Auth.Helpers;
 using MailArchiver.Auth.Handlers;
 using MailArchiver.Models;
 using MailArchiver.Services;
@@ -46,7 +47,11 @@ namespace MailArchiver.Auth.Middlewares
             // Skip authentication for certain paths
             var skipPaths = new[] { "/auth/login", "/auth/logout", "/auth/blocked", "/oidc-signin-completed", "/twofactor/", "/css/", "/js/", "/images/", "/favicon" };
 
-            var shouldSkip = skipPaths.Any(skipPath => path.StartsWith(skipPath));
+            // Unmatched browser routes have no endpoint to authorize. Show the public
+            // 404 view instead of treating a misspelled URL as a protected page.
+            var shouldSkip = skipPaths.Any(skipPath => path.StartsWith(skipPath))
+                || path == BrowserNotFoundPage.Route
+                || (context.GetEndpoint() == null && BrowserNotFoundPage.IsPageRequest(context));
 
             if (!shouldSkip)
             {

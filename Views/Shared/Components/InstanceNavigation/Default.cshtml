@@ -1,0 +1,20 @@
+@model MailArchiver.ViewComponents.InstanceNavigation
+@inject Microsoft.Extensions.Localization.IStringLocalizer<MailArchiver.SharedResource> Localizer
+@if (Model.HasMailcow)
+{
+    <li>
+        <a class="app-sidebar-link" title="@Localizer["MailcowInstances"]" aria-current="@(Model.IsMailcow ? "page" : null)"
+           asp-controller="Mailcow" asp-action="Index">
+            <i class="bi bi-server" aria-hidden="true"></i><span>@Localizer["MailcowInstances"]</span>
+        </a>
+    </li>
+}
+@if (Model.HasMicrosoft365)
+{
+    <li>
+        <a class="app-sidebar-link" title="@Localizer["Microsoft365Instances"]" aria-current="@(Model.IsMicrosoft365 ? "page" : null)"
+           asp-controller="MailAccounts" asp-action="Microsoft365Instances">
+            <i class="bi bi-microsoft" aria-hidden="true"></i><span>@Localizer["Microsoft365Instances"]</span>
+        </a>
+    </li>
+}

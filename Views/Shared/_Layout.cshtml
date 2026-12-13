@@ -10,7 +10,7 @@
     var isDashboard = controller == "Home" && action == "Index";
     var isJobs = controller == "Emails" && action is ("Jobs" or "BatchRestoreStatus" or "SelectedEmailsExportStatus" or "EmailDeletionStatus");
     var isArchive = controller == "Emails" && !isJobs;
-    var isAccounts = controller == "MailAccounts";
+    var isAccounts = controller == "MailAccounts" && action is not ("Microsoft365Instances" or "TenantManagement");
     var isUsers = controller == "Users" && action != "ChangePassword";
     var isLogs = controller == "Logs";
 }
@@ -86,6 +86,7 @@
                         </a>
                     </li>
                 }
+                @await Component.InvokeAsync("InstanceNavigation")
                 @if (isAdmin)
                 {
                     <li>

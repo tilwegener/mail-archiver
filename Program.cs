@@ -1,3 +1,4 @@
+using MailArchiver.Auth.Helpers;
 using MailArchiver.Auth.Extensions;
 using MailArchiver.Auth.Options;
 using MailArchiver.Auth.Services;
@@ -1260,6 +1261,23 @@ var localizationOptions = new RequestLocalizationOptions()
     .AddSupportedUICultures(supportedCultures);
 
 app.UseRequestLocalization(localizationOptions);
+
+// Re-execute empty browser 404s through the themed view and keep the original status.
+// Static assets, AJAX, REST and MCP continue to use their existing response formats.
+app.UseWhen(BrowserNotFoundPage.IsPageRequest, branch =>
+{
+    branch.UseStatusCodePagesWithReExecute(BrowserNotFoundPage.Route);
+    branch.Use(async (context, next) =>
+    {
+        await next(context);
+        // Keep 403/405/etc. unchanged even when their response body is empty.
+        if (context.Response.StatusCode != StatusCodes.Status404NotFound &&
+            context.Features.Get<Microsoft.AspNetCore.Diagnostics.IStatusCodePagesFeature>() is { } pages)
+        {
+            pages.Enabled = false;
+        }
+    });
+});
 
 // Authentication is registered explicitly so it sits after UseStaticFiles: the cookie
 // handler validates the security stamp against the database on every request, and static

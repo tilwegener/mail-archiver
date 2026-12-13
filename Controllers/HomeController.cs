@@ -162,6 +162,15 @@ namespace MailArchiver.Controllers
             return View();
         }
 
+        [HttpGet(MailArchiver.Auth.Helpers.BrowserNotFoundPage.Route)]
+        [HttpHead(MailArchiver.Auth.Helpers.BrowserNotFoundPage.Route)]
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public IActionResult NotFoundPage()
+        {
+            Response.StatusCode = StatusCodes.Status404NotFound;
+            return View(model: _authenticationService.IsAuthenticated(HttpContext));
+        }
+
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {

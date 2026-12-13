@@ -1,0 +1,55 @@
+@model IReadOnlyList<MailArchiver.Models.ViewModels.Microsoft365InstanceViewModel>
+@inject Microsoft.Extensions.Localization.IStringLocalizer<MailArchiver.SharedResource> Localizer
+@{ ViewData["Title"] = Localizer["Microsoft365Instances"]; }
+
+<header class="app-page-header">
+    <div>
+        <h1>@Localizer["Microsoft365Instances"]</h1>
+        <p class="app-page-description">@Localizer["Microsoft365InstancesDescription"]</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>@Localizer["MailAccounts"]
+    </a>
+</header>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info" role="status">@Localizer["Microsoft365InstancesEmpty"]</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover instance-table">
+            <thead>
+                <tr>
+                    <th scope="col">@Localizer["TenantId"]</th>
+                    <th scope="col">@Localizer["Microsoft365MailboxCount"]</th>
+                    <th scope="col">@Localizer["Microsoft365EnabledMailboxCount"]</th>
+                    <th scope="col">@Localizer["Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var tenant in Model)
+                {
+                    <tr>
+                        <td><code dir="ltr">@tenant.TenantId</code></td>
+                        <td>@tenant.MailboxCount</td>
+                        <td>@tenant.EnabledMailboxCount</td>
+                        <td>
+                            @if (tenant.ManagementAccountId is int accountId)
+                            {
+                                <a asp-action="TenantManagement" asp-route-id="@accountId" class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-gear" aria-hidden="true"></i>@Localizer["TenantManagement"]
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="text-muted">@Localizer["M365TenantCredentialsRequired"]</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

@@ -3911,4 +3911,25 @@
   <data name="ArchiveWorkspaceDescription" xml:space="preserve">
     <value>Search archived email by content, date, or mailbox.</value>
   </data>
+  <data name="Microsoft365Instances" xml:space="preserve">
+    <value>Microsoft 365 instances</value>
+  </data>
+  <data name="Microsoft365InstancesDescription" xml:space="preserve">
+    <value>Configured tenants and their locally managed archive mailboxes.</value>
+  </data>
+  <data name="Microsoft365InstancesEmpty" xml:space="preserve">
+    <value>No Microsoft 365 tenants are configured.</value>
+  </data>
+  <data name="Microsoft365MailboxCount" xml:space="preserve">
+    <value>Mailboxes</value>
+  </data>
+  <data name="Microsoft365EnabledMailboxCount" xml:space="preserve">
+    <value>Active mailboxes</value>
+  </data>
+  <data name="PageNotFoundTitle" xml:space="preserve">
+    <value>Page not found</value>
+  </data>
+  <data name="PageNotFoundDescription" xml:space="preserve">
+    <value>This page does not exist or is no longer available.</value>
+  </data>
 </root>

@@ -34,6 +34,8 @@ jobs:
           test -s Views/Users/_UserActions.cshtml
           test -s Views/Shared/_UserInfo.cshtml
           test -s Views/TwoFactor/Setup.cshtml
+          test -s Views/Home/NotFoundPage.cshtml
+          test -s Views/Shared/Components/InstanceNavigation/Default.cshtml
           test -s wwwroot/lib/jetbrains-mono/JetBrainsMono.woff2
           test -s wwwroot/lib/jetbrains-mono/JetBrainsMono-Italic.woff2
           test -s wwwroot/lib/fontawesome-free/css/mail-icons.css

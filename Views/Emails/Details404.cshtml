@@ -1,5 +1,6 @@
 @inject Microsoft.Extensions.Localization.IStringLocalizer<MailArchiver.SharedResource> Localizer
 @{
+    Context.Response.StatusCode = Microsoft.AspNetCore.Http.StatusCodes.Status404NotFound;
     ViewData["Title"] = Localizer["EmailNotFoundTitle", "Email Not Found"];
 }
 

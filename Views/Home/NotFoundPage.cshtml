@@ -1,0 +1,28 @@
+@model bool
+@inject Microsoft.Extensions.Localization.IStringLocalizer<MailArchiver.SharedResource> Localizer
+@{
+    ViewData["Title"] = Localizer["PageNotFoundTitle"];
+    Layout = "_LoginLayout";
+}
+
+<section class="card login-card not-found-page" aria-labelledby="not-found-heading">
+    <div class="card-body">
+        <p class="not-found-code">404</p>
+        <h1 class="security-login-title" id="not-found-heading">@Localizer["PageNotFoundTitle"]</h1>
+        <p class="security-hint">@Localizer["PageNotFoundDescription"]</p>
+        <div class="security-actions security-actions-full">
+            @if (Model)
+            {
+                <a asp-controller="Home" asp-action="Index" class="btn btn-primary">
+                    <i class="bi bi-arrow-left" aria-hidden="true"></i>@Localizer["BackToDashboard"]
+                </a>
+            }
+            else
+            {
+                <a asp-controller="Auth" asp-action="Login" class="btn btn-primary">
+                    <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>@Localizer["Login"]
+                </a>
+            }
+        </div>
+    </div>
+</section>

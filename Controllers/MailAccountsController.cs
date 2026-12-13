@@ -3248,6 +3248,41 @@ namespace MailArchiver.Controllers
                 .ToList();
         }
 
+        [HttpGet]
+        [AdminRequired]
+        public async Task<IActionResult> Microsoft365Instances(CancellationToken cancellationToken)
+        {
+            // Local metadata only. The existing tenant-management action makes the Graph
+            // call when explicitly opened; no credential is loaded into this overview.
+            var accounts = await _context.MailAccounts.AsNoTracking()
+                .Where(account => account.Provider == ProviderType.M365
+                    && account.TenantId != null && account.TenantId.Trim() != "")
+                .Select(account => new
+                {
+                    account.Id,
+                    account.TenantId,
+                    account.IsEnabled,
+                    CanManage = account.ClientId != null && account.ClientId.Trim() != ""
+                        && account.ClientSecret != null && account.ClientSecret != ""
+                })
+                .ToListAsync(cancellationToken);
+
+            var tenants = accounts.GroupBy(account => account.TenantId!.Trim(), StringComparer.OrdinalIgnoreCase)
+                .Select(tenant => new Microsoft365InstanceViewModel(
+                    tenant.Key,
+                    tenant.Count(),
+                    tenant.Count(account => account.IsEnabled),
+                    tenant.Where(account => account.CanManage)
+                        .OrderByDescending(account => account.IsEnabled)
+                        .ThenBy(account => account.Id)
+                        .Select(account => (int?)account.Id)
+                        .FirstOrDefault()))
+                .OrderBy(tenant => tenant.TenantId, StringComparer.OrdinalIgnoreCase)
+                .ToList();
+
+            return View(tenants);
+        }
+
         // GET: MailAccounts/TenantManagement/5
         public async Task<IActionResult> TenantManagement(int id)
         {
