@@ -1,6 +1,7 @@
 name: Publish Docker image to GHCR
 
 on:
+  # Workflow changes rebuild the tailwind preview only. Release tags are handled below.
   push:
     branches: [main]
     paths:

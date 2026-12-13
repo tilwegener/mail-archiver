@@ -171,11 +171,12 @@
   color: var(--text-color);
 }
 
-[data-theme="dark"] a {
+/* Links styled as buttons own their foreground color, including on hover. */
+[data-theme="dark"] a:where(:not(.btn)) {
   color: #63b3ed;
 }
 
-[data-theme="dark"] a:hover {
+[data-theme="dark"] a:where(:not(.btn)):hover {
   color: #90cdf4;
 }
 
