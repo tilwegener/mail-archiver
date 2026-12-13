@@ -5,9 +5,6 @@
         trigger.setAttribute('aria-expanded', String(expanded));
     };
 
-    const navToggle = document.querySelector('.navbar-toggler');
-    const navigation = navToggle && targetOf(navToggle);
-
     function positionPopup(popup, anchor, alignEnd = false) {
         const margin = 8;
         const anchorRect = anchor.getBoundingClientRect();
@@ -88,23 +85,11 @@
                 event.target.close();
             }
         }
-
-        if (navigation?.classList.contains('show') && !navigation.contains(event.target) && !navToggle.contains(event.target)) {
-            setCollapse(navToggle, false);
-        }
     });
 
     document.addEventListener('cancel', event => {
         if (event.target.hasAttribute('data-dialog-required')) event.preventDefault();
     }, true);
-
-    document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && navigation?.classList.contains('show') && navigation.contains(event.target) &&
-            !event.target.closest('[popover]') && !document.querySelector('.dropdown-menu:popover-open')) {
-            setCollapse(navToggle, false);
-            navToggle.focus();
-        }
-    });
 
     document.querySelectorAll('[data-tooltip]').forEach((trigger, index) => {
         const tooltip = document.createElement('span');

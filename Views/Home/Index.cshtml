@@ -75,6 +75,9 @@
                 <div class="tw-mt-1 tw-text-sm tw-text-slate-600 dark:tw-text-slate-300">@string.Format(Localizer["WelcomeBack"].Value, currentUsername)</div>
             }
         </div>
+        <a asp-controller="Emails" asp-action="Index" class="btn btn-primary app-primary-action">
+            <i class="bi bi-search" aria-hidden="true"></i>@Localizer["Search"]
+        </a>
     </div>
 
     @if (AuthService.IsCurrentUserAdmin(Context) && ViewBag.ActiveJobsCount != null && ViewBag.ActiveJobsCount > 0)

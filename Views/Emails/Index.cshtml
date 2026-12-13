@@ -38,16 +38,16 @@
         </div>
     }
 
-    <div class="card app-panel tw-mb-6">
+    <div class="card app-panel app-search-panel tw-mb-6">
         <div class="card-header">
-            <span class="h6 tw-mb-0"><i class="bi bi-search tw-me-1"></i>@Localizer["Search"]</span>
+            <h2 class="app-section-title"><i class="bi bi-search" aria-hidden="true"></i>@Localizer["Search"]</h2>
         </div>
         <div class="card-body">
             <form asp-action="Index" method="get" id="searchForm">
-                <div class="tw-grid tw-grid-cols-2 tw-gap-3 lg:tw-grid-cols-6">
-                    <div class="tw-col-span-2">
+                <div class="app-search-fields">
+                    <div class="app-query-field">
                         <label asp-for="SearchTerm" class="form-label">@Localizer["SearchTerm"]</label>
-                        <input asp-for="SearchTerm" class="form-control form-control-sm" placeholder="@Localizer["SubjectSender"]" />
+                        <input asp-for="SearchTerm" class="form-control" placeholder="@Localizer["SubjectSender"]" />
                     </div>
                     <div class="tw-min-w-0">
                         <label asp-for="FromDate" class="form-label">@Localizer["FromDate"]</label>
@@ -74,23 +74,23 @@
                         @Localizer["AdvancedSearchInfo3"]
                     </div>
                 </details>
-                <div class="tw-flex tw-flex-wrap tw-items-center tw-gap-2">
+                <div class="app-filter-tools">
                     <button type="submit" class="btn btn-primary btn-sm" id="searchSubmitBtn">
                         <i class="bi bi-search" id="searchSubmitIcon"></i>
                         <span id="searchSubmitText">@Localizer["Search"]</span>
                     </button>
                     <a asp-action="Index" class="btn btn-outline-secondary btn-sm">@Localizer["Reset"]</a>
-                    @if (User.IsInRole("Admin") || User.IsInRole("SelfManager"))
-                    {
-                        <button type="button" id="deleteAllMatchesBtn" class="btn btn-link btn-sm text-danger tw-no-underline">
-                            <i class="bi bi-trash3"></i> @Localizer["DeleteAllMatches"]
-                        </button>
-                    }
                     <div class="tw-flex tw-items-center tw-gap-2">
                         <input class="tw-m-0 tw-h-4 tw-w-4 tw-accent-sky-700" type="checkbox" id="toggleSelectionMode" name="ShowSelectionControls" value="true"
                                @(Model.ShowSelectionControls ? "checked" : "")>
                         <label class="tw-cursor-pointer tw-text-sm" for="toggleSelectionMode">@Localizer["SelectionMode"]</label>
                     </div>
+                    @if (User.IsInRole("Admin") || User.IsInRole("SelfManager"))
+                    {
+                        <button type="button" id="deleteAllMatchesBtn" class="btn btn-link btn-sm text-danger app-bulk-delete">
+                            <i class="bi bi-trash3"></i> @Localizer["DeleteAllMatches"]
+                        </button>
+                    }
                 </div>
                 <input type="hidden" id="userTimezone" name="UserTimezone" value="" />
                 <input type="hidden" id="pageSizeHidden" name="PageSize" value="@Model.PageSize" />
@@ -283,8 +283,8 @@
                     <!-- Desktop Table -->
                     <div class="card-body tw-p-0 d-none lg:!tw-block">
                         <div class="table-responsive">
-                            <table class="table table-hover table-striped table-sm tw-mb-0" data-resizable-columns data-fit-columns="true">
-                                <thead class="table-dark">
+                            <table class="table table-hover table-sm tw-mb-0" data-resizable-columns data-fit-columns="true">
+                                <thead>
                                     <tr>
                                         @if (Model.ShowSelectionControls)
                                         {
@@ -362,7 +362,7 @@
                                                 }
                                             </td>
                                             <td class="email-row-no-nav">
-                                                <a asp-action="Details" asp-route-id="@email.Id" asp-route-returnUrl="@Context.Request.GetDisplayUrl()" class="btn btn-sm btn-outline-primary">@Localizer["Details"]</a>
+                                                <a asp-action="Details" asp-route-id="@email.Id" asp-route-returnUrl="@Context.Request.GetDisplayUrl()" class="btn btn-sm btn-outline-primary archive-row-action">@Localizer["Details"] <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
                                             </td>
                                         </tr>
                                     }

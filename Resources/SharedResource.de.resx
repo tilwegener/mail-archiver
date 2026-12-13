@@ -3901,4 +3901,19 @@
   <data name="InvoicePreviewNotice" xml:space="preserve">
     <value>Interne PDF-Ansicht, nicht das rechtlich maßgebliche Original. Maßgeblich ist ausschließlich die übermittelte XML-Datei.</value>
   </data>
+  <data name="SkipToContent" xml:space="preserve">
+    <value>Zum Inhalt springen</value>
+  </data>
+  <data name="ToggleNavigation" xml:space="preserve">
+    <value>Navigation ein- oder ausblenden</value>
+  </data>
+  <data name="Navigation" xml:space="preserve">
+    <value>Navigation</value>
+  </data>
+  <data name="Management" xml:space="preserve">
+    <value>Verwaltung</value>
+  </data>
+  <data name="DarkMode" xml:space="preserve">
+    <value>Dunkles Design</value>
+  </data>
 </root>

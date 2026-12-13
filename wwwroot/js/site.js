@@ -1,39 +1,52 @@
-﻿// Automatische Erkennung von aktiven Navbar-Elementen
-document.addEventListener('DOMContentLoaded', function() {
-    const currentPath = window.location.pathname;
-    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
-    
-    navLinks.forEach(link => {
-        const href = link.getAttribute('href');
-        if (currentPath === href) {
-            link.classList.add('active');
-        }
-    });
-    
-    // Theme Toggle Funktionalität
-    const themeToggle = document.getElementById('theme-toggle');
-    const currentTheme = document.documentElement.getAttribute('data-theme') === 'dark'
-        ? 'dark'
-        : (localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-    
-    if (themeToggle) {
-        themeToggle.innerHTML = currentTheme === 'dark' ? '<i class="bi bi-sun"></i>' : '<i class="bi bi-moon"></i>';
-        themeToggle.addEventListener('click', function() {
-            const newTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-            
-            if (newTheme === 'dark') {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            } else {
-                document.documentElement.removeAttribute('data-theme');
+﻿document.addEventListener('DOMContentLoaded', function () {
+    const toggle = document.getElementById('app-menu-toggle');
+    const navigation = document.getElementById('app-navigation');
+    if (toggle && navigation) {
+        const desktop = window.matchMedia('(min-width: 1152px)');
+        const isOpen = () => !navigation.hasAttribute('data-collapsed');
+        const setOpen = (open, restoreFocus = false) => {
+            navigation.toggleAttribute('data-collapsed', !open);
+            toggle.setAttribute('aria-expanded', String(open));
+            if (restoreFocus) toggle.focus();
+        };
+        setOpen(desktop.matches);
+        toggle.hidden = false;
+        desktop.addEventListener('change', (event) => {
+            const restoreFocus = !event.matches && navigation.contains(document.activeElement);
+            setOpen(event.matches, restoreFocus);
+        });
+        toggle.addEventListener('click', () => {
+            const open = !isOpen();
+            setOpen(open);
+            if (open) (navigation.querySelector('[aria-current="page"]') || navigation.querySelector('.app-sidebar-link'))?.focus();
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !event.defaultPrevented && !desktop.matches && isOpen()
+                && (navigation.contains(document.activeElement) || document.activeElement === toggle)) {
+                event.preventDefault();
+                setOpen(false, true);
             }
-            localStorage.setItem('theme', newTheme);
-            
-            // Aktualisiere das Icon
-            this.innerHTML = newTheme === 'dark' ? '<i class="bi bi-sun"></i>' : '<i class="bi bi-moon"></i>';
         });
     }
 
-
+    const themeToggle = document.getElementById('theme-toggle');
+    if (themeToggle) {
+        const root = document.documentElement;
+        const icon = themeToggle.querySelector('i');
+        const setThemeButton = () => {
+            const dark = root.getAttribute('data-theme') === 'dark';
+            themeToggle.setAttribute('aria-pressed', String(dark));
+            if (icon) icon.className = dark ? 'bi bi-sun' : 'bi bi-moon';
+        };
+        setThemeButton();
+        themeToggle.addEventListener('click', () => {
+            const dark = root.getAttribute('data-theme') !== 'dark';
+            if (dark) root.setAttribute('data-theme', 'dark');
+            else root.removeAttribute('data-theme');
+            try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch { /* Storage is optional. */ }
+            setThemeButton();
+        });
+    }
 });
 
 // Funktion zum Formatieren von Dateigröße

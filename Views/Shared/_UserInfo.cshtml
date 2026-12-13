@@ -8,9 +8,9 @@
 
 
 <div class="dropdown">
-    <button class="btn btn-outline-light btn-sm dropdown-toggle" type="button" data-ui-toggle="dropdown" aria-expanded="false">
-        <i class="bi bi-person-circle tw-me-1"></i>
-        <span class="d-none md:!tw-inline">@AuthService.GetCurrentUserDisplayName(Context)</span>
+    <button class="app-account-button dropdown-toggle" type="button" data-ui-toggle="dropdown" aria-expanded="false" aria-label="@Localizer["Account"]">
+        <i class="bi bi-person-circle" aria-hidden="true"></i>
+        <span class="app-account-name">@AuthService.GetCurrentUserDisplayName(Context)</span>
     </button>
     <ul class="dropdown-menu dropdown-menu-end">
         <li>

@@ -1,7 +1,19 @@
 @using MailArchiver.Services
 @inject MailArchiver.Services.IAuthenticationService AuthService
 @inject Microsoft.Extensions.Localization.IStringLocalizer<MailArchiver.SharedResource> Localizer
-@{ var currentCulture = System.Globalization.CultureInfo.CurrentUICulture.Name; }
+@{
+    var currentCulture = System.Globalization.CultureInfo.CurrentUICulture.Name;
+    var controller = ViewContext.RouteData.Values["Controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["Action"]?.ToString();
+    var isAdmin = AuthService.IsCurrentUserAdmin(Context);
+    var canManageAccounts = isAdmin || AuthService.IsCurrentUserSelfManager(Context);
+    var isDashboard = controller == "Home" && action == "Index";
+    var isJobs = controller == "Emails" && action is ("Jobs" or "BatchRestoreStatus" or "SelectedEmailsExportStatus" or "EmailDeletionStatus");
+    var isArchive = controller == "Emails" && !isJobs;
+    var isAccounts = controller == "MailAccounts";
+    var isUsers = controller == "Users" && action != "ChangePassword";
+    var isLogs = controller == "Logs";
+}
 <!DOCTYPE html>
 <html lang="@currentCulture">
 
@@ -34,100 +46,96 @@
 </head>
 
 <body class="archive-app">
-    <header class="tw-sticky tw-top-0 tw-z-[1030]">
-        <nav class="navbar navbar-expand-xl app-navbar">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
-                    <span class="brand-icon" aria-hidden="true"><i class="bi bi-envelope-check"></i></span>
-                    Mail-Archiver
-                </a>
-                <button class="navbar-toggler" type="button" data-ui-toggle="collapse" data-ui-target="#navbarSupportedContent"
-                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse" id="navbarSupportedContent">
-                    <ul class="navbar-nav tw-me-auto">
-                        <li class="nav-item">
-                            <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["Action"]?.ToString() == "Index" ? "active" : "")"
-                                asp-controller="Home" asp-action="Index">
-                                <i class="bi bi-speedometer2 tw-me-1"></i>@Localizer["Dashboard"]
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Emails" && (ViewContext.RouteData.Values["Action"]?.ToString() == "Index" || ViewContext.RouteData.Values["Action"]?.ToString() == "Details") ? "active" : "")"
-                                asp-controller="Emails" asp-action="Index">
-                                <i class="bi bi-archive tw-me-1"></i>@Localizer["Archive"]
-                            </a>
-                        </li>
-                        @if (AuthService.IsCurrentUserAdmin(Context) || AuthService.IsCurrentUserSelfManager(Context))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "MailAccounts" ? "active" : "")"
-                                    asp-controller="MailAccounts" asp-action="Index">
-                                    <i class="bi bi-envelope-at tw-me-1"></i>@Localizer["MailAccounts"]
-                                </a>
-                            </li>
-                        }
-                        @if (AuthService.IsCurrentUserAdmin(Context))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Users" ? "active" : "")"
-                                    asp-controller="Users" asp-action="Index">
-                                    <i class="bi bi-people tw-me-1"></i>@Localizer["Users"]
-                                </a>
-                            </li>
-                        }
-                        @if (AuthService.IsCurrentUserAdmin(Context))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Emails" && ViewContext.RouteData.Values["Action"]?.ToString()?.Contains("BatchRestore") == true ? "active" : "")"
-                                    asp-controller="Emails" asp-action="Jobs">
-                                    <i class="bi bi-clock-history tw-me-1"></i>
-                                    @Localizer["Jobs"]
-                                    @{
-                                        try
-                                        {
-                                            var batchService =
-                                            Context.RequestServices.GetService<MailArchiver.Services.IBatchRestoreService>();
-                                            if (batchService != null)
-                                            {
-                                                var activeJobs = batchService.GetActiveJobs();
-                                                if (activeJobs.Count > 0)
-                                                {
-                                                    <span class="badge bg-danger tw-rounded-full ms-1">@activeJobs.Count</span>
-                                                }
-                                            }
-                                        }
-                                        catch
-                                        {
-                                            // Ignore if service not available
-                                        }
-                                    }
-                                </a>
-                            </li>
-                        }
-                        <li class="nav-item">
-                            <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Logs" ? "active" : "")"
-                                asp-controller="Logs" asp-action="Index">
-                                <i class="bi bi-list-check tw-me-1"></i>@Localizer["Log"]
-                            </a>
-                        </li>
-                    </ul>
-                    <div class="tw-flex tw-items-center tw-gap-2 tw-py-2 xl:tw-py-0">
-                        <span class="navbar-text tw-hidden tw-whitespace-nowrap 2xl:tw-inline">
-                            <i class="bi bi-clock-history"></i> @Localizer["LastUpdate"] <span class="utc-timestamp" data-utc-time="@DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ss")">@DateTime.Now.ToString("g")</span>
-                        </span>
-                        <button id="theme-toggle" class="btn btn-outline-light" type="button" title="Toggle Dark Mode">
-                            <i class="bi bi-circle-half"></i>
-                        </button>
-                        @await Html.PartialAsync("_UserInfo")
-                    </div>
-                </div>
-            </div>
-        </nav>
+    <a class="app-skip-link" href="#main-content">@Localizer["SkipToContent"]</a>
+    <header class="app-topbar">
+        <div class="app-topbar-leading">
+            <button type="button" class="app-icon-button app-menu-toggle" id="app-menu-toggle"
+                    aria-controls="app-navigation" aria-expanded="false" aria-label="@Localizer["ToggleNavigation"]" hidden>
+                <i class="bi bi-list" aria-hidden="true"></i>
+            </button>
+            <a class="app-mobile-brand" asp-controller="Home" asp-action="Index">Mail Archiver</a>
+            <span class="app-topbar-context">@ViewData["Title"]</span>
+        </div>
+        <div class="app-topbar-actions">
+            <button id="theme-toggle" class="app-icon-button" type="button" aria-label="@Localizer["DarkMode"]"
+                    aria-pressed="false" title="@Localizer["DarkMode"]">
+                <i class="bi bi-circle-half" aria-hidden="true"></i>
+            </button>
+            @await Html.PartialAsync("_UserInfo")
+        </div>
     </header>
-    <div class="app-content">
-        <main role="main">
+    <nav class="app-sidebar" id="app-navigation" aria-label="@Localizer["Navigation"]">
+        <a class="app-sidebar-brand" asp-controller="Home" asp-action="Index">
+            <span class="app-brand-mark" aria-hidden="true"><i class="bi bi-envelope-check-fill"></i></span>
+            <span>Mail Archiver</span>
+        </a>
+        <ul class="app-sidebar-list">
+            <li>
+                <a class="app-sidebar-link" aria-current="@(isDashboard ? "page" : null)" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-grid-1x2" aria-hidden="true"></i><span>@Localizer["Dashboard"]</span>
+                </a>
+            </li>
+            <li>
+                <a class="app-sidebar-link" aria-current="@(isArchive ? "page" : null)" asp-controller="Emails" asp-action="Index">
+                    <i class="bi bi-archive" aria-hidden="true"></i><span>@Localizer["Archive"]</span>
+                </a>
+            </li>
+        </ul>
+        <div class="app-sidebar-group">
+            <div class="app-sidebar-label" id="sidebar-management">@Localizer["Management"]</div>
+            <ul class="app-sidebar-list" aria-labelledby="sidebar-management">
+                @if (canManageAccounts)
+                {
+                    <li>
+                        <a class="app-sidebar-link" aria-current="@(isAccounts ? "page" : null)" asp-controller="MailAccounts" asp-action="Index">
+                            <i class="bi bi-envelope-at" aria-hidden="true"></i><span>@Localizer["MailAccounts"]</span>
+                        </a>
+                    </li>
+                }
+                @if (isAdmin)
+                {
+                    <li>
+                        <a class="app-sidebar-link" aria-current="@(isUsers ? "page" : null)" asp-controller="Users" asp-action="Index">
+                            <i class="bi bi-people" aria-hidden="true"></i><span>@Localizer["Users"]</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="app-sidebar-link" aria-current="@(isJobs ? "page" : null)" asp-controller="Emails" asp-action="Jobs">
+                            <i class="bi bi-clock-history" aria-hidden="true"></i><span>@Localizer["Jobs"]</span>
+                            @{
+                                try
+                                {
+                                    var activeJobCount = Context.RequestServices.GetService<IBatchRestoreService>()
+                                        ?.GetActiveJobs().Count ?? 0;
+                                    if (activeJobCount > 0)
+                                    {
+                                        <span class="app-sidebar-count">@activeJobCount</span>
+                                    }
+                                }
+                                catch
+                                {
+                                    // Navigation remains available when the job service is unavailable.
+                                }
+                            }
+                        </a>
+                    </li>
+                }
+                <li>
+                    <a class="app-sidebar-link" aria-current="@(isLogs ? "page" : null)" asp-controller="Logs" asp-action="Index">
+                        <i class="bi bi-list-check" aria-hidden="true"></i><span>@Localizer["Log"]</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="app-sidebar-support">
+            <a class="app-sidebar-link" href="https://s1t5.github.io/mail-archiver/" target="_blank" rel="noopener">
+                <i class="bi bi-book" aria-hidden="true"></i><span>@Localizer["Documentation"]</span>
+                <i class="bi bi-arrow-up-right app-external-icon" aria-hidden="true"></i>
+            </a>
+        </div>
+    </nav>
+    <div class="app-workspace">
+        <main class="app-content" id="main-content" tabindex="-1">
             @if (TempData["SuccessMessage"] != null)
             {
                 <div class="alert alert-success alert-dismissible" role="alert">
@@ -144,17 +152,14 @@
             }
             @RenderBody()
         </main>
+        <footer class="footer">
+            @{
+                var asmVer = ReleaseNotesOptions.Value.AppVersion ?? "dev";
+            }
+            <a href="https://mail-archiver.org/" class="text-muted tw-no-underline" target="_blank" rel="noopener">Mail Archiver <span class="app-version">@asmVer</span></a>
+            <span class="utc-timestamp" data-utc-time="@DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ss")">@DateTime.Now.ToString("g")</span>
+        </footer>
     </div>
-    <footer class="footer">
-        @{
-            var asmVer = ReleaseNotesOptions.Value.AppVersion ?? "dev";
-        }
-        <a href="https://mail-archiver.org/" class="text-muted tw-no-underline" target="_blank" rel="noopener">Mail-Archiver @asmVer</a>
-        <span class="footer-sep" aria-hidden="true">·</span>
-        <a href="https://s1t5.github.io/mail-archiver/" class="text-muted tw-no-underline" target="_blank" rel="noopener">
-            <i class="bi bi-book tw-me-1"></i>@Localizer["Documentation"]
-        </a>
-    </footer>
 
     <!-- =============================================================== -->
     <!--         Version Update / Changelog Splash Screen Modal           -->

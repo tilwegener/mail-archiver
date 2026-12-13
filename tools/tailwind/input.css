@@ -3,56 +3,212 @@
 
 @tailwind base;
 @tailwind utilities;
+
+:root {
+  --sheet-bg: #fff;
+  --sheet-border: theme('colors.slate.200');
+  --sheet-heading-bg: theme('colors.slate.50');
+  --sheet-heading-text: theme('colors.slate.600');
+  --sheet-hover: theme('colors.sky.50');
+  --sheet-link: theme('colors.sky.800');
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --sheet-bg: theme('colors.slate.900');
+  --sheet-border: theme('colors.slate.800');
+  --sheet-heading-bg: theme('colors.slate.800');
+  --sheet-heading-text: theme('colors.slate.300');
+  --sheet-hover: theme('colors.slate.800');
+  --sheet-link: theme('colors.sky.300');
+}
 [hidden]:not([hidden="until-found"]) {
   @apply tw-hidden !important;
 }
 
+/* Application chrome is intentionally independent of the legacy view classes. */
 body.archive-app {
-  @apply tw-flex tw-min-h-screen tw-flex-col tw-bg-slate-100 tw-p-0 tw-m-0 dark:tw-bg-slate-950;
+  @apply tw-grid tw-min-h-screen tw-bg-slate-50 tw-p-0 tw-m-0 tw-text-slate-900 dark:tw-bg-slate-950 dark:tw-text-slate-100;
+  grid-template: "bar" auto "side" auto "workspace" 1fr / minmax(0, 1fr);
+  min-height: 100dvh;
 }
 
-.archive-app .app-navbar {
-  @apply tw-border-b tw-border-solid tw-border-slate-700 tw-bg-slate-900 tw-px-0 tw-py-2 tw-shadow-none;
+.app-sidebar {
+  grid-area: side;
+  @apply tw-flex tw-min-w-0 tw-flex-col tw-gap-5 tw-bg-slate-900 tw-px-4 tw-py-4 tw-text-slate-200;
 }
 
-.app-navbar .navbar-brand {
-  @apply tw-inline-flex tw-items-center tw-gap-2 tw-text-lg tw-font-semibold tw-tracking-tight tw-text-white hover:tw-text-white;
+.app-sidebar-brand,
+.app-mobile-brand {
+  @apply tw-font-bold tw-tracking-tight tw-no-underline;
 }
 
-.app-navbar .brand-icon {
-  @apply tw-grid tw-h-9 tw-w-9 tw-place-items-center tw-rounded-lg tw-bg-sky-400 tw-text-slate-950;
+.app-sidebar-brand {
+  @apply tw-hidden tw-items-center tw-gap-3 tw-px-2 tw-py-3 tw-text-base tw-text-white hover:tw-text-white;
 }
 
-.app-navbar .navbar-nav .nav-link {
-  @apply tw-mx-0 tw-rounded-lg tw-px-3 tw-text-sm tw-font-medium tw-text-slate-300 hover:tw-bg-slate-800 hover:tw-text-white;
+.app-brand-mark {
+  @apply tw-grid tw-h-9 tw-w-9 tw-shrink-0 tw-place-items-center tw-rounded-xl tw-bg-cyan-300 tw-text-lg tw-text-slate-950;
 }
 
-.app-navbar .navbar-nav .nav-link.active {
-  @apply tw-bg-slate-700 tw-text-white;
+.app-sidebar-list {
+  @apply tw-m-0 tw-grid tw-list-none tw-gap-1 tw-p-0;
 }
 
-.app-navbar :is(a, button):focus-visible {
-  @apply tw-outline tw-outline-2 tw-outline-offset-2 tw-outline-sky-400;
+.app-sidebar-group {
+  @apply tw-border-0 tw-border-t tw-border-solid tw-border-slate-700 tw-pt-4;
 }
 
-.app-navbar .navbar-text {
-  @apply tw-text-xs tw-text-slate-300;
+.app-sidebar-label {
+  @apply tw-px-3 tw-pb-2 tw-text-xs tw-font-semibold tw-uppercase tw-tracking-widest tw-text-slate-400;
 }
 
-.app-navbar .navbar-collapse {
-  @apply tw-gap-3;
+.app-sidebar-link {
+  @apply tw-flex tw-min-h-11 tw-items-center tw-gap-3 tw-rounded-lg tw-px-3 tw-py-2 tw-text-sm tw-font-medium tw-text-slate-200 tw-no-underline hover:tw-bg-slate-800 hover:tw-text-white;
 }
 
-.app-navbar .navbar-collapse.show {
-  @apply tw-max-h-[75vh] tw-overflow-y-auto min-[1200px]:tw-overflow-visible;
+.app-sidebar-link > i:first-child {
+  @apply tw-w-5 tw-shrink-0 tw-text-center tw-text-base tw-text-slate-400;
+}
+
+.app-sidebar-link > span:first-of-type {
+  @apply tw-min-w-0 tw-flex-1 tw-break-words;
+}
+
+.app-sidebar-link[aria-current="page"] {
+  @apply tw-bg-slate-800 tw-font-semibold tw-text-cyan-100;
+  box-shadow: inset 3px 0 #67e8f9;
+}
+
+.app-sidebar-link[aria-current="page"] > i:first-child {
+  @apply tw-text-cyan-300;
+}
+
+.app-sidebar-count {
+  @apply tw-rounded-full tw-bg-cyan-300 tw-px-2 tw-py-0.5 tw-text-xs tw-font-bold tw-text-slate-950;
+}
+
+.app-external-icon {
+  @apply tw-text-xs tw-text-slate-400;
+}
+
+.app-sidebar :is(a, button):focus-visible {
+  @apply tw-outline tw-outline-2 tw-outline-offset-2 tw-outline-cyan-300;
+}
+
+.app-topbar {
+  grid-area: bar;
+  @apply tw-sticky tw-top-0 tw-z-40 tw-flex tw-min-h-16 tw-min-w-0 tw-items-center tw-justify-between tw-gap-2
+    tw-border-0 tw-border-b tw-border-solid tw-border-slate-200 tw-bg-white tw-px-3 sm:tw-px-6 dark:tw-border-slate-800 dark:tw-bg-slate-900;
+}
+
+.app-topbar-leading,
+.app-topbar-actions {
+  @apply tw-flex tw-items-center tw-gap-2 sm:tw-gap-3;
+}
+
+.app-topbar-leading { @apply tw-min-w-0; }
+.app-topbar-actions { @apply tw-shrink-0; }
+
+.app-mobile-brand {
+  @apply tw-truncate tw-text-sm tw-text-slate-900 sm:tw-text-base dark:tw-text-white;
+}
+
+.app-topbar-context {
+  @apply tw-hidden tw-truncate tw-text-sm tw-font-semibold tw-text-slate-600 dark:tw-text-slate-300;
+}
+
+.app-topbar .app-icon-button,
+.app-topbar .app-account-button {
+  @apply tw-inline-flex tw-h-10 tw-items-center tw-justify-center tw-gap-2 tw-rounded-lg tw-border tw-border-solid
+    tw-border-slate-200 tw-bg-white tw-px-2.5 tw-text-sm tw-font-semibold tw-text-slate-700 hover:tw-bg-slate-100
+    dark:tw-border-slate-700 dark:tw-bg-slate-900 dark:tw-text-slate-200 dark:hover:tw-bg-slate-800;
+}
+
+.app-topbar .app-icon-button { @apply tw-w-10 tw-p-0 tw-text-base; }
+.app-topbar .app-account-button > .bi { @apply tw-text-base; }
+.app-account-name { @apply tw-hidden tw-max-w-40 tw-truncate sm:tw-inline; }
+
+.app-topbar #theme-toggle,
+.app-topbar #theme-toggle:hover {
+  border-color: theme('colors.slate.200');
+}
+
+[data-theme="dark"] .app-topbar #theme-toggle {
+  border-color: theme('colors.slate.700');
+}
+
+.app-topbar :is(a, button):focus-visible {
+  @apply tw-outline tw-outline-2 tw-outline-offset-2 tw-outline-sky-600 dark:tw-outline-cyan-300;
+}
+
+.app-workspace {
+  grid-area: workspace;
+  @apply tw-flex tw-min-w-0 tw-flex-col;
 }
 
 .app-content {
-  @apply tw-mx-auto tw-w-full tw-max-w-screen-2xl tw-flex-1 tw-px-3 tw-py-5 sm:tw-px-6 lg:tw-px-8 lg:tw-py-8;
+  @apply tw-mx-auto tw-w-full tw-max-w-[100rem] tw-flex-1 tw-px-3 tw-py-5 sm:tw-px-6 lg:tw-px-7 lg:tw-py-8;
+  scroll-margin-top: 5rem;
+}
+
+.app-skip-link {
+  @apply tw-fixed -tw-top-20 tw-left-3 tw-z-50 tw-rounded-lg tw-bg-slate-950 tw-px-4 tw-py-3 tw-text-white focus:tw-top-3;
 }
 
 .archive-app .footer {
-  @apply tw-static tw-flex tw-flex-wrap tw-items-center tw-gap-x-5 tw-gap-y-1 tw-whitespace-normal tw-border-slate-200 tw-bg-white tw-px-4 tw-py-3 tw-text-xs tw-leading-normal tw-text-slate-600 sm:tw-px-6 dark:tw-border-slate-800 dark:tw-bg-slate-900 dark:tw-text-slate-300;
+  @apply tw-static tw-flex tw-flex-wrap tw-items-center tw-justify-between tw-gap-x-5 tw-gap-y-1 tw-whitespace-normal
+    tw-border-0 tw-border-t tw-border-solid tw-border-slate-200 tw-bg-white tw-px-4 tw-py-3 tw-text-xs tw-leading-normal
+    tw-text-slate-600 sm:tw-px-6 dark:tw-border-slate-800 dark:tw-bg-slate-900 dark:tw-text-slate-300;
+}
+
+.app-version {
+  @apply tw-ms-1 tw-font-mono tw-tabular-nums;
+}
+
+@media (max-width: 1151px) {
+  .app-sidebar[data-collapsed] { display: none; }
+}
+
+@media (min-width: 1152px) {
+  body.archive-app {
+    grid-template: "side bar" auto "side workspace" 1fr / 13.5rem minmax(0, 1fr);
+  }
+
+  .app-sidebar {
+    @apply tw-sticky tw-top-0 tw-self-start tw-overflow-y-auto tw-py-5;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .app-sidebar-brand,
+  .app-topbar-context { display: flex; }
+  .app-sidebar-support { margin-top: auto; }
+  .app-topbar .app-menu-toggle,
+  .app-mobile-brand { display: none; }
+}
+
+.app-section-title {
+  @apply tw-m-0 tw-flex tw-items-center tw-gap-2 tw-text-base tw-font-semibold tw-tracking-tight;
+}
+
+.app-section-title .bi {
+  @apply tw-text-sky-700 dark:tw-text-sky-300;
+}
+
+.app-search-fields {
+  @apply tw-grid tw-grid-cols-2 tw-gap-3 sm:tw-grid-cols-4;
+  align-items: end;
+}
+
+.app-search-fields > * { min-width: 0; }
+.app-query-field { grid-column: 1 / -1; }
+
+@media (min-width: 1280px) {
+  .app-search-fields {
+    grid-template-columns: minmax(14rem, 2.2fr) repeat(4, minmax(0, 1fr));
+  }
+  .app-query-field { grid-column: auto; }
 }
 
 .app-page-header {
@@ -64,7 +220,7 @@ body.archive-app {
 }
 
 .dashboard-metric {
-  @apply tw-min-w-0 tw-rounded-xl tw-border tw-border-solid tw-border-slate-200 tw-bg-white tw-p-4 tw-shadow-sm sm:tw-p-5 dark:tw-border-slate-700 dark:tw-bg-slate-900;
+  @apply tw-min-w-0 tw-rounded-2xl tw-border tw-border-solid tw-border-slate-200 tw-bg-white tw-p-4 sm:tw-p-5 dark:tw-border-slate-800 dark:tw-bg-slate-900;
 }
 
 .dashboard-metric .stat-icon {
@@ -84,19 +240,79 @@ body.archive-app {
 }
 
 .archive-app .app-panel {
-  @apply tw-rounded-xl tw-border tw-border-solid tw-border-slate-200 tw-shadow-sm dark:tw-border-slate-700;
+  @apply tw-rounded-2xl tw-border tw-border-solid tw-border-slate-200 tw-shadow-sm dark:tw-border-slate-800;
 }
 
 .archive-app .app-panel:hover {
   @apply tw-transform-none tw-shadow-sm;
 }
 
+/* Row actions and archive filters share the same quiet hierarchy as the
+   rest of the app, while primary actions retain a solid accent. */
+.archive-app .table .btn-outline-primary,
+.archive-app .table .btn-outline-secondary:not(.dropdown-toggle) {
+  --button-border: transparent;
+}
+
+.archive-app .archive-row-action .bi { font-size: .75rem; }
+
+.archive-app .app-search-panel :is(input[type="search"], input[type="text"], input[type="date"], select) {
+  @apply tw-min-h-10 tw-text-sm;
+}
+
+.archive-app .app-search-panel :is(.form-control, .form-select) {
+  background-color: var(--sheet-heading-bg);
+}
+
+.archive-app .app-search-panel :is(.form-control, .form-select):focus {
+  background-color: var(--sheet-bg);
+}
+
+.app-search-panel .app-filter-tools {
+  @apply tw-flex tw-flex-wrap tw-items-center tw-gap-2 tw-border-0 tw-border-t tw-border-solid tw-pt-3;
+  border-color: var(--sheet-border);
+}
+
+.app-search-panel .app-bulk-delete {
+  @apply tw-bg-transparent hover:tw-bg-red-50 dark:hover:tw-bg-red-950 sm:tw-ms-auto;
+}
+
+.archive-app .folder-tree-panel {
+  @apply tw-rounded-xl tw-border tw-shadow-none;
+  background: var(--sheet-bg);
+  border-color: var(--sheet-border);
+}
+
+.archive-app .folder-tree-header {
+  @apply tw-rounded-t-xl;
+  color: var(--sheet-heading-text);
+  background: var(--sheet-heading-bg);
+  border-color: var(--sheet-border);
+}
+
+.archive-app .folder-tree-header:hover,
+.archive-app .folder-tree-item:hover {
+  background-color: var(--sheet-hover);
+}
+
+.archive-app .folder-tree-item.selected {
+  @apply tw-border-sky-600 tw-bg-sky-100 tw-text-sky-950 dark:tw-border-cyan-400 dark:tw-bg-sky-950 dark:tw-text-sky-100;
+}
+
+.archive-app .folder-tree-item.selected .folder-tree-count {
+  @apply tw-bg-white tw-text-sky-800 dark:tw-bg-slate-800 dark:tw-text-sky-100;
+}
+
+.archive-app .folder-tree-icon { @apply tw-text-slate-500 dark:tw-text-slate-400; }
+.archive-app .folder-tree-all { border-color: var(--sheet-border); }
+
 .archive-app .app-panel > .card-header {
   @apply tw-border-slate-200 tw-bg-white tw-px-4 tw-py-3 dark:tw-border-slate-700 dark:tw-bg-slate-900;
 }
 
 body.login-shell {
-  @apply tw-grid tw-min-h-screen tw-place-items-center tw-bg-slate-100 tw-px-4 tw-py-8 dark:tw-bg-slate-950;
+  @apply tw-grid tw-min-h-screen tw-place-items-center tw-bg-slate-50 tw-px-4 tw-py-8 dark:tw-bg-slate-950;
+  background-image: radial-gradient(ellipse at 50% 0, rgb(6 182 212 / .12), transparent 55%);
 }
 
 .login-shell .login-card {
@@ -105,4 +321,9 @@ body.login-shell {
 
 .login-shell .login-card > .card-body {
   @apply tw-p-5 sm:tw-p-8;
+}
+
+
+.login-brand {
+  @apply tw-mb-5 tw-flex tw-items-center tw-justify-center tw-gap-3 tw-text-lg tw-font-bold tw-tracking-tight tw-text-slate-900 dark:tw-text-slate-100;
 }

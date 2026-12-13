@@ -56,14 +56,14 @@
   .g-3 { --layout-gutter-x: 1rem; --layout-gutter-y: 1rem; }
 
   .card {
-    @apply tw-relative tw-flex tw-min-w-0 tw-flex-col tw-rounded-xl tw-border tw-border-solid tw-border-slate-200 tw-bg-white tw-shadow-sm;
+    @apply tw-relative tw-flex tw-min-w-0 tw-flex-col tw-rounded-2xl tw-border tw-border-solid tw-border-slate-200 tw-bg-white;
   }
 
   .card-header, .card-footer {
-    @apply tw-border-0 tw-border-solid tw-border-slate-200 tw-bg-slate-50 tw-px-4 tw-py-3;
+    @apply tw-border-0 tw-border-solid tw-border-slate-200 tw-bg-transparent tw-px-4 tw-py-3;
   }
 
-  .card-header { @apply tw-border-b tw-font-semibold; }
+  .card-header { @apply tw-rounded-t-2xl tw-border-b tw-font-semibold; }
   .card-footer { @apply tw-border-t; }
   .card-body { @apply tw-flex-auto tw-p-4; }
   .card-title { @apply tw-mb-2; }
@@ -74,7 +74,7 @@
     --button-background: theme(colors.slate.100);
     --button-hover: theme(colors.slate.200);
     --button-border: var(--button-background);
-    @apply tw-inline-flex tw-items-center tw-justify-center tw-gap-1 tw-rounded-md tw-border tw-border-solid tw-px-4 tw-py-2 tw-text-center tw-text-sm tw-font-medium tw-leading-normal tw-no-underline tw-align-middle tw-transition-colors;
+    @apply tw-inline-flex tw-items-center tw-justify-center tw-gap-1.5 tw-rounded-lg tw-border tw-border-solid tw-px-3.5 tw-py-2 tw-text-center tw-text-sm tw-font-medium tw-leading-normal tw-no-underline tw-align-middle tw-transition-colors;
     color: var(--button-color);
     background-color: var(--button-background);
     border-color: var(--button-border);
@@ -86,14 +86,14 @@
   .btn-lg { @apply tw-px-5 tw-py-2.5 tw-text-base; }
 
   .btn-primary { --button-color: white; --button-background: theme(colors.sky.700); --button-hover: theme(colors.sky.800); }
-  .btn-secondary { --button-color: white; --button-background: theme(colors.slate.600); --button-hover: theme(colors.slate.700); }
+  .btn-secondary { --button-color: theme(colors.slate.800); --button-background: theme(colors.slate.100); --button-hover: theme(colors.slate.200); }
   .btn-success { --button-color: white; --button-background: theme(colors.emerald.700); --button-hover: theme(colors.emerald.800); }
   .btn-danger { --button-color: white; --button-background: theme(colors.red.700); --button-hover: theme(colors.red.800); }
   .btn-warning { --button-color: theme(colors.amber.950); --button-background: theme(colors.amber.300); --button-hover: theme(colors.amber.400); }
   .btn-info { --button-color: theme(colors.cyan.950); --button-background: theme(colors.cyan.200); --button-hover: theme(colors.cyan.300); }
 
-  .btn[class*="btn-outline-"] { --button-background: transparent; --button-border: currentColor; }
-  .btn-outline-primary { --button-color: theme(colors.sky.700); --button-hover: theme(colors.sky.100); }
+  .btn[class*="btn-outline-"] { --button-background: transparent; --button-border: theme(colors.slate.200); }
+  .btn-outline-primary { --button-color: theme(colors.sky.800); --button-hover: theme(colors.sky.50); }
   .btn-outline-secondary { --button-color: theme(colors.slate.600); --button-hover: theme(colors.slate.100); }
   .btn-outline-success { --button-color: theme(colors.emerald.700); --button-hover: theme(colors.emerald.100); }
   .btn-outline-danger { --button-color: theme(colors.red.700); --button-hover: theme(colors.red.100); }
@@ -109,7 +109,7 @@
   .btn-close::before { content: '×'; }
 
   .form-control, .form-select, .form-control-plaintext {
-    @apply tw-block tw-w-full tw-min-w-0 tw-rounded-md tw-border tw-border-solid tw-border-slate-300 tw-bg-white tw-px-3 tw-py-2 tw-text-base tw-text-slate-900;
+    @apply tw-block tw-w-full tw-min-w-0 tw-rounded-lg tw-border tw-border-solid tw-border-slate-300 tw-bg-white tw-px-3 tw-py-2 tw-text-base tw-text-slate-900;
   }
 
   .form-control-plaintext { @apply tw-border-transparent tw-bg-transparent tw-px-0 tw-text-current; }
@@ -129,7 +129,7 @@
     background-size: 1rem;
   }
 
-  .form-label { @apply tw-inline-block tw-mb-2 tw-text-sm tw-font-medium; }
+  .form-label { @apply tw-inline-block tw-mb-1.5 tw-text-sm tw-font-medium tw-text-slate-700 dark:tw-text-slate-300; }
   .form-text { @apply tw-mt-1 tw-text-sm tw-text-slate-600 dark:tw-text-slate-300; }
   .form-check { @apply tw-min-h-6 tw-ps-6; }
   .form-check-input { @apply tw-float-start tw-me-2 tw-mt-1 tw-h-4 tw-w-4 tw-accent-sky-700; margin-inline-start: -1.5rem; }
@@ -156,22 +156,28 @@
   .input-validation-error { @apply tw-border-red-600; }
   .field-validation-valid, .validation-summary-valid { display: none; }
 
+  /* Shared data sheets. Status classes keep their semantic fills, but plain
+     rows use separators instead of stripes or a strongly inverted header. */
   .table {
     @apply tw-w-full tw-border-collapse tw-text-start tw-text-sm;
-    color: var(--table-text, inherit);
-    background: var(--table-background, transparent);
+    background-color: var(--sheet-bg);
   }
   .table > * > tr > * {
-    @apply tw-border-0 tw-border-b tw-border-solid tw-px-3 tw-py-2 tw-text-start;
-    border-color: var(--table-border, theme(colors.slate.200));
-    background-color: var(--table-cell-background, transparent);
+    @apply tw-border-0 tw-border-b tw-border-solid tw-px-3 tw-py-2.5 tw-text-start tw-align-middle;
+    border-color: var(--sheet-border);
+    background-color: var(--table-cell-background, var(--sheet-bg));
   }
-  .table-sm > * > tr > * { @apply tw-px-2 tw-py-1.5; }
-  .table-striped > tbody > tr:nth-of-type(odd) { --table-cell-background: var(--table-striped, theme(colors.slate.50)); }
-  .table-hover > tbody > tr:hover { --table-cell-background: var(--table-hover, theme(colors.slate.100)); }
-  .table-dark {
-    @apply tw-bg-slate-800 tw-text-white;
-    --table-border: theme(colors.slate.700);
+  .table > thead > tr > th {
+    @apply tw-text-xs tw-font-semibold tw-normal-case tw-tracking-normal;
+    color: var(--sheet-heading-text);
+    background-color: var(--sheet-heading-bg);
+  }
+  .table > thead a { color: inherit; }
+  .table > thead a:hover { color: var(--sheet-link); }
+  .table > tbody > tr:last-child > * { @apply tw-border-b-0; }
+  .table-sm > * > tr > * { @apply tw-px-3 tw-py-2; }
+  .table-hover > tbody > tr:is(:hover, :focus-within) {
+    --table-cell-background: var(--row-background, var(--sheet-hover));
   }
   .table-responsive { @apply tw-overflow-x-auto; }
 
@@ -274,13 +280,6 @@
   .modal-dialog-scrollable .modal-body { @apply tw-overflow-auto; }
 
   :root[data-theme="dark"] { color-scheme: dark; }
-  [data-theme="dark"] .table {
-    --table-background: var(--table-bg);
-    --table-border: var(--border-color);
-    --table-striped: rgb(255 255 255 / 5%);
-    --table-hover: var(--table-hover-bg);
-  }
-
   :is(.table-primary, .table-secondary, .table-success, .table-danger) {
     --table-cell-background: var(--row-background);
   }
@@ -293,6 +292,8 @@
   [data-theme="dark"] .table-success { --row-background: theme(colors.emerald.950); }
   [data-theme="dark"] .table-danger { --row-background: theme(colors.red.950); }
 
+  [data-theme="dark"] .btn[class*="btn-outline-"] { --button-border: theme(colors.slate.700); }
+  [data-theme="dark"] .btn-secondary { --button-color: theme(colors.slate.100); --button-background: theme(colors.slate.800); --button-hover: theme(colors.slate.700); }
   [data-theme="dark"] .btn-outline-primary { --button-color: theme(colors.sky.300); --button-hover: theme(colors.sky.950); }
   [data-theme="dark"] .btn-outline-secondary { --button-color: theme(colors.slate.200); --button-hover: theme(colors.slate.700); }
   [data-theme="dark"] .btn-outline-success { --button-color: theme(colors.emerald.300); --button-hover: theme(colors.emerald.950); }

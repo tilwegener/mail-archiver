@@ -78,23 +78,6 @@ body {
   margin-bottom: 0;
 }
 
-.table thead th {
-  border-top: none;
-  border-bottom-width: 1px;
-  font-weight: 600;
-  text-transform: uppercase;
-  font-size: 0.8rem;
-  letter-spacing: 0.5px;
-}
-
-.table-striped tbody tr:nth-of-type(odd) {
-  background-color: rgba(0, 0, 0, 0.02);
-}
-
-.table-hover tbody tr:hover {
-  background-color: rgba(0, 0, 0, 0.04);
-}
-
 /* Account Table Buttons - Perfekte Ausrichtung */
 .table td .btn {
   min-height: 31px; /* Einheitliche Mindesthöhe für alle Buttons */
@@ -225,16 +208,13 @@ body {
   max-width: 100%;
 }
 
-/* Die Aktionsspalte bleibt beim horizontalen Scrollen sichtbar. Der Zellhintergrund
-   muss deckend sein, sonst scheint der scrollende Inhalt durch. Die Theme-Regeln
-   (dark-mode.css) setzen halbtransparente Zebra-Hintergründe mit höherer Spezifität,
-   deshalb hier !important; der Hover-Zustand wird separat gesetzt, damit die
-   Zeilen-Hervorhebung nicht an der Aktionsspalte endet. */
+/* Keep the action column visible when scrolling horizontally. The cell fills
+   must be opaque to hide the columns that scroll underneath them. */
 .table-responsive-dropdown table thead th:last-child,
 .table-responsive-dropdown table tbody td:last-child {
   position: sticky;
   right: 0;
-  border-left: 1px solid var(--border-color, #dee2e6);
+  border-left: 1px solid var(--sheet-border, #e2e8f0);
 }
 
 .table-responsive-dropdown table thead th:last-child {
@@ -243,11 +223,7 @@ body {
 
 .table-responsive-dropdown table tbody td:last-child {
   z-index: 1;
-  background-color: var(--card-bg, #fff) !important;
-}
-
-.table-responsive-dropdown table tbody tr:hover td:last-child {
-  background-color: var(--table-hover-bg, #f5f5f5) !important;
+  background-color: var(--table-cell-background, var(--sheet-bg, #fff));
 }
 
 /* Ist das Kebab-Menü einer Zeile offen, muss ihre Aktionsspalte über den
@@ -301,7 +277,7 @@ table.column-resize-enabled tbody td {
   bottom: 20%;
   left: 50%;
   width: 1px;
-  background-color: rgba(255, 255, 255, 0.35);
+  background-color: var(--sheet-border, #e2e8f0);
 }
 
 .col-resize-handle:hover::after,
