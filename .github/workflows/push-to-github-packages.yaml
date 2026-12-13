@@ -28,6 +28,14 @@ jobs:
       - name: Check out the repo
         uses: actions/checkout@v4
 
+      - name: Check packaged UI assets
+        run: |
+          test -s wwwroot/css/workspace.css
+          test -s wwwroot/lib/fontawesome-free/css/mail-icons.css
+          test -s wwwroot/lib/fontawesome-free/webfonts/fa-solid-900.woff2
+          test -s wwwroot/lib/fontawesome-free/webfonts/fa-brands-400.woff2
+          grep -Fxq 'wwwroot/lib/fontawesome-pro/' .dockerignore
+
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
 
