@@ -12,7 +12,10 @@
 
 <div>
     <div class="app-page-header">
-        <h1>@Localizer["EmailArchive"]</h1>
+        <div>
+            <h1>@Localizer["EmailArchive"]</h1>
+            <p class="app-page-description">@Localizer["ArchiveWorkspaceDescription"]</p>
+        </div>
         @* Mobile folder tree toggle button *@
         <button type="button" class="btn btn-outline-secondary folder-tree-mobile-toggle" data-ui-toggle="dialog" data-ui-target="#folderTreeOffcanvas">
             <i class="bi bi-folder"></i> <span>@Localizer["Folders"]</span>
@@ -39,11 +42,8 @@
     }
 
     <div class="card app-panel app-search-panel tw-mb-6">
-        <div class="card-header">
-            <h2 class="app-section-title"><i class="bi bi-search" aria-hidden="true"></i>@Localizer["Search"]</h2>
-        </div>
         <div class="card-body">
-            <form asp-action="Index" method="get" id="searchForm">
+            <form asp-action="Index" method="get" id="searchForm" role="search" aria-label="@Localizer["Search"]">
                 <div class="app-search-fields">
                     <div class="app-query-field">
                         <label asp-for="SearchTerm" class="form-label">@Localizer["SearchTerm"]</label>
@@ -226,7 +226,7 @@
             </div>
             @if (Model.SearchResults != null && Model.SearchResults.Any())
             {
-                <div class="card app-panel">
+                <div class="card app-panel app-data-sheet">
                     <div class="card-header">
                         <div class="d-flex flex-column md:tw-flex-row justify-content-between tw-items-start md:tw-items-center gap-2">
                             <div class="d-flex align-items-center gap-2">

@@ -3902,4 +3902,13 @@
   <data name="DarkMode" xml:space="preserve">
     <value>Dark mode</value>
   </data>
+  <data name="CompactSidebar" xml:space="preserve">
+    <value>Compact sidebar</value>
+  </data>
+  <data name="AppWorkspace" xml:space="preserve">
+    <value>Workspace</value>
+  </data>
+  <data name="ArchiveWorkspaceDescription" xml:space="preserve">
+    <value>Search archived email by content, date, or mailbox.</value>
+  </data>
 </root>

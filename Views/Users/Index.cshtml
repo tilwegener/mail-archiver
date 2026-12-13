@@ -7,7 +7,7 @@
     var totalPages = (int)Math.Ceiling(Model.Count() / (double)pageSize);
 }
 <div class="container-fluid">
-    <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="app-page-header">
         <h1 class="h3">@Localizer["Users"]</h1>
         <a asp-action="Create" class="btn btn-primary btn-sm">
             <i class="bi bi-plus-circle"></i>
@@ -15,8 +15,8 @@
         </a>
     </div>
 
-    <div class="card mb-3">
-        <div class="card-header bg-light">
+    <div class="card mb-3 app-list-tools">
+        <div class="card-header">
             <div class="d-flex flex-column md:tw-flex-row justify-content-between tw-items-start md:tw-items-center gap-2">
                 <div class="d-flex align-items-center gap-2 tw-grow">
                     <div class="input-group input-group-sm" style="max-width: 300px;">
@@ -44,7 +44,7 @@
     {<div class="alert alert-success alert-dismissible" role="alert">@TempData["SuccessMessage"]<button type="button" class="btn-close" data-ui-dismiss="alert" aria-label="Close"></button></div>}
     @if (TempData["ErrorMessage"] != null)
     {<div class="alert alert-danger alert-dismissible" role="alert">@TempData["ErrorMessage"]<button type="button" class="btn-close" data-ui-dismiss="alert" aria-label="Close"></button></div>}
-    <div class="card d-none lg:!tw-block">
+    <div class="card app-data-sheet d-none lg:!tw-block">
         <div class="card-body">
             <div class="table-responsive">
                 <table class="table table-striped table-hover table-sm tw-mb-0">

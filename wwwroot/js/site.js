@@ -29,6 +29,26 @@
         });
     }
 
+    const density = document.getElementById('app-sidebar-density');
+    if (density) {
+        const root = document.documentElement;
+        const icon = density.querySelector('i');
+        const applyDensity = compact => {
+            root.toggleAttribute('data-sidebar-compact', compact);
+            density.setAttribute('aria-pressed', String(compact));
+            if (icon) icon.className = compact ? 'fa-solid fa-angles-right' : 'fa-solid fa-angles-left';
+        };
+        let compact = false;
+        try { compact = localStorage.getItem('mail-archiver-sidebar') === 'compact'; } catch { /* Storage is optional. */ }
+        applyDensity(compact);
+        density.hidden = false;
+        density.addEventListener('click', () => {
+            const next = !root.hasAttribute('data-sidebar-compact');
+            applyDensity(next);
+            try { localStorage.setItem('mail-archiver-sidebar', next ? 'compact' : 'full'); } catch { /* Storage is optional. */ }
+        });
+    }
+
     const themeToggle = document.getElementById('theme-toggle');
     if (themeToggle) {
         const root = document.documentElement;
@@ -36,7 +56,7 @@
         const setThemeButton = () => {
             const dark = root.getAttribute('data-theme') === 'dark';
             themeToggle.setAttribute('aria-pressed', String(dark));
-            if (icon) icon.className = dark ? 'bi bi-sun' : 'bi bi-moon';
+            if (icon) icon.className = dark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
         };
         setThemeButton();
         themeToggle.addEventListener('click', () => {

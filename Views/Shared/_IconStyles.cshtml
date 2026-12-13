@@ -1,0 +1,6 @@
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+<link rel="stylesheet" href="~/lib/fontawesome-free/css/mail-icons.css" asp-append-version="true" />
+@if (string.Equals(Configuration["Ui:FontAwesomePro"], "true", System.StringComparison.OrdinalIgnoreCase))
+{
+    <link rel="stylesheet" href="~/lib/fontawesome-pro/css/all.min.css" asp-append-version="true" />
+}

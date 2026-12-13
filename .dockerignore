@@ -111,3 +111,5 @@ node_modules/
 # ResX tooling
 ResXManager.config.xml
 update_resource_files.ps1
+# Local-only licensed Font Awesome files
+wwwroot/lib/fontawesome-pro/

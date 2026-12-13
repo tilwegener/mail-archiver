@@ -1384,8 +1384,8 @@ body.resizing-folder-tree {
 }
 
 .form-advanced > summary::before {
-  content: "\F282"; /* bi-chevron-right */
-  font-family: "bootstrap-icons";
+  content: "›";
+  font-family: inherit;
   margin-right: 0.5rem;
   transition: transform 0.2s ease;
   display: inline-block;

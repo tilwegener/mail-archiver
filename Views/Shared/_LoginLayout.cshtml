@@ -11,9 +11,10 @@
         })();
     </script>
     <title>@ViewData["Title"] - Mail Archiver</title>
-    <link rel="stylesheet" href="~/lib/bootstrap-icons/bootstrap-icons.css">
+    @await Html.PartialAsync("_IconStyles")
     <link rel="stylesheet" href="~/css/dark-mode.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/tailwind.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/workspace.css" asp-append-version="true" />
     <link rel="icon" type="image/svg" href="~/favicon.svg">
 </head>
 <body class="login-shell">

@@ -3916,4 +3916,13 @@
   <data name="DarkMode" xml:space="preserve">
     <value>Dunkles Design</value>
   </data>
+  <data name="CompactSidebar" xml:space="preserve">
+    <value>Kompakte Seitenleiste</value>
+  </data>
+  <data name="AppWorkspace" xml:space="preserve">
+    <value>Arbeitsbereich</value>
+  </data>
+  <data name="ArchiveWorkspaceDescription" xml:space="preserve">
+    <value>Durchsuche archivierte E-Mails nach Inhalt, Zeitraum oder Postfach.</value>
+  </data>
 </root>
