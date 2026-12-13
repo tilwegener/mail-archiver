@@ -356,3 +356,56 @@ body.login-shell {
     [data-sidebar-compact] .archive-app .app-sidebar-actions { flex-direction: column; }
     [data-sidebar-compact] .archive-app .app-account-button::after { display: none; }
 }
+
+.user-table .user-identity,
+.user-card .user-identity {
+    overflow-wrap: anywhere;
+}
+
+.archive-app .user-table .user-action-cell {
+    width: 1%;
+    text-align: end;
+    white-space: nowrap;
+}
+
+.user-actions { display: inline-block; }
+
+.user-actions-trigger {
+    display: inline-grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    padding: 0;
+    border: 0;
+    border-radius: .6rem;
+    color: var(--workspace-muted);
+    background-color: transparent;
+}
+
+.user-actions-trigger:is(:hover, [aria-expanded="true"]) {
+    color: var(--workspace-ink);
+    background-color: var(--workspace-hover);
+}
+
+.user-actions-trigger:focus-visible {
+    outline: 2px solid var(--workspace-accent);
+    outline-offset: 2px;
+}
+
+.user-actions-menu .dropdown-item { display: flex; align-items: center; gap: .6rem; }
+.user-actions-menu .dropdown-item > i { flex: 0 0 1.15rem; text-align: center; }
+
+.user-card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: .5rem;
+    margin-bottom: .4rem;
+}
+
+.user-card-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: .35rem;
+}
