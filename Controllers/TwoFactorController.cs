@@ -108,6 +108,7 @@ namespace MailArchiver.Controllers
                 var issuer = "MailArchiver";
                 var setupUrl = $"otpauth://totp/{issuer}:{user.Email}?secret={secretFromSession}&issuer={issuer}";
                 ViewBag.SetupUrl = setupUrl;
+                ViewBag.SetupSecret = secretFromSession;
                 // Generate QR Code as Base64 image
                 using var qrGenerator = new QRCodeGenerator();
                 var qrCodeData = qrGenerator.CreateQrCode(setupUrl, QRCodeGenerator.ECCLevel.Q);

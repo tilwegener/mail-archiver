@@ -1,38 +1,32 @@
 @inject Microsoft.Extensions.Localization.IStringLocalizer<MailArchiver.SharedResource> Localizer
 @{
-    ViewData["Title"] = @Localizer["TwoFactorAuthentication"];
+    ViewData["Title"] = Localizer["TwoFactorAuthentication"];
     Layout = "_LoginLayout";
 }
 
-<div class="login-container">
-    <div class="card login-card">
-        <div class="card-body">
-            <div class="tw-text-center tw-mb-6">
-                <i class="bi bi-envelope-check tw-text-5xl text-primary"></i>
-                <h2 class="tw-mt-4">@Localizer["AppName"]</h2>
-                <p class="text-muted">@Localizer["TwoFactorAuthentication"]</p>
-            </div>
+<section class="card login-card security-login" aria-labelledby="verify-login-heading">
+    <div class="card-body">
+        <div class="security-icon" aria-hidden="true"><i class="bi bi-shield-lock"></i></div>
+        <h1 class="security-login-title" id="verify-login-heading">@Localizer["TwoFactorAuthentication"]</h1>
+        <p class="security-hint" id="login-code-hint">@Localizer["EnterTwoFactorCode"]</p>
 
-            <form asp-action="Verify" method="post">
-                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
-                <div class="mb-3">
-                    <div class="input-group">
-                        <span class="input-group-text">
-                            <i class="bi bi-shield-lock"></i>
-                        </span>
-                        <input type="text" class="form-control" id="token" name="token" placeholder="@Localizer["EnterCodeFromApp"]" required autofocus />
-                    </div>
-                </div>
-                
-                <div class="d-grid">
-                    <button type="submit" class="btn btn-primary btn-lg">
-                        <i class="bi bi-check-circle tw-me-2"></i>@Localizer["Verify"]
-                    </button>
-                </div>
-            </form>
-        </div>
-        <div class="card-footer tw-text-center text-muted">
-            <small>@DateTime.Now.Year - s1t5</small>
-        </div>
+        @if (TempData["ErrorMessage"] is string error && !string.IsNullOrEmpty(error))
+        {
+            <div class="alert alert-danger" role="alert">@error</div>
+        }
+
+        <form asp-action="Verify" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+            <label for="token" class="form-label">@Localizer["VerificationCode"]</label>
+            <input type="text" class="form-control" id="token" name="token" required autofocus
+                   autocomplete="one-time-code" autocapitalize="off" spellcheck="false" dir="ltr"
+                   aria-describedby="login-code-hint"
+                   placeholder="@Localizer["EnterCodePlaceholder"]" />
+            <div class="security-actions security-actions-full">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-circle" aria-hidden="true"></i>@Localizer["Verify"]
+                </button>
+            </div>
+        </form>
     </div>
-</div>
+</section>

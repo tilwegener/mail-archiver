@@ -164,8 +164,6 @@ body.login-shell {
     background: var(--workspace-selection);
 }
 
-.archive-app .app-sidebar-support { margin-top: 0; }
-
 .app-sidebar-footer {
     display: grid;
     gap: .45rem;
@@ -327,7 +325,7 @@ body.login-shell {
         padding-top: 1.1rem;
     }
 
-    .archive-app .app-sidebar-support { margin-top: auto; }
+    .archive-app .app-sidebar-footer { margin-top: auto; }
     .archive-app .app-sidebar-actions .app-sidebar-density { display: inline-flex; }
 
     [data-sidebar-compact] body.archive-app {
@@ -408,4 +406,150 @@ body.login-shell {
     flex-shrink: 0;
     align-items: center;
     gap: .35rem;
+}
+
+.security-page { max-width: 62rem; }
+.security-page-narrow { max-width: 42rem; }
+
+.security-steps {
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+}
+
+.security-panel {
+    min-width: 0;
+    padding: clamp(1rem, 3vw, 1.65rem);
+    border: 1px solid var(--workspace-divider);
+    border-radius: .9rem;
+    background: var(--sheet-heading-bg);
+    color: var(--workspace-ink);
+}
+
+.security-heading {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    margin: 0 0 .65rem;
+    color: var(--workspace-ink);
+    font-size: 1rem;
+    font-weight: 650;
+}
+
+.security-step,
+.security-icon {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: .5rem;
+    color: var(--workspace-accent);
+    background-color: var(--workspace-selection);
+    font-size: .86rem;
+}
+
+.security-hint {
+    margin: 0 0 1rem;
+    color: var(--workspace-muted);
+    font-size: .88rem;
+    line-height: 1.55;
+}
+
+.security-qr {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    width: min(100%, 13rem);
+    margin-block: 0 1rem;
+    padding: .5rem;
+    border-radius: .75rem;
+    background: #fff;
+    color-scheme: light;
+}
+
+.security-qr img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.security-manual {
+    padding-top: .8rem;
+    border-top: 1px solid var(--workspace-divider);
+}
+
+.security-manual summary {
+    color: var(--workspace-ink);
+    cursor: pointer;
+    font-size: .88rem;
+}
+
+.security-manual[open] > .security-hint { margin: .55rem 0; }
+
+.security-secret,
+.security-backup-code {
+    display: block;
+    box-sizing: border-box;
+    padding: .56rem .64rem;
+    border: 1px solid var(--workspace-divider);
+    border-radius: .5rem;
+    background: var(--workspace-canvas);
+    color: var(--workspace-ink);
+    font: .9rem/1.45 var(--workspace-font);
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+.security-panel .security-otp {
+    width: min(100%, 13rem);
+    letter-spacing: .16em;
+    font-variant-numeric: tabular-nums;
+}
+
+.security-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .55rem;
+    margin-top: 1rem;
+}
+
+.security-actions > * {
+    max-width: 100%;
+    min-height: 2.5rem;
+}
+
+.security-actions-full > * { width: 100%; }
+
+.security-note {
+    display: flex;
+    align-items: start;
+    gap: .65rem;
+    line-height: 1.5;
+}
+.security-note p { margin: 0; }
+.security-note i { margin-top: .16em; }
+
+.security-codes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: .55rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.security-login-title {
+    margin: .6rem 0 .45rem;
+    color: var(--workspace-ink);
+    font-size: clamp(1.2rem, 3vw, 1.55rem);
+    font-weight: 700;
+    line-height: 1.22;
+}
+
+.security-login input { text-overflow: ellipsis; }
+
+@media (min-width: 56rem) {
+    .security-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

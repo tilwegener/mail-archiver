@@ -54,7 +54,13 @@
             </li>
         }
         <li><hr class="dropdown-divider"></li>
-<li class="tw-px-4 py-2">
+        <li>
+            <a class="dropdown-item" href="https://s1t5.github.io/mail-archiver/" target="_blank" rel="noopener">
+                <i class="bi bi-book tw-me-2" aria-hidden="true"></i>@Localizer["Documentation"]
+                <i class="bi bi-box-arrow-up-right tw-ms-1" aria-hidden="true"></i>
+            </a>
+        </li>
+        <li class="tw-px-4 py-2">
             <form method="post" action="/Localization/SetLanguage">
                 <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString" />
                 <div class="tw-mb-2">

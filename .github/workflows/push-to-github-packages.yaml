@@ -32,6 +32,7 @@ jobs:
         run: |
           test -s wwwroot/css/workspace.css
           test -s Views/Users/_UserActions.cshtml
+          test -s Views/TwoFactor/Setup.cshtml
           test -s wwwroot/lib/jetbrains-mono/JetBrainsMono.woff2
           test -s wwwroot/lib/jetbrains-mono/JetBrainsMono-Italic.woff2
           test -s wwwroot/lib/fontawesome-free/css/mail-icons.css
