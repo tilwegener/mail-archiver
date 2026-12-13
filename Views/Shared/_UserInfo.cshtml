@@ -12,10 +12,11 @@
         <i class="bi bi-person-circle" aria-hidden="true"></i>
         <span class="app-account-name">@AuthService.GetCurrentUserDisplayName(Context)</span>
     </button>
-    <ul class="dropdown-menu dropdown-menu-end">
+    <ul class="dropdown-menu dropdown-menu-end app-account-menu">
         <li>
-            <h6 class="dropdown-header">
-                <i class="bi bi-person tw-me-2"></i>@AuthService.GetCurrentUserDisplayName(Context)
+            <h6 class="dropdown-header app-account-heading">
+                <i class="bi bi-person" aria-hidden="true"></i>
+                <span>@AuthService.GetCurrentUserDisplayName(Context)</span>
             </h6>
         </li>
         <li><hr class="dropdown-divider"></li>
@@ -88,8 +89,8 @@
         <li><hr class="dropdown-divider"></li>
         <li>
             <form asp-controller="Auth" asp-action="Logout" method="post" class="!tw-inline">
-                <button type="submit" class="dropdown-item">
-                    <i class="bi bi-box-arrow-right tw-me-2"></i>@Localizer["SignOut"]
+                <button type="submit" class="dropdown-item app-account-logout">
+                    <i class="bi bi-box-arrow-right tw-me-2" aria-hidden="true"></i>@Localizer["SignOut"]
                 </button>
             </form>
         </li>

@@ -326,13 +326,13 @@
 }
 
 [data-theme="dark"] .dropdown-item {
-  color: var(--text-color) !important;
+  color: var(--dropdown-item-color, var(--text-color)) !important;
 }
 
 [data-theme="dark"] .dropdown-item:hover,
 [data-theme="dark"] .dropdown-item:focus {
   background-color: var(--table-hover-bg) !important;
-  color: var(--text-color) !important;
+  color: var(--dropdown-item-hover-color, var(--dropdown-item-color, var(--text-color))) !important;
 }
 
 /* Dark mode for the theme toggle button */

@@ -205,7 +205,38 @@ body.login-shell {
     line-height: 1;
 }
 
-.app-sidebar-actions .app-account-button { max-width: 100%; }
+.app-sidebar-actions .app-account-button {
+    max-width: 100%;
+    font-size: .9rem;
+}
+
+.app-account-menu .app-account-heading {
+    display: flex;
+    align-items: baseline;
+    gap: .55rem;
+    color: var(--workspace-ink);
+    font-size: .875rem;
+    font-weight: 650;
+    line-height: 1.25rem;
+}
+
+.app-account-heading > i { flex: 0 0 auto; }
+.app-account-heading > span { min-width: 0; overflow-wrap: anywhere; }
+
+.app-account-menu .app-account-logout {
+    --dropdown-item-color: #b91c1c;
+    --dropdown-item-hover-color: #991b1b;
+    color: var(--dropdown-item-color);
+}
+
+.app-account-menu .app-account-logout:is(:hover, :focus) {
+    color: var(--dropdown-item-hover-color);
+}
+
+[data-theme="dark"] .app-account-menu .app-account-logout {
+    --dropdown-item-color: #fca5a5;
+    --dropdown-item-hover-color: #fecaca;
+}
 .app-sidebar-actions .app-icon-button { flex: 0 0 2.1rem; }
 .archive-app .app-sidebar-actions .app-sidebar-density { display: none; }
 
