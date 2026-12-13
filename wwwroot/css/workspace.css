@@ -1,6 +1,23 @@
 /* Reference-inspired workspace: quiet, neutral surfaces and one blue accent.
    Existing form, dialog and data-table behavior stays in the shared components. */
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("../lib/jetbrains-mono/JetBrainsMono.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 800;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("../lib/jetbrains-mono/JetBrainsMono-Italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 100 800;
+    font-display: swap;
+}
+
 :root {
+    --workspace-font: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
     --workspace-canvas: #fff;
     --workspace-side: #f7f7f8;
     --workspace-ink: #1b1b1e;
@@ -48,11 +65,20 @@ body.archive-app,
 body.login-shell {
     background-color: var(--workspace-canvas);
     color: var(--workspace-ink);
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: var(--workspace-font);
+    font-variant-ligatures: none;
 }
 
 body.login-shell {
     background-image: none;
+}
+
+.archive-app .app-version { font-family: var(--workspace-font); }
+
+/* Raw HTML mail is isolated in an iframe. Keep plain-text mail's reading font, too. */
+.archive-app .email-text-content {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-variant-ligatures: normal;
 }
 
 .archive-app .app-sidebar,
@@ -211,7 +237,7 @@ body.login-shell {
 .archive-app .app-content h1 {
     margin: 0;
     color: var(--workspace-ink);
-    font-family: Georgia, ui-serif, serif;
+    font-family: var(--workspace-font);
     font-size: clamp(1.8rem, 3.4vw, 2.9rem);
     font-weight: 700;
     line-height: 1.12;

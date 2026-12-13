@@ -773,7 +773,8 @@
                 holder.hidden = !message;
             }
 
-            if (chartData) {
+            if (chartData && window.Chart) {
+                Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
                 const monthlyChartCanvas = document.getElementById('monthlyChart');
                 if (monthlyChartCanvas) {
                     monthlyChartInstance = new Chart(monthlyChartCanvas.getContext('2d'), {
@@ -911,6 +912,11 @@
                     });
                     topSendersChartInstance.fullSenderLabels = chartData.senderLabels;
                 }
+                // Repaint canvas labels once the same local font used by the UI has loaded.
+                document.fonts?.ready.then(function() {
+                    monthlyChartInstance?.update('none');
+                    topSendersChartInstance?.update('none');
+                });
             }
 
             // The server decides which pairs of resolution and window are worth drawing, and it
